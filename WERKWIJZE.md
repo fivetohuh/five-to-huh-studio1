@@ -49,7 +49,7 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 - `python3 render.py videos/<id> check` en daarna `sheet`. Bekijk `sheet.jpg` met Read, streng: direct herkenbaar, anatomie klopt, niets zweeft los, past in beeld, gebeurt er echt iets? Verbeter en kijk opnieuw. Hooguit 3 rondes.
 
 ## 7. Maken en keuren
-- `python3 render.py videos/<id> mp4` in de achtergrond (4 tot 8 minuten).
+- `python3 render.py videos/<id> mp4` in de voorgrond, tijdslimiet 10 minuten (duurt 4 tot 8 minuten).
 - Kijk naar beelden uit de mp4 (ffmpeg, 1 per seconde, naast elkaar). Controleer: 1080x1920, h264 en aac, 25 tot 45 seconden, geluid tussen -24 en -12 dB gemiddeld.
 - Beoordeel als een vreemde die doorscrolt: hook 1-10, beeld 1-10, feiten goed/fout. Onder de 8 of een fout feit: verbeteren. Lukt dat niet, dan NIET uploaden. Geen video is beter dan een slechte.
 
