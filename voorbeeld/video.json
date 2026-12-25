@@ -1,0 +1,1527 @@
+{
+ "titel": "It folds away eight times a day?! | Top 5 places that transform",
+ "hookTitel": [
+  "It folds away",
+  "eight times?!"
+ ],
+ "hook": "Eight times a day, this whole place folds itself away. Top five places that transform.",
+ "items": [
+  {
+   "bron": "https://en.wikipedia.org/wiki/The_Rolling_Bridge",
+   "naam": "Rolling Bridge",
+   "zin": "Rolling Bridge: this London bridge was built to curl until both ends touch."
+  },
+  {
+   "bron": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/falkirk-wheel",
+   "naam": "Falkirk Wheel",
+   "zin": "Falkirk Wheel: it lifts whole boats twenty-four metres into the air."
+  },
+  {
+   "bron": "https://montsaintmichel-guide.com/plan-your-visit/tides-guide/",
+   "naam": "Mont-Saint-Michel",
+   "zin": "Mont-Saint-Michel: at the highest tides, this town becomes an island. Number one is wilder."
+  },
+  {
+   "bron": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110868",
+   "naam": "Jindo Sea Road",
+   "zin": "Jindo Sea Road: the sea pulls back, and a path appears."
+  },
+  {
+   "bron": "https://mytravelgeno.com/maeklong-railway-market/",
+   "naam": "Maeklong Market",
+   "zin": "Maeklong Market: stalls fold away, and a train rolls right over some veggies."
+  }
+ ],
+ "slot": "Would you still buy your veggies here?",
+ "slotTitel": [
+  "Would you",
+  "shop here?!"
+ ],
+ "niche": "Reizen: plekken en steden",
+ "films": {
+  "rolling-bridge": {
+   "lucht": [
+    "#9fc4dc",
+    "#e9eff1"
+   ],
+   "deeltjes": "geen",
+   "decor": [
+    {
+     "id": "decor0",
+     "diepte": 0.25,
+     "shots": null,
+     "svg": "<defs><linearGradient id='fb0' x2='0' y2='1'><stop offset='0' stop-color='#c7d9e3'/><stop offset='1' stop-color='#94adbb'/></linearGradient><linearGradient id='fg0' x2='0' y2='1'><stop offset='0' stop-color='#dbe7ed'/><stop offset='1' stop-color='#a5bac6'/></linearGradient></defs><rect x='-1000' y='-300' width='230' height='520' fill='url(#fb0)'/><rect x='-740' y='-420' width='180' height='640' fill='url(#fg0)'/><rect x='-520' y='-180' width='260' height='400' fill='url(#fb0)'/><rect x='-220' y='-360' width='200' height='580' fill='url(#fg0)'/><rect x='20' y='-240' width='280' height='460' fill='url(#fb0)'/><rect x='340' y='-460' width='170' height='680' fill='url(#fg0)'/><rect x='560' y='-200' width='250' height='420' fill='url(#fb0)'/><rect x='840' y='-320' width='160' height='540' fill='url(#fg0)'/><g stroke='#eef5f8' stroke-width='3' opacity='.35'><path d='M-1000 -240H-770M-1000 -170H-770M-1000 -100H-770M-1000 -30H-770M-740 -360H-560M-740 -280H-560M-740 -200H-560M-740 -120H-560M-740 -40H-560M-520 -120H-260M-520 -50H-260M-220 -300H-20M-220 -220H-20M-220 -140H-20M-220 -60H-20M20 -180H300M20 -110H300M20 -40H300M340 -400H510M340 -320H510M340 -240H510M340 -160H510M340 -80H510M560 -140H810M560 -70H810M840 -260H1000M840 -180H1000M840 -100H1000'/></g><path d='M-1000 110H1000V240H-1000Z' fill='#bccbd2' opacity='.6'/>"
+    },
+    {
+     "id": "decor1",
+     "diepte": 0.6,
+     "shots": null,
+     "svg": "<defs><linearGradient id='fk1' x2='0' y2='1'><stop offset='0' stop-color='#9a8370'/><stop offset='1' stop-color='#4d4038'/></linearGradient><radialGradient id='ft1' cx='.4' cy='.3' r='.7'><stop offset='0' stop-color='#86a370'/><stop offset='1' stop-color='#33492f'/></radialGradient></defs><rect x='-960' y='-80' width='300' height='320' fill='url(#fk1)'/><rect x='520' y='-140' width='340' height='380' fill='url(#fk1)'/><g fill='#2e2620' opacity='.45'><rect x='-930' y='-40' width='40' height='60'/><rect x='-860' y='-40' width='40' height='60'/><rect x='-790' y='-40' width='40' height='60'/><rect x='-720' y='-40' width='40' height='60'/><rect x='-930' y='60' width='40' height='60'/><rect x='-860' y='60' width='40' height='60'/><rect x='-790' y='60' width='40' height='60'/><rect x='-720' y='60' width='40' height='60'/><rect x='550' y='-100' width='44' height='64'/><rect x='630' y='-100' width='44' height='64'/><rect x='710' y='-100' width='44' height='64'/><rect x='790' y='-100' width='44' height='64'/><rect x='550' y='10' width='44' height='64'/><rect x='630' y='10' width='44' height='64'/><rect x='710' y='10' width='44' height='64'/><rect x='790' y='10' width='44' height='64'/></g><rect x='-568' y='140' width='16' height='100' fill='#3b2f26'/><ellipse cx='-560' cy='80' rx='120' ry='140' fill='url(#ft1)'/><rect x='-188' y='160' width='14' height='80' fill='#3b2f26'/><ellipse cx='-180' cy='100' rx='100' ry='120' fill='url(#ft1)'/><rect x='212' y='150' width='14' height='90' fill='#3b2f26'/><ellipse cx='220' cy='90' rx='110' ry='130' fill='url(#ft1)'/><rect x='932' y='150' width='16' height='90' fill='#3b2f26'/><ellipse cx='940' cy='80' rx='120' ry='140' fill='url(#ft1)'/>"
+    },
+    {
+     "id": "decor2",
+     "diepte": 1,
+     "shots": null,
+     "svg": "<defs><linearGradient id='fs2' x2='0' y2='1'><stop offset='0' stop-color='#d8c9ab'/><stop offset='1' stop-color='#7a6a52'/></linearGradient><linearGradient id='fw2' x2='0' y2='1'><stop offset='0' stop-color='#4f8292'/><stop offset='.3' stop-color='#2a5a69'/><stop offset='1' stop-color='#0c2430'/></linearGradient></defs><rect x='-400' y='200' width='800' height='60' fill='#2a5260'/><path d='M-1000 190H-400V248H-1000Z' fill='url(#fs2)'/><path d='M400 190H1000V248H400Z' fill='url(#fs2)'/><path d='M-1000 191H-400M400 191H1000' stroke='#f2e8d2' stroke-width='3' opacity='.8'/><g stroke='#6b5c47' stroke-width='2' opacity='.5'><path d='M-900 194V248M-780 194V248M-660 194V248M-540 194V248M-430 194V248M440 194V248M560 194V248M680 194V248M800 194V248M920 194V248M-1000 220H-400M400 220H1000'/></g><path d='M-1000 244H1000V1400H-1000Z' fill='url(#fw2)'/><path d='M-1000 248H-400V300H-1000ZM400 248H1000V300H400Z' fill='#5d5644' opacity='.35'/><g stroke='#cfe6ee' stroke-width='3' stroke-linecap='round' opacity='.3'><path d='M-820 330H-700M-520 380H-380M-200 320H-60M120 360H260M480 330H620M760 400H900M-700 520H-520M-260 600H-80M200 540H380M600 640H780M-900 800H-700M-100 860H120M420 920H620'/></g>"
+    },
+    {
+     "id": "decor3",
+     "diepte": 1.5,
+     "shots": [
+      1
+     ],
+     "svg": "<defs><linearGradient id='fp3' x2='1' y2='0'><stop offset='0' stop-color='#1b2125'/><stop offset='.5' stop-color='#3a444b'/><stop offset='1' stop-color='#0e1215'/></linearGradient></defs><path d='M-900 1400V860C-900 800 -860 770 -800 770S-700 800 -700 860V1400Z' fill='url(#fp3)'/><path d='M-930 900H-670V940H-930Z' fill='#11161a'/><path d='M-860 800C-840 785 -810 780 -790 782' stroke='#6c7780' stroke-width='8' fill='none' opacity='.5' stroke-linecap='round'/>"
+    }
+   ],
+   "delen": [
+    {
+     "id": "brug",
+     "ouder": "",
+     "x": 0,
+     "y": 200,
+     "leven": "tril",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<g/>"
+    },
+    {
+     "id": "s1",
+     "ouder": "brug",
+     "x": -400,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d1' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M-406 198H-294V214L-300 224H-400L-406 214Z' fill='url(#d1)'/><path d='M-400 199.5H-300' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M-400 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M-400 140H-300' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M-388 194L-345 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M-345 167L-306 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='-380' cy='210' r='2.5' fill='#3a4248'/><circle cx='-320' cy='210' r='2.5' fill='#3a4248'/>"
+    },
+    {
+     "id": "s2",
+     "ouder": "s1",
+     "x": -300,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d2' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M-306 198H-194V214L-200 224H-300L-306 214Z' fill='url(#d2)'/><path d='M-300 199.5H-200' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M-300 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M-300 140H-200' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M-288 194L-245 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M-245 167L-206 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='-280' cy='210' r='2.5' fill='#3a4248'/><circle cx='-220' cy='210' r='2.5' fill='#3a4248'/>"
+    },
+    {
+     "id": "s3",
+     "ouder": "s2",
+     "x": -200,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d3' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M-206 198H-94V214L-100 224H-200L-206 214Z' fill='url(#d3)'/><path d='M-200 199.5H-100' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M-200 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M-200 140H-100' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M-188 194L-145 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M-145 167L-106 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='-180' cy='210' r='2.5' fill='#3a4248'/><circle cx='-120' cy='210' r='2.5' fill='#3a4248'/>"
+    },
+    {
+     "id": "s4",
+     "ouder": "s3",
+     "x": -100,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d4' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M-106 198H6V214L0 224H-100L-106 214Z' fill='url(#d4)'/><path d='M-100 199.5H0' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M-100 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M-100 140H0' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M-88 194L-45 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M-45 167L-6 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='-80' cy='210' r='2.5' fill='#3a4248'/><circle cx='-20' cy='210' r='2.5' fill='#3a4248'/>"
+    },
+    {
+     "id": "s5",
+     "ouder": "s4",
+     "x": 0,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d5' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M-6 198H106V214L100 224H0L-6 214Z' fill='url(#d5)'/><path d='M0 199.5H100' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M0 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M0 140H100' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M12 194L55 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M55 167L94 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='210' r='2.5' fill='#3a4248'/><circle cx='80' cy='210' r='2.5' fill='#3a4248'/>"
+    },
+    {
+     "id": "s6",
+     "ouder": "s5",
+     "x": 100,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d6' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M94 198H206V214L200 224H100L94 214Z' fill='url(#d6)'/><path d='M100 199.5H200' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M100 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M100 140H200' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M112 194L155 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M155 167L194 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='120' cy='210' r='2.5' fill='#3a4248'/><circle cx='180' cy='210' r='2.5' fill='#3a4248'/>"
+    },
+    {
+     "id": "s7",
+     "ouder": "s6",
+     "x": 200,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d7' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M194 198H306V214L300 224H200L194 214Z' fill='url(#d7)'/><path d='M200 199.5H300' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M200 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M200 140H300' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M212 194L255 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M255 167L294 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='220' cy='210' r='2.5' fill='#3a4248'/><circle cx='280' cy='210' r='2.5' fill='#3a4248'/>"
+    },
+    {
+     "id": "s8",
+     "ouder": "s7",
+     "x": 300,
+     "y": 200,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='d8' x2='0' y2='1'><stop offset='0' stop-color='#e2e7eb'/><stop offset='.4' stop-color='#8c959d'/><stop offset='1' stop-color='#2e353b'/></linearGradient></defs><path d='M294 198H404V214L400 224H300L294 214Z' fill='url(#d8)'/><path d='M300 199.5H400' stroke='#ffffff' stroke-width='2' opacity='.7'/><path d='M300 198V138M400 198V138' stroke='#b8c0c7' stroke-width='7' stroke-linecap='round'/><path d='M300 140H400' stroke='#c9d0d6' stroke-width='5' stroke-linecap='round'/><path d='M312 194L355 167' stroke='#2b3136' stroke-width='11' stroke-linecap='round'/><path d='M355 167L394 143' stroke='#eef2f5' stroke-width='5' stroke-linecap='round'/><circle cx='320' cy='210' r='2.5' fill='#3a4248'/><circle cx='380' cy='210' r='2.5' fill='#3a4248'/>"
+    }
+   ],
+   "shots": [
+    {
+     "bij": "",
+     "camera": [
+      [
+       0,
+       40,
+       110,
+       1.05
+      ],
+      [
+       1,
+       0,
+       100,
+       1.12
+      ]
+     ],
+     "anim": {
+      "s2": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        -0.5
+       ]
+      ],
+      "s3": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        -0.5
+       ]
+      ],
+      "s4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        -0.5
+       ]
+      ],
+      "s5": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        -0.5
+       ]
+      ],
+      "s6": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        -0.5
+       ]
+      ],
+      "s7": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        -0.5
+       ]
+      ],
+      "s8": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        -0.5
+       ]
+      ]
+     },
+     "kracht": {
+      "brug": 0.2
+     },
+     "fx": [
+      {
+       "soort": "glans",
+       "t": 0.5,
+       "x": -250,
+       "y": 160,
+       "x2": 250,
+       "y2": 160,
+       "maat": 0.7,
+       "duur": 0.5,
+       "kleur": "#ffffff",
+       "volg": ""
+      }
+     ],
+     "kreet": {
+      "t": 0.1,
+      "tekst": "LONDON"
+     }
+    },
+    {
+     "bij": "to curl",
+     "camera": [
+      [
+       0,
+       -180,
+       170,
+       2.2
+      ],
+      [
+       0.5,
+       -260,
+       140,
+       1.8
+      ],
+      [
+       1,
+       -330,
+       90,
+       1.5
+      ]
+     ],
+     "anim": {
+      "s2": [
+       [
+        0,
+        0,
+        0,
+        -0.5
+       ],
+       [
+        0.12,
+        0,
+        0,
+        -3
+       ],
+       [
+        0.6,
+        0,
+        0,
+        -28
+       ],
+       [
+        1,
+        0,
+        0,
+        -32
+       ]
+      ],
+      "s3": [
+       [
+        0,
+        0,
+        0,
+        -0.5
+       ],
+       [
+        0.12,
+        0,
+        0,
+        -3
+       ],
+       [
+        0.6,
+        0,
+        0,
+        -28
+       ],
+       [
+        1,
+        0,
+        0,
+        -32
+       ]
+      ],
+      "s4": [
+       [
+        0,
+        0,
+        0,
+        -0.5
+       ],
+       [
+        0.12,
+        0,
+        0,
+        -3
+       ],
+       [
+        0.6,
+        0,
+        0,
+        -28
+       ],
+       [
+        1,
+        0,
+        0,
+        -32
+       ]
+      ],
+      "s5": [
+       [
+        0,
+        0,
+        0,
+        -0.5
+       ],
+       [
+        0.12,
+        0,
+        0,
+        -3
+       ],
+       [
+        0.6,
+        0,
+        0,
+        -28
+       ],
+       [
+        1,
+        0,
+        0,
+        -32
+       ]
+      ],
+      "s6": [
+       [
+        0,
+        0,
+        0,
+        -0.5
+       ],
+       [
+        0.12,
+        0,
+        0,
+        -3
+       ],
+       [
+        0.6,
+        0,
+        0,
+        -28
+       ],
+       [
+        1,
+        0,
+        0,
+        -32
+       ]
+      ],
+      "s7": [
+       [
+        0,
+        0,
+        0,
+        -0.5
+       ],
+       [
+        0.12,
+        0,
+        0,
+        -3
+       ],
+       [
+        0.6,
+        0,
+        0,
+        -28
+       ],
+       [
+        1,
+        0,
+        0,
+        -32
+       ]
+      ],
+      "s8": [
+       [
+        0,
+        0,
+        0,
+        -0.5
+       ],
+       [
+        0.12,
+        0,
+        0,
+        -3
+       ],
+       [
+        0.6,
+        0,
+        0,
+        -28
+       ],
+       [
+        1,
+        0,
+        0,
+        -32
+       ]
+      ]
+     },
+     "kracht": {
+      "brug": 0.4
+     },
+     "fx": [
+      {
+       "soort": "glans",
+       "t": 0.1,
+       "x": -245,
+       "y": 167,
+       "x2": -206,
+       "y2": 143,
+       "maat": 0.6,
+       "duur": 0.4,
+       "kleur": "#ffffff",
+       "volg": "s2"
+      },
+      {
+       "soort": "stroom",
+       "t": 0.2,
+       "x": 395,
+       "y": 222,
+       "x2": 395,
+       "y2": 330,
+       "maat": 0.6,
+       "duur": 0.7,
+       "kleur": "#cfe9f2",
+       "volg": "s8"
+      },
+      {
+       "soort": "snelheid",
+       "t": 0.3,
+       "x": -200,
+       "y": 120,
+       "x2": 0,
+       "y2": 0,
+       "maat": 0.8,
+       "duur": 0.5,
+       "kleur": "#ffffff",
+       "volg": ""
+      }
+     ],
+     "kreet": null
+    },
+    {
+     "bij": "both ends touch",
+     "camera": [
+      [
+       0,
+       -330,
+       100,
+       1.5
+      ],
+      [
+       0.3,
+       -370,
+       150,
+       2.2
+      ],
+      [
+       1,
+       -350,
+       90,
+       1.65
+      ]
+     ],
+     "anim": {
+      "s2": [
+       [
+        0,
+        0,
+        0,
+        -32
+       ],
+       [
+        0.3,
+        0,
+        0,
+        -46
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -44.6
+       ],
+       [
+        0.7,
+        0,
+        0,
+        -45
+       ]
+      ],
+      "s3": [
+       [
+        0,
+        0,
+        0,
+        -32
+       ],
+       [
+        0.3,
+        0,
+        0,
+        -46
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -44.6
+       ],
+       [
+        0.7,
+        0,
+        0,
+        -45
+       ]
+      ],
+      "s4": [
+       [
+        0,
+        0,
+        0,
+        -32
+       ],
+       [
+        0.3,
+        0,
+        0,
+        -46
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -44.6
+       ],
+       [
+        0.7,
+        0,
+        0,
+        -45
+       ]
+      ],
+      "s5": [
+       [
+        0,
+        0,
+        0,
+        -32
+       ],
+       [
+        0.3,
+        0,
+        0,
+        -46
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -44.6
+       ],
+       [
+        0.7,
+        0,
+        0,
+        -45
+       ]
+      ],
+      "s6": [
+       [
+        0,
+        0,
+        0,
+        -32
+       ],
+       [
+        0.3,
+        0,
+        0,
+        -46
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -44.6
+       ],
+       [
+        0.7,
+        0,
+        0,
+        -45
+       ]
+      ],
+      "s7": [
+       [
+        0,
+        0,
+        0,
+        -32
+       ],
+       [
+        0.3,
+        0,
+        0,
+        -46
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -44.6
+       ],
+       [
+        0.7,
+        0,
+        0,
+        -45
+       ]
+      ],
+      "s8": [
+       [
+        0,
+        0,
+        0,
+        -32
+       ],
+       [
+        0.3,
+        0,
+        0,
+        -46
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -44.6
+       ],
+       [
+        0.7,
+        0,
+        0,
+        -45
+       ]
+      ]
+     },
+     "kracht": {
+      "brug": 0
+     },
+     "fx": [
+      {
+       "soort": "klap",
+       "t": 0.3,
+       "x": -400,
+       "y": 200,
+       "x2": 0,
+       "y2": 0,
+       "maat": 0.9,
+       "duur": 0.3,
+       "kleur": "#ffffff",
+       "volg": ""
+      },
+      {
+       "soort": "schok",
+       "t": 0.3,
+       "x": -400,
+       "y": 200,
+       "x2": 0,
+       "y2": 0,
+       "maat": 0.6,
+       "duur": 0.25,
+       "kleur": "#ffffff",
+       "volg": ""
+      },
+      {
+       "soort": "ring",
+       "t": 0.33,
+       "x": -350,
+       "y": 80,
+       "x2": 0,
+       "y2": 0,
+       "maat": 1.3,
+       "duur": 0.6,
+       "kleur": "#e8f4fa",
+       "volg": ""
+      }
+     ],
+     "kreet": {
+      "t": 0.35,
+      "tekst": "OCTAGON"
+     }
+    }
+   ]
+  },
+  "falkirk-wheel": {
+   "lucht": [
+    "#8fb9d8",
+    "#e6edef"
+   ],
+   "deeltjes": "geen",
+   "decor": [
+    {
+     "id": "decor0",
+     "diepte": 0.2,
+     "shots": null,
+     "svg": "<defs><linearGradient id='h0' x2='0' y2='1'><stop offset='0' stop-color='#93b3bc'/><stop offset='1' stop-color='#6a8d96'/></linearGradient></defs><path d='M-1000 250C-820 130 -620 170 -430 95C-260 35 -120 140 40 110C220 70 370 5 560 80C760 150 880 110 1000 140V1400H-1000Z' fill='url(#h0)'/><path d='M-1000 250C-820 130 -620 170 -430 95C-260 35 -120 140 40 110C220 70 370 5 560 80C760 150 880 110 1000 140' fill='none' stroke='#c9dde2' stroke-width='5' opacity='.5'/>"
+    },
+    {
+     "id": "decor1",
+     "diepte": 0.5,
+     "shots": null,
+     "svg": "<defs><linearGradient id='t1' x2='0' y2='1'><stop offset='0' stop-color='#5c8a5e'/><stop offset='1' stop-color='#2c4d34'/></linearGradient></defs><path d='M-1000 300C-940 230 -880 250 -840 270C-800 210 -720 220 -690 270C-640 230 -580 240 -540 285C-480 220 -400 230 -370 280C-320 240 -250 250 -210 290C-160 230 -80 240 -40 285C20 235 90 240 130 280C190 220 270 230 300 275C350 240 420 250 450 285C510 225 590 235 630 280C680 240 750 245 790 285C850 230 930 240 1000 280V1400H-1000Z' fill='url(#t1)'/><path d='M-840 270C-800 210 -720 220 -690 270M-540 285C-480 220 -400 230 -370 280M-210 290C-160 230 -80 240 -40 285M130 280C190 220 270 230 300 275M450 285C510 225 590 235 630 280' fill='none' stroke='#8fb88a' stroke-width='4' opacity='.45'/>"
+    },
+    {
+     "id": "decor2",
+     "diepte": 1,
+     "shots": null,
+     "svg": "<defs><linearGradient id='w2' x2='0' y2='1'><stop offset='0' stop-color='#7eaabd'/><stop offset='1' stop-color='#1f4253'/></linearGradient><linearGradient id='g2' x2='0' y2='1'><stop offset='0' stop-color='#6f9a5a'/><stop offset='1' stop-color='#2a4325'/></linearGradient></defs><path d='M-1000 296H1000V1400H-1000Z' fill='url(#w2)'/><path d='M-1000 297H1000' stroke='#d9ecf2' stroke-width='5' opacity='.6'/><path d='M-900 340H-620M-420 360H-160M80 345H330M520 375H860M-760 420H-500M-200 440H120M380 470H700M-600 530H-300M0 560H260' stroke='#e6f4f8' stroke-width='4' opacity='.25' stroke-linecap='round'/><path d='M-1000 760C-600 730 -200 780 200 750S700 770 1000 755V1400H-1000Z' fill='url(#g2)'/><path d='M-1000 760C-600 730 -200 780 200 750S700 770 1000 755' fill='none' stroke='#a9c98e' stroke-width='6' opacity='.5'/>"
+    },
+    {
+     "id": "decor3",
+     "diepte": 1.5,
+     "shots": [
+      1,
+      3
+     ],
+     "svg": "<defs><linearGradient id='r3' x2='0' y2='1'><stop offset='0' stop-color='#2d4a2a'/><stop offset='1' stop-color='#0e1a0e'/></linearGradient></defs><path d='M-1000 1400C-1000 1180 -900 1120 -760 1120S-560 1220 -540 1400Z' fill='url(#r3)'/><path d='M-900 1400C-910 1250 -880 1150 -860 1060C-856 1160 -866 1280 -868 1400Z' fill='url(#r3)'/><path d='M-820 1400C-840 1230 -800 1120 -770 1020C-772 1130 -790 1260 -790 1400Z' fill='url(#r3)'/><path d='M-720 1400C-700 1260 -680 1170 -640 1090C-660 1180 -676 1290 -690 1400Z' fill='url(#r3)'/><path d='M-640 1400C-650 1280 -630 1200 -600 1140C-608 1210 -616 1300 -614 1400Z' fill='url(#r3)'/>"
+    }
+   ],
+   "delen": [
+    {
+     "id": "pijlers",
+     "ouder": "",
+     "x": 0,
+     "y": 0,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='p1' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#8c8f8e'/><stop offset='.45' stop-color='#d9d8d2'/><stop offset='1' stop-color='#6f7270'/></linearGradient></defs><path d='M-72 330L-42 -10C-36 -44 36 -44 42 -10L72 330Z' fill='url(#p1)'/><path d='M-30 -20L-50 320M18 -20L36 320' stroke='#5e605f' stroke-width='2' opacity='.25'/><path d='M-40 -14C-30 -38 30 -38 40 -14' fill='none' stroke='#ffffff' stroke-width='4' opacity='.6'/>"
+    },
+    {
+     "id": "aquaduct",
+     "ouder": "pijlers",
+     "x": 300,
+     "y": -260,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='a1' x2='0' y2='1'><stop offset='0' stop-color='#e2e0d8'/><stop offset='1' stop-color='#86888a'/></linearGradient><linearGradient id='a2' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#7c7f80'/><stop offset='.5' stop-color='#cfcdc6'/><stop offset='1' stop-color='#6c6f70'/></linearGradient><linearGradient id='aw' x2='0' y2='1'><stop offset='0' stop-color='#9cc6d8'/><stop offset='1' stop-color='#4d7f96'/></linearGradient></defs><rect x='365' y='-232' width='48' height='564' fill='url(#a2)'/><rect x='560' y='-232' width='48' height='564' fill='url(#a2)'/><path d='M185 -298H640V-286H185Z' fill='url(#aw)'/><path d='M185 -290H640V-228C560 -214 300 -214 185 -228Z' fill='url(#a1)'/><path d='M185 -306H640V-298H185Z' fill='#a9aba8'/><path d='M188 -289H640' stroke='#ffffff' stroke-width='4' opacity='.7'/><path d='M200 -260H630M200 -245H630' stroke='#5c5f60' stroke-width='2' opacity='.2'/>"
+    },
+    {
+     "id": "wiel",
+     "ouder": "pijlers",
+     "x": 0,
+     "y": 0,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='wg' x2='0' y2='1'><stop offset='0' stop-color='#f4f7f9'/><stop offset='.55' stop-color='#b9c3cb'/><stop offset='1' stop-color='#6c7a86'/></linearGradient><radialGradient id='wh' cx='.4' cy='.3' r='.8'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#7d8a95'/></radialGradient></defs><path d='M-30 -40C-160 -70 -250 -150 -210 -250C-200 -275 -190 -295 -175 -310L-145 -275C-200 -205 -150 -110 30 -10Z' fill='url(#wg)' stroke='#5d6a75' stroke-width='3'/><path d='M30 40C160 70 250 150 210 250C200 275 190 295 175 310L145 275C200 205 150 110 -30 10Z' fill='url(#wg)' stroke='#5d6a75' stroke-width='3'/><path d='M20 -45C120 -90 190 -170 196 -262L166 -256C158 -180 100 -110 0 -30Z' fill='url(#wg)' stroke='#5d6a75' stroke-width='3'/><path d='M-20 45C-120 90 -190 170 -196 262L-166 256C-158 180 -100 110 0 30Z' fill='url(#wg)' stroke='#5d6a75' stroke-width='3'/><path d='M-40 -50C-170 -90 -240 -170 -185 -290M40 50C170 90 240 170 185 290' fill='none' stroke='#ffffff' stroke-width='5' opacity='.55' stroke-linecap='round'/><path d='M-60 -70L-180 -200M60 70L180 200' stroke='#4c5863' stroke-width='2' opacity='.2'/><circle r='58' fill='url(#wh)' stroke='#5d6a75' stroke-width='4'/><circle r='22' fill='#56636e'/><circle cx='-6' cy='-8' r='7' fill='#ffffff' opacity='.5'/>"
+    },
+    {
+     "id": "bakBoven",
+     "ouder": "wiel",
+     "x": 0,
+     "y": -260,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='bb' x2='0' y2='1'><stop offset='0' stop-color='#e9edf0'/><stop offset='1' stop-color='#6b7783'/></linearGradient><linearGradient id='bw' x2='0' y2='1'><stop offset='0' stop-color='#a8d0e0'/><stop offset='1' stop-color='#4f8299'/></linearGradient></defs><path d='M-185 -306H185V-288H-185Z' fill='#7b8792'/><path d='M-178 -298H178V-284H-178Z' fill='url(#bw)'/><path d='M-190 -290H190L176 -220C130 -202 -130 -202 -176 -220Z' fill='url(#bb)'/><path d='M-186 -288H186' stroke='#ffffff' stroke-width='4' opacity='.7'/><path d='M-150 -270H150M-140 -250H140' stroke='#4c5863' stroke-width='2' opacity='.18'/><circle cx='-192' cy='-260' r='14' fill='#5d6a75'/><circle cx='192' cy='-260' r='14' fill='#5d6a75'/>"
+    },
+    {
+     "id": "bakOnder",
+     "ouder": "wiel",
+     "x": 0,
+     "y": 260,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='bo' x2='0' y2='1'><stop offset='0' stop-color='#a8d0e0'/><stop offset='1' stop-color='#4f8299'/></linearGradient></defs><path d='M-185 214H185V232H-185Z' fill='#7b8792'/><path d='M-178 222H178V238H-178Z' fill='url(#bo)'/><circle cx='-192' cy='260' r='14' fill='#5d6a75'/><circle cx='192' cy='260' r='14' fill='#5d6a75'/>"
+    },
+    {
+     "id": "boot",
+     "ouder": "bakOnder",
+     "x": 0,
+     "y": 215,
+     "leven": "zweef",
+     "kracht": 0.5,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='bh' x2='0' y2='1'><stop offset='0' stop-color='#3f7a55'/><stop offset='1' stop-color='#173523'/></linearGradient><linearGradient id='bc' x2='0' y2='1'><stop offset='0' stop-color='#5c9a6e'/><stop offset='1' stop-color='#2c5a3c'/></linearGradient></defs><path d='M-150 205L140 205C150 215 152 230 140 248L-140 248C-152 232 -152 215 -150 205Z' fill='url(#bh)'/><path d='M-150 208H146' stroke='#a8322b' stroke-width='5'/><path d='M-105 172H95C102 172 104 176 104 182V206H-112V182C-112 176 -110 172 -105 172Z' fill='url(#bc)'/><path d='M-108 174H100' stroke='#d8ead9' stroke-width='3' opacity='.7'/><circle cx='-70' cy='190' r='7' fill='#f1e6c4'/><circle cx='-30' cy='190' r='7' fill='#f1e6c4'/><circle cx='10' cy='190' r='7' fill='#f1e6c4'/><circle cx='50' cy='190' r='7' fill='#f1e6c4'/><rect x='70' y='156' width='10' height='18' fill='#2b2b2b'/><path d='M-150 205L-160 188' stroke='#3a2a1a' stroke-width='4' stroke-linecap='round'/><circle cx='-134' cy='170' r='8' fill='#1f2a2a'/><path d='M-143 205C-145 190 -142 180 -134 178C-126 180 -123 190 -125 205Z' fill='#1f2a2a'/>"
+    },
+    {
+     "id": "randOnder",
+     "ouder": "bakOnder",
+     "x": 0,
+     "y": 260,
+     "leven": "stil",
+     "kracht": 0,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='ro' x2='0' y2='1'><stop offset='0' stop-color='#e9edf0'/><stop offset='1' stop-color='#6b7783'/></linearGradient></defs><path d='M-190 230H190L176 300C130 318 -130 318 -176 300Z' fill='url(#ro)'/><path d='M-186 232H186' stroke='#ffffff' stroke-width='4' opacity='.7'/><path d='M-150 252H150M-140 272H140M-120 292H120' stroke='#4c5863' stroke-width='2' opacity='.18'/>"
+    },
+    {
+     "id": "waterval",
+     "ouder": "randOnder",
+     "x": 0,
+     "y": 308,
+     "leven": "tril",
+     "kracht": 1,
+     "fase": 0,
+     "svg": "<defs><linearGradient id='wv' x2='0' y2='1'><stop offset='0' stop-color='#e8f6fb'/><stop offset='1' stop-color='#9cc9dc' stop-opacity='0'/></linearGradient></defs><path d='M-128 300C-126 330 -132 360 -128 400L-120 400C-118 360 -122 330 -120 300Z' fill='url(#wv)'/><path d='M-44 308C-42 340 -48 370 -44 420L-36 420C-34 370 -38 340 -36 308Z' fill='url(#wv)'/><path d='M56 308C58 336 52 366 56 410L64 410C66 366 62 336 64 308Z' fill='url(#wv)'/><path d='M130 300C132 326 126 352 130 390L138 390C140 352 136 326 138 300Z' fill='url(#wv)'/>"
+    }
+   ],
+   "shots": [
+    {
+     "bij": "",
+     "camera": [
+      [
+       0,
+       0,
+       30,
+       1
+      ],
+      [
+       1,
+       -40,
+       90,
+       1.2
+      ]
+     ],
+     "anim": {
+      "wiel": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0,
+        -4,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        10,
+        1,
+        1,
+        1
+       ]
+      ],
+      "bakOnder": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        -10,
+        1,
+        1,
+        1
+       ]
+      ],
+      "bakBoven": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        -10,
+        1,
+        1,
+        1
+       ]
+      ],
+      "waterval": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+       ]
+      ]
+     },
+     "kracht": {
+      "boot": 0.6
+     },
+     "fx": [
+      {
+       "soort": "glans",
+       "t": 0.25,
+       "x": -120,
+       "y": -180,
+       "x2": 0,
+       "y2": 0,
+       "maat": 1.2,
+       "duur": 0.6,
+       "kleur": "#ffffff",
+       "volg": ""
+      }
+     ],
+     "kreet": null
+    },
+    {
+     "bij": "it lifts whole",
+     "camera": [
+      [
+       0,
+       -45,
+       220,
+       2.1
+      ],
+      [
+       0.5,
+       -250,
+       10,
+       2.3
+      ],
+      [
+       1,
+       -130,
+       -200,
+       2
+      ]
+     ],
+     "anim": {
+      "wiel": [
+       [
+        0,
+        0,
+        0,
+        10,
+        1,
+        1,
+        1
+       ],
+       [
+        0.5,
+        0,
+        0,
+        90,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        150,
+        1,
+        1,
+        1
+       ]
+      ],
+      "bakOnder": [
+       [
+        0,
+        0,
+        0,
+        -10,
+        1,
+        1,
+        1
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -90,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        -150,
+        1,
+        1,
+        1
+       ]
+      ],
+      "bakBoven": [
+       [
+        0,
+        0,
+        0,
+        -10,
+        1,
+        1,
+        1
+       ],
+       [
+        0.5,
+        0,
+        0,
+        -90,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        -150,
+        1,
+        1,
+        1
+       ]
+      ],
+      "waterval": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       [
+        0.08,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ]
+      ]
+     },
+     "kracht": {
+      "boot": 1.2,
+      "waterval": 2
+     },
+     "fx": [
+      {
+       "soort": "spetter",
+       "t": 0.05,
+       "x": -45,
+       "y": 300,
+       "x2": 0,
+       "y2": 0,
+       "maat": 1.3,
+       "duur": 0.5,
+       "kleur": "#e3f4fb",
+       "volg": ""
+      },
+      {
+       "soort": "snelheid",
+       "t": 0.3,
+       "x": -260,
+       "y": 0,
+       "x2": 0,
+       "y2": 0,
+       "maat": 1,
+       "duur": 0.5,
+       "kleur": "#ffffff",
+       "volg": ""
+      }
+     ],
+     "kreet": null
+    },
+    {
+     "bij": "twenty-four metres",
+     "camera": [
+      [
+       0,
+       -120,
+       -200,
+       2
+      ],
+      [
+       0.3,
+       -40,
+       -150,
+       1.6
+      ],
+      [
+       1,
+       60,
+       0,
+       1
+      ]
+     ],
+     "anim": {
+      "wiel": [
+       [
+        0,
+        0,
+        0,
+        150,
+        1,
+        1,
+        1
+       ],
+       [
+        0.55,
+        0,
+        0,
+        184,
+        1,
+        1,
+        1
+       ],
+       [
+        0.8,
+        0,
+        0,
+        179,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        180,
+        1,
+        1,
+        1
+       ]
+      ],
+      "bakOnder": [
+       [
+        0,
+        0,
+        0,
+        -150,
+        1,
+        1,
+        1
+       ],
+       [
+        0.55,
+        0,
+        0,
+        -184,
+        1,
+        1,
+        1
+       ],
+       [
+        0.8,
+        0,
+        0,
+        -179,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        -180,
+        1,
+        1,
+        1
+       ]
+      ],
+      "bakBoven": [
+       [
+        0,
+        0,
+        0,
+        -150,
+        1,
+        1,
+        1
+       ],
+       [
+        0.55,
+        0,
+        0,
+        -184,
+        1,
+        1,
+        1
+       ],
+       [
+        0.8,
+        0,
+        0,
+        -179,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        -180,
+        1,
+        1,
+        1
+       ]
+      ],
+      "boot": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0.6,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        260,
+        0,
+        0,
+        1,
+        1,
+        1
+       ]
+      ],
+      "waterval": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0.35,
+        0,
+        8,
+        0,
+        1,
+        1,
+        0
+       ]
+      ]
+     },
+     "kracht": {
+      "boot": 0.8
+     },
+     "fx": [
+      {
+       "soort": "spetter",
+       "t": 0.45,
+       "x": 0,
+       "y": 300,
+       "x2": 0,
+       "y2": 0,
+       "maat": 1.6,
+       "duur": 0.6,
+       "kleur": "#e3f4fb",
+       "volg": ""
+      },
+      {
+       "soort": "ring",
+       "t": 0.55,
+       "x": 0,
+       "y": -260,
+       "x2": 0,
+       "y2": 0,
+       "maat": 1.2,
+       "duur": 0.5,
+       "kleur": "#ffffff",
+       "volg": ""
+      },
+      {
+       "soort": "glans",
+       "t": 0.7,
+       "x": 200,
+       "y": -310,
+       "x2": 0,
+       "y2": 0,
+       "maat": 1,
+       "duur": 0.5,
+       "kleur": "#ffffff",
+       "volg": ""
+      }
+     ],
+     "kreet": {
+      "t": 0.15,
+      "tekst": "24 M"
+     }
+    }
+   ]
+  }
+ },
+ "kreten": {
+  "LONDON": "plaats",
+  "OCTAGON": "https://en.wikipedia.org/wiki/The_Rolling_Bridge",
+  "24 M": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/falkirk-wheel",
+  "ISLAND": "https://montsaintmichel-guide.com/plan-your-visit/tides-guide/",
+  "2.8 KM": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110868",
+  "NO WAY!": "uitroep"
+ },
+ "feitencheck": [
+  "Rolling Bridge is buiten gebruik: \"curls up\" werd \"was built to curl\".",
+  "Falkirk 24 m: bevestigd (ICE).",
+  "Jindo 2,8 km: bevestigd (Korea Tourism).",
+  "Maeklong 4 ritten per richting = 8 per dag: bevestigd (Thai Train Guide, dienstregeling 2022)."
+ ]
+}
