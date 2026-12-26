@@ -35,7 +35,7 @@ def upload(k,f,m):
     op=m.get('publiceer_op')
     if op and D.datetime.fromisoformat(op.replace('Z','+00:00'))<D.datetime.now(D.timezone.utc)+D.timedelta(minutes=5):sys.exit('FOUT: publicatietijd ligt niet in de toekomst')
     oud=lijst(k)
-    if sum(x['geupload'][:10]==D.datetime.now(D.timezone.utc).strftime('%Y-%m-%d') for x in oud)>=6:sys.exit('FOUT: vandaag al genoeg uploads')
+    if sum(x['geupload'][:10]==D.datetime.now(D.timezone.utc).strftime('%Y-%m-%d') for x in oud)>=9:sys.exit('FOUT: vandaag al genoeg uploads')
     if any(x['titel']==m['titel'] for x in oud):sys.exit('FOUT: deze titel staat al op het kanaal')
     b=json.dumps({'snippet':{'title':m['titel'],'description':m['omschrijving'],'tags':m.get('tags',[]),'categoryId':str(m['categorie']),'defaultLanguage':'en'},'status':{'selfDeclaredMadeForKids':False,**({'privacyStatus':'private','publishAt':op} if op else {'privacyStatus':'public'})}}).encode()
     h,_=ga(API+'upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',b,{**k,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(os.path.getsize(f))},'POST')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|opening|mp4
+"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|opening|einde|mp4
 <map>/video.json = {titel,hookTitel[2],hook,items[5]{naam,zin,bron},slot,slotTitel[2],films{slug:film}}"""
 import http.server,threading,functools,re,json,base64,sys,os,subprocess,unicodedata
 from playwright.sync_api import sync_playwright
@@ -55,6 +55,9 @@ with sync_playwright() as p:
     if MODE=='sheet':
         d=g.evaluate("""async()=>{const L=Studio.len(),ts=[];for(let i=1;i<6;i++){const a=L[i][1],z=L[i+1][1];for(let k=0;k<8;k++)ts.push(a+(z-a)*(.12+.86*k/7.2))}const o=document.createElement('canvas');o.width=2160;o.height=2400;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));ts.forEach((v,i)=>{Studio.still(v);x.drawImage(document.getElementById('vc'),(i%8)*270,Math.floor(i/8)*480,270,480)});return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/sheet.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('sheet.jpg klaar')
+    elif MODE=='einde':
+        d=g.evaluate("""async()=>{const L=Studio.len(),z=L.at(-1)[1],o=document.createElement('canvas');o.width=8*270;o.height=2*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<16;i++){Studio.still(z+i*.19);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
+        open(D+'/einde.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('einde.jpg klaar')
     elif MODE=='opening':
         d=g.evaluate("""async()=>{const L=Studio.len(),z=L[1][1],o=document.createElement('canvas');o.width=8*270;o.height=3*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<24;i++){Studio.still(z*(i+.02)/24);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/opening.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('opening.jpg klaar')

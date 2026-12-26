@@ -34,6 +34,7 @@ Alleen als de map van jouw niche bestaat in de branch `claude/klaar` (0, 1 of 2)
 - `<id>` = tijd in milliseconden in base36, zodat video's op volgorde staan: `node -p "Date.now().toString(36)"`.
 - `python3 youtube.py lijst` geeft alle uploads met status, views en likes. Dit is de waarheid; het logboek kan achterlopen. Geeft het een FOUT: stop, maak geen video, en meld de letterlijke foutmelding.
 - Tel per dag met het veld `dag` in `logboek`. (De datum in `lijst` is bij een openbare video het moment van openbaar worden, niet van uploaden.) Staat een video uit `lijst` niet in het logboek, bepaal zijn niche dan uit de titel en neem de datum uit `lijst`. Zijn er vandaag al 5 uploads, of al een van deze niche: stop, bewaar niets, en meld dat in één zin. Zegt de startopdracht van de baas dat dit een extra ronde is, dan geldt alleen de grens van 5.
+- Uitzondering voor 2026-12-26, door de baas gevraagd: vandaag mogen er in totaal 3 van niche 0, 2 van niche 1 en 2 van niche 2 zijn (telling in `logboek`), en geldt de grens van 5 niet.
 - Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video ook op: engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
 
 ## 2. Leren (alleen als `logboek/leren-<dag>` nog niet bestaat)
@@ -54,7 +55,7 @@ Alleen als de map van jouw niche bestaat in de branch `claude/klaar` (0, 1 of 2)
 Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
 - `hook`: precies twee zinnen. Zin 1 gaat over nummer 1, maakt nieuwsgierig en noemt niet wat het is. Zin 2, max 6 woorden, zegt welke Top 5 het is. De videomaker laat bij zin 1 nummer 1 al bewegen, maar zwaar geblokt met een vraagteken erover, en flitst bij zin 2 langs de andere vier.
 - `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 15 woorden. Na nummer 3 een korte herinnering aan nummer 1.
-- `slot`: vraag die terugloopt naar de opening. `hookTitel` en `slotTitel`: twee regels van max 16 tekens.
+- `slot`: korte vraag aan de kijker over nummer 1, max 7 woorden. Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("If that made you go huh, like and subscribe!"). Zet dus zelf nergens anders "like" of "subscribe" in. `hookTitel` en `slotTitel`: twee regels van max 16 tekens.
 - `titel`: max 80 tekens, foutloos Engels, verraadt nummer 1 niet.
 
 ## 5. Feiten controleren
@@ -67,6 +68,7 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 - Maak per nummer een film. Het onderwerp doet wat de stem zegt: aanloop, snelle actie, uitveren. Elk shot een andere uitsnede, de camera beweegt altijd.
 - Schrijf elke film naar een eigen bestand en voeg samen onder `films` met als sleutel de naam in kleine letters met streepjes (zonder "the-" vooraan).
 - `python3 render.py videos/<id> check` en daarna `sheet`. Bekijk `sheet.jpg` met Read, streng: direct herkenbaar, anatomie klopt, niets zweeft los, past in beeld, gebeurt er echt iets? Verbeter en kijk opnieuw. Hooguit 3 rondes.
+- `python3 render.py videos/<id> einde` geeft 16 beelden van de afsluiter: controleer dat hij goed leesbaar is.
 - `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg`: elke seconde gebeurt er iets, nummer 1 is niet direct te herkennen, en de voorproef van de andere vier laat hun beste actie zien. Herken je nummer 1 meteen, geef die film dan in het voorlaatste shot een bredere of vreemdere uitsnede.
 
 ## 6b. Testpubliek (voor het renderen)
