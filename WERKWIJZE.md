@@ -50,6 +50,15 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 - Schrijf elke film naar een eigen bestand en voeg samen onder `films` met als sleutel de naam in kleine letters met streepjes (zonder "the-" vooraan).
 - `python3 render.py videos/<id> check` en daarna `sheet`. Bekijk `sheet.jpg` met Read, streng: direct herkenbaar, anatomie klopt, niets zweeft los, past in beeld, gebeurt er echt iets? Verbeter en kijk opnieuw. Hooguit 3 rondes.
 
+## 6b. Testpubliek (voor het renderen)
+Bekijk script en `sheet.jpg` vier keer opnieuw, elke keer als één van deze kijkers. Schrijf hun oordeel op zonder ze te laten overleggen, en wees zo streng als iemand die scrollt.
+- **Ongeduldige** (17): wil elke 2 seconden iets nieuws.
+- **Betweter** (34): haakt af bij onzin of overdrijving.
+- **Scroller** (22): geluid uit, half afgeleid, ziet alleen beeld en ondertitels.
+- **Fan** (28): houdt van weetjes, kent er al veel.
+Per kijker: `{wie, cijfer (1-10), weg (seconde waarop hij wegveegt, of null), zegt (1 zin simpel Nederlands)}`.
+Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat ze één keer opnieuw kijken. Bewaar het laatste oordeel eerlijk, ook als het slecht blijft. Feiten worden nooit minder juist om spannender te zijn. Botst hun mening met echte kijkcijfers, dan winnen de cijfers.
+
 ## 7. Maken en keuren
 - `python3 render.py videos/<id> mp4` in de voorgrond, tijdslimiet 10 minuten (duurt 4 tot 8 minuten).
 - Kijk naar beelden uit de mp4 (ffmpeg, 1 per seconde, naast elkaar). Controleer: 1080x1920, h264 en aac, 25 tot 45 seconden, geluid tussen -24 en -12 dB gemiddeld.
@@ -62,9 +71,10 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 - Nooit direct openbaar. Nooit twee keer uploaden: bij een onduidelijke fout eerst met get_data en get_action_history kijken of hij er al staat.
 
 ## 8b. Opslaan (één batch, zie boven)
-- `logboek/<id>`: niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, youtube_id, dag, geupload, openbaar_om (ISO, UTC), lengte, experiment.
+- `logboek/<id>`: niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, youtube_id, dag, geupload, openbaar_om (ISO, UTC), lengte, experiment (korte naam, of "nulmeting"), testpubliek (de 4 oordelen uit 6b).
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
-- `logboek/leren-<dag>` als je stap 2 deed.
+- `logboek/leren-<dag>` als je stap 2 deed. Is er een test afgerond, zet dan ook `uitslag`: 1 zin met wat er getest is, het verschil in cijfers en of het blijft.
+- `logboek/les-<dag>`, alleen in dezelfde ronde als stap 2: `{soort:"les", op, titel, tekst, vraag, antwoord}`. De baas is student ondernemerschap en wil AI en contentcreatie leren. `tekst` = max 90 woorden simpel Nederlands over één ding dat vandaag echt gebeurde (een keuze, fout, cijfer of oordeel van het testpubliek) en waarom. Niet herhalen wat al in een eerdere les stond. `vraag` = 1 oefenvraag, `antwoord` = max 2 zinnen.
 - `videos/<id>` (id,titel,hookTitel,hook,items,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
 
 ## 9. Melden
