@@ -17,7 +17,7 @@ Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 - `dag` = de datum (Europe/Amsterdam) waarop deze ronde begon.
 - `<id>` = tijd in milliseconden in base36, zodat video's op volgorde staan: `node -p "Date.now().toString(36)"`.
 - `python3 youtube.py lijst` geeft alle uploads met status, views en likes. Dit is de waarheid; het logboek kan achterlopen. Geeft het een FOUT: stop, maak geen video, en meld de letterlijke foutmelding.
-- Staan er vandaag (Europe/Amsterdam) al 5 uploads, of volgens logboek of titel al een van deze niche: stop.
+- Tel per dag met het veld `dag` in `logboek`. (De datum in `lijst` is bij een openbare video het moment van openbaar worden, niet van uploaden.) Staat een video uit `lijst` niet in het logboek, bepaal zijn niche dan uit de titel en neem de datum uit `lijst`. Zijn er vandaag al 5 uploads, of al een van deze niche: stop, bewaar niets, en meld dat in één zin.
 - Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video ook op: engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
 
 ## 2. Leren (alleen als `logboek/leren-<dag>` nog niet bestaat)
