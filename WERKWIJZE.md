@@ -34,7 +34,7 @@ Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 
 ## 4. Schrijven
 Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
-- `hook`: over nummer 1, verraadt niets, daarna één zin van max 6 woorden die zegt welke Top 5 het is.
+- `hook`: precies twee zinnen. Zin 1 gaat over nummer 1, maakt nieuwsgierig en noemt niet wat het is. Zin 2, max 6 woorden, zegt welke Top 5 het is. De videomaker laat bij zin 1 nummer 1 al bewegen, maar zwaar geblokt met een vraagteken erover, en flitst bij zin 2 langs de andere vier.
 - `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 15 woorden. Na nummer 3 een korte herinnering aan nummer 1.
 - `slot`: vraag die terugloopt naar de opening. `hookTitel` en `slotTitel`: twee regels van max 16 tekens.
 - `titel`: max 80 tekens, foutloos Engels, verraadt nummer 1 niet.
@@ -49,6 +49,7 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 - Maak per nummer een film. Het onderwerp doet wat de stem zegt: aanloop, snelle actie, uitveren. Elk shot een andere uitsnede, de camera beweegt altijd.
 - Schrijf elke film naar een eigen bestand en voeg samen onder `films` met als sleutel de naam in kleine letters met streepjes (zonder "the-" vooraan).
 - `python3 render.py videos/<id> check` en daarna `sheet`. Bekijk `sheet.jpg` met Read, streng: direct herkenbaar, anatomie klopt, niets zweeft los, past in beeld, gebeurt er echt iets? Verbeter en kijk opnieuw. Hooguit 3 rondes.
+- `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg`: elke seconde gebeurt er iets, nummer 1 is niet direct te herkennen, en de voorproef van de andere vier laat hun beste actie zien. Herken je nummer 1 meteen, geef die film dan in het voorlaatste shot een bredere of vreemdere uitsnede.
 
 ## 6b. Testpubliek (voor het renderen)
 Bekijk script en `sheet.jpg` vier keer opnieuw, elke keer als één van deze kijkers. Schrijf hun oordeel op zonder ze te laten overleggen, en wees zo streng als iemand die scrollt.
