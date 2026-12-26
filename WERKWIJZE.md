@@ -19,6 +19,13 @@ Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 - Sla alles op in ÉÉN `batch` in stap 8b, na de upload. Alleen nieuwe documenten, nooit een bestaand document wijzigen of verwijderen. Ook `huis/state` niet.
 - Wordt het opslaan geweigerd of blijft het wachten: de video staat dan al goed op YouTube. Probeer het niet anders, noem het in de melding.
 
+## 0. Staat er al een video klaar?
+Alleen als de startopdracht een klaarstaande video noemt (branch `claude/klaar`, map 0, 1 of 2). Die is al onderzocht, gemaakt en gekeurd in de hoofdchat van de baas. Sla dan stap 1 tot en met 7 en 8b over en maak geen nieuwe video:
+- `git fetch origin claude/klaar && git worktree add -f klaar FETCH_HEAD`
+- `python3 youtube.py lijst`: staat de titel er al, stop dan en meld dat.
+- `python3 youtube.py upload klaar/<map>/video.mp4 klaar/<map>/meta.json`
+- Meld alleen titel, link en status. Het huis wordt door de hoofdchat bijgewerkt.
+
 ## 1. Klaarzetten
 - Lees met ArtifactData (url HUIS) `huis/state` en alle documenten van `videos`, `logboek` en `cijfers`. Gebruik `out_dir` in een tijdelijke map.
 - Zet de inhoud van `huis/state` in `huis.json` in deze map. Velden: `a` werkafspraken per rol, `k` recept, `l` lessenboek, `n` de drie niches, `c` checklist. Tel bij `l` ook het veld `les` van alle `logboek/leren-*` op; bij tegenspraak wint de nieuwste.
