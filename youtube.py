@@ -12,11 +12,11 @@ def ga(url,data=None,kop={},methode=None):
         with U.urlopen(U.Request(url,data=data,headers=kop,method=methode),timeout=600) as r:return r.headers,json.loads(r.read() or '{}')
     except urllib.error.HTTPError as e:
         t=e.read().decode(errors='replace')
-        try:j=json.loads(t);f=j.get('error_description') or (j['error'].get('message') if isinstance(j.get('error'),dict) else j.get('error'))
+        try:j=json.loads(t);f=j['error'].get('message') if isinstance(j.get('error'),dict) else f"{j.get('error')} | {j.get('error_description')}"
         except Exception:f=t[:300]
         sys.exit(f'FOUT {e.code} bij {url.split("?")[0]}: {f}')
 def sleutel():
-    i,s=os.environ.get('YT_CLIENT_ID'),os.environ.get('YT_CLIENT_SECRET')
+    i,s=[(os.environ.get(n) or '').strip().strip('"\'').strip() for n in('YT_CLIENT_ID','YT_CLIENT_SECRET')]
     if not(i and s):sys.exit('FOUT: YT_CLIENT_ID of YT_CLIENT_SECRET ontbreekt in de omgeving')
     _,j=ga('https://oauth2.googleapis.com/token',P.urlencode({'grant_type':'refresh_token','client_id':i,'client_secret':s,'refresh_token':'via-proxy'}).encode(),{'Content-Type':'application/x-www-form-urlencoded'})
     return {'Authorization':'Bearer '+j['access_token']}
@@ -40,7 +40,11 @@ def upload(k,f,m):
     _,r=ga(h['Location'],open(f,'rb').read(),{**k,'Content-Type':'video/mp4'},'PUT')
     return {'id':r['id'],'url':'https://youtube.com/shorts/'+r['id'],'status':r['status']['privacyStatus'],'publiceer_op':r['status'].get('publishAt')}
 if __name__=='__main__':
-    a=sys.argv[1:];k=sleutel()
+    a=sys.argv[1:]
+    if a[0]=='vorm':# controleert alleen de vorm, toont nooit de codes zelf
+        i,s=[(os.environ.get(n) or '') for n in('YT_CLIENT_ID','YT_CLIENT_SECRET')];ja=lambda b:'ja' if b else 'NEE'
+        print('Client ID eindigt op .apps.googleusercontent.com:',ja(i.strip().endswith('.apps.googleusercontent.com')));print('Client secret begint met GOCSPX-:',ja(s.strip().startswith('GOCSPX-')));print('Client secret is 35 tekens:',ja(len(s.strip())==35));print('Geen spaties of aanhalingstekens:',ja(not any(c in i+s for c in ' "\'')));sys.exit()
+    k=sleutel()
     if a[0]=='kanaal':c=kanaal(k);print(c['snippet']['title'],c['statistics'])
     elif a[0]=='lijst':print(json.dumps(lijst(k),indent=1,ensure_ascii=False))
     elif a[0]=='upload':print(json.dumps(upload(k,a[1],json.load(open(a[2])))))
