@@ -17,7 +17,7 @@ Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 - `dag` = de datum (Europe/Amsterdam) waarop deze ronde begon.
 - `<id>` = tijd in milliseconden in base36, zodat video's op volgorde staan: `node -p "Date.now().toString(36)"`.
 - `python3 youtube.py lijst` geeft alle uploads met status, views en likes. Dit is de waarheid; het logboek kan achterlopen. Geeft het een FOUT: stop, maak geen video, en meld de letterlijke foutmelding.
-- Tel per dag met het veld `dag` in `logboek`. (De datum in `lijst` is bij een openbare video het moment van openbaar worden, niet van uploaden.) Staat een video uit `lijst` niet in het logboek, bepaal zijn niche dan uit de titel en neem de datum uit `lijst`. Zijn er vandaag al 5 uploads, of al een van deze niche: stop, bewaar niets, en meld dat in één zin.
+- Tel per dag met het veld `dag` in `logboek`. (De datum in `lijst` is bij een openbare video het moment van openbaar worden, niet van uploaden.) Staat een video uit `lijst` niet in het logboek, bepaal zijn niche dan uit de titel en neem de datum uit `lijst`. Zijn er vandaag al 5 uploads, of al een van deze niche: stop, bewaar niets, en meld dat in één zin. Zegt de startopdracht van de baas dat dit een extra ronde is, dan geldt alleen de grens van 5.
 - Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video ook op: engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
 
 ## 2. Leren (alleen als `logboek/leren-<dag>` nog niet bestaat)
@@ -29,7 +29,8 @@ Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 - Onthoud voor stap 8b: `logboek/leren-<dag>` = `{soort:"leren", op, tekst, les, experiment, details}`. `tekst` = hooguit 2 korte zinnen in gewoon Nederlands voor de baas. `les` = alleen als iets bewezen is, anders leeg. `details` = wat je zag en waarom.
 
 ## 3. Onderzoeken en bedenken
-- Zoek op internet naar een onderwerp binnen de niche. Bedenk 5 onderwerpen, kies het sterkste. Niet herhalen: niets uit `videos` of `logboek`, ook geen los item van de laatste 60 dagen.
+- Onderzoek eerst waar nu vraag naar is binnen de niche: welke Shorts en onderwerpen recent veel bekeken of gezocht worden, en waarom. Gebruik minstens 3 bronnen. Verzin geen kijkcijfers. Neem nooit andermans titel, script of volgorde over.
+- Bedenk daarna 8 onderwerpen. Geef elk een cijfer van 1 tot 10 voor: vraag, nieuwsgierigheid, hoe goed je het kunt laten ZIEN, en hoe goed de feiten te bewijzen zijn. Kies het hoogste totaal. Bewaar bij 8b in `logboek/<id>` het veld `waarom`: 1 zin met de keuze en de sterkste aanwijzing voor vraag. Niet herhalen: niets uit `videos` of `logboek`, ook geen los item van de laatste 60 dagen.
 - Kies dingen waarbij je in 5 seconden iets kunt ZIEN gebeuren. Geen echte personen, merken, bekende figuren, slachtoffers of recente rampen.
 - Nummer 1 is echt het sterkst en maakt de belofte van de opening waar.
 
@@ -67,14 +68,14 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 - Beoordeel als een vreemde die doorscrolt: hook 1-10, beeld 1-10, feiten goed/fout. Onder de 8 of een fout feit: verbeteren. Lukt dat niet, dan NIET uploaden. Geen video is beter dan een slechte.
 
 ## 8. Uploaden
-- Maak `videos/<id>/meta.json`: `{titel, omschrijving, tags (5 tot 8), categorie, publiceer_op}`. categorie: 15 (dieren), 19 (reizen) of 28 (natuur en wetenschap). publiceer_op = nu + 2 uur 10 minuten, ISO in UTC.
+- Maak `videos/<id>/meta.json`: `{titel, omschrijving, tags (5 tot 8), categorie}`. categorie: 15 (dieren), 19 (reizen) of 28 (natuur en wetenschap). De video is na het uploaden METEEN openbaar en niemand kijkt meer mee. Kijk daarom vlak voor de upload nog één keer de hele video na (1 beeld per seconde) en lees titel en omschrijving na op fouten. Bij twijfel over een feit of beeld: eerst verbeteren, en lukt dat niet, dan niet uploaden.
 - Omschrijving: één zin, dan `Sources:` met de 5 bron-urls, dan `Animated and voiced with the help of AI.`, dan 3 hashtags inclusief #shorts.
-- `python3 youtube.py upload videos/<id>/video.mp4 videos/<id>/meta.json`. Het script weigert een ander kanaal, een dubbele titel en minder dan 2 uur privé. Ga daar nooit omheen.
+- `python3 youtube.py upload videos/<id>/video.mp4 videos/<id>/meta.json`. Het script weigert een ander kanaal, een dubbele titel en te veel uploads op een dag. Ga daar nooit omheen.
 - Onduidelijke fout: eerst `python3 youtube.py lijst` om te zien of hij er al staat. Nooit twee keer uploaden.
 - Gebruik geen Windsor-upload en geen `publiceer.sh`.
 
 ## 8b. Opslaan (één batch, zie boven)
-- `logboek/<id>`: niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, youtube_id, dag, geupload, openbaar_om (ISO, UTC), lengte, experiment (korte naam, of "nulmeting"), testpubliek (de 4 oordelen uit 6b).
+- `logboek/<id>`: niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, youtube_id, dag, geupload, openbaar_om (ISO, UTC, gelijk aan geupload), lengte, experiment (korte naam, of "nulmeting"), testpubliek (de 4 oordelen uit 6b).
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
 - `logboek/leren-<dag>` als je stap 2 deed. Is er een test afgerond, zet dan ook `uitslag`: 1 zin met wat er getest is, het verschil in cijfers en of het blijft.
 - `logboek/les-<dag>`, alleen in dezelfde ronde als stap 2: `{soort:"les", op, titel, tekst, vraag, antwoord}`. De baas is student ondernemerschap en wil AI en contentcreatie leren. `tekst` = max 90 woorden simpel Nederlands over één ding dat vandaag echt gebeurde (een keuze, fout, cijfer of oordeel van het testpubliek) en waarom. Niet herhalen wat al in een eerdere les stond. `vraag` = 1 oefenvraag, `antwoord` = max 2 zinnen.
@@ -82,6 +83,6 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 
 ## 9. Melden
 Sluit af met een bericht van hooguit 4 korte regels in het Nederlands, want dit wordt de melding op de telefoon:
-titel, "openbaar om UU:MM", link https://youtube.com/shorts/<youtube_id>, en wat er geleerd is of waarop de baas moet letten.
+titel, "staat online", link https://youtube.com/shorts/<youtube_id>, en wat er geleerd is of waarop de baas moet letten.
 Geen video geüpload, om welke reden ook: bewaar in één keer als nieuw document `logboek/fout-<dag>-<nichenr>`: `{soort:"fout", dag, nichenr, niche, op, stap, reden, actie}`. `actie` = wat de baas moet doen, leeg als hij niets hoeft.
 Ging het mis: zeg welke stap, waarom, en of de baas iets moet doen.

@@ -2,8 +2,8 @@
 """Eigen koppeling met YouTube.
   python3 youtube.py kanaal                      welk kanaal is gekoppeld
   python3 youtube.py lijst                       laatste 50 uploads met status en cijfers
-  python3 youtube.py upload video.mp4 meta.json  upload als prive met publicatietijd
-meta.json = {titel, omschrijving, tags[], categorie, publiceer_op (ISO, UTC)}
+  python3 youtube.py upload video.mp4 meta.json  upload; meteen openbaar, of met publiceer_op eerst prive
+meta.json = {titel, omschrijving, tags[], categorie, publiceer_op (ISO, UTC, mag weg)}
 Het refresh token staat NIET hier: de beveiligde proxy van Claude voegt het toe aan het tokenverzoek."""
 import json,os,sys,datetime as D,urllib.request as U,urllib.parse as P,urllib.error
 KANAAL='UCPM2JiZ0HLd5x4fxiS4dg-Q';API='https://www.googleapis.com/'
@@ -32,10 +32,12 @@ def lijst(k):
 def upload(k,f,m):
     kanaal(k)
     if len(m['titel'])>100:sys.exit('FOUT: titel te lang')
-    if D.datetime.fromisoformat(m['publiceer_op'].replace('Z','+00:00'))<D.datetime.now(D.timezone.utc)+D.timedelta(hours=2):sys.exit('FOUT: publicatietijd moet minstens 2 uur later zijn')
+    op=m.get('publiceer_op')
+    if op and D.datetime.fromisoformat(op.replace('Z','+00:00'))<D.datetime.now(D.timezone.utc)+D.timedelta(minutes=5):sys.exit('FOUT: publicatietijd ligt niet in de toekomst')
     oud=lijst(k)
+    if sum(x['geupload'][:10]==D.datetime.now(D.timezone.utc).strftime('%Y-%m-%d') for x in oud)>=6:sys.exit('FOUT: vandaag al genoeg uploads')
     if any(x['titel']==m['titel'] for x in oud):sys.exit('FOUT: deze titel staat al op het kanaal')
-    b=json.dumps({'snippet':{'title':m['titel'],'description':m['omschrijving'],'tags':m.get('tags',[]),'categoryId':str(m['categorie']),'defaultLanguage':'en'},'status':{'privacyStatus':'private','publishAt':m['publiceer_op'],'selfDeclaredMadeForKids':False}}).encode()
+    b=json.dumps({'snippet':{'title':m['titel'],'description':m['omschrijving'],'tags':m.get('tags',[]),'categoryId':str(m['categorie']),'defaultLanguage':'en'},'status':{'selfDeclaredMadeForKids':False,**({'privacyStatus':'private','publishAt':op} if op else {'privacyStatus':'public'})}}).encode()
     h,_=ga(API+'upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',b,{**k,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(os.path.getsize(f))},'POST')
     _,r=ga(h['Location'],open(f,'rb').read(),{**k,'Content-Type':'video/mp4'},'PUT')
     return {'id':r['id'],'url':'https://youtube.com/shorts/'+r['id'],'status':r['status']['privacyStatus'],'publiceer_op':r['status'].get('publishAt')}
