@@ -20,7 +20,7 @@ Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 - Wordt het opslaan geweigerd of blijft het wachten: de video staat dan al goed op YouTube. Probeer het niet anders, noem het in de melding.
 
 ## 0. Staat er al een video klaar?
-Alleen als de startopdracht een klaarstaande video noemt (branch `claude/klaar`, map 0, 1 of 2). Die is al onderzocht, gemaakt en gekeurd in de hoofdchat van de baas. Sla dan stap 1 tot en met 7 en 8b over en maak geen nieuwe video:
+Alleen als de map van jouw niche bestaat in de branch `claude/klaar` (0, 1 of 2) en de titel nog niet op het kanaal staat. Die is al onderzocht, gemaakt en gekeurd in de hoofdchat van de baas. Sla dan stap 1 tot en met 7 en 8b over en maak geen nieuwe video:
 - `git fetch origin claude/klaar && git worktree add -f klaar FETCH_HEAD`
 - `python3 youtube.py lijst`: staat de titel er al, stop dan en meld dat.
 - `python3 youtube.py upload klaar/<map>/video.mp4 klaar/<map>/meta.json`
