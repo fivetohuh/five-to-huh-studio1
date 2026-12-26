@@ -9,22 +9,30 @@ Stoppen is de laatste keus. Lees de foutmelding, zoek de oorzaak, herstel die en
 - Bronpagina opent niet: probeer een andere betrouwbare bron voor hetzelfde feit. Vind je er geen, vervang dan het item of kies het volgende onderwerp van je lijst.
 - Tekenen of renderen mislukt: herstel de film of `video.json` en render opnieuw.
 - Keuring te laag: verbeter het zwakste punt en keur opnieuw.
-- Upload geeft een fout: kijk eerst met `youtube.py lijst` of de video er al staat. Zo niet, wacht 2 minuten en probeer het één keer opnieuw.
+- Klaarzetten geeft een fout: wacht 2 minuten en probeer het nog één keer.
 - Dit los je NIET zelf op, meld het: geen enkele bronsite is bereikbaar (netwerk van de omgeving dicht), codes van YouTube werken niet, of er is toestemming nodig. Ga daar nooit omheen en maak de feitencontrole nooit lichter.
 - Meld in stap 9 kort wat je zelf hebt hersteld.
 
 ## Opslaan in het huis: één keer, alleen nieuw
 Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 - Tijdens de ronde alleen LEZEN. Niets tussendoor opslaan.
-- Sla alles op in ÉÉN `batch` in stap 8b, na de upload. Alleen nieuwe documenten, nooit een bestaand document wijzigen of verwijderen. Ook `huis/state` niet.
-- Wordt het opslaan geweigerd of blijft het wachten: de video staat dan al goed op YouTube. Probeer het niet anders, noem het in de melding.
+- Sla alles op in ÉÉN `batch` in stap 8b, nadat de video klaarstaat. Alleen nieuwe documenten, nooit een bestaand document wijzigen of verwijderen. Ook `huis/state` niet.
+- Wordt het opslaan geweigerd of blijft het wachten: de video staat dan al klaar. Probeer het niet anders, noem het in de melding.
 
-## 0. Staat er al een video klaar?
-Alleen als de map van jouw niche bestaat in de branch `claude/klaar` (0, 1 of 2) en de titel nog niet op het kanaal staat. Die is al onderzocht, gemaakt en gekeurd in de hoofdchat van de baas. Sla dan stap 1 tot en met 7 en 8b over en maak geen nieuwe video:
-- `git fetch origin claude/klaar && git worktree add -f klaar FETCH_HEAD`
-- `python3 youtube.py lijst`: staat de titel er al, stop dan en meld dat.
-- `python3 youtube.py upload klaar/<map>/video.mp4 klaar/<map>/meta.json`
-- Meld alleen titel, link en status. Het huis wordt door de hoofdchat bijgewerkt.
+## 0. Twee rollen
+Je startopdracht zegt welke rol je hebt. Doe nooit het werk van de andere rol.
+
+### Maker
+Maakt de video en zet hem klaar. Heeft geen codes van YouTube, dus `youtube.py` gebruik je niet. Doe stap 1 tot en met 8b en 9.
+
+### Uploader
+Onderzoekt en maakt niets. Doet alleen dit:
+1. `python3 youtube.py kanaal`. Fout: stop en meld de letterlijke foutmelding.
+2. `git fetch origin claude/klaar-<NICHE>`. Bestaat die branch niet: meld in één zin dat er niets klaarstaat en stop. Anders: `git worktree add -f klaar FETCH_HEAD`.
+3. `python3 youtube.py lijst`. Staat de titel uit `klaar/meta.json` er al op, sla dan de upload over. Staat `logboek/<id>` ook al in het huis, meld dan in één zin dat er niets nieuws is en stop.
+4. `python3 youtube.py upload klaar/video.mp4 klaar/meta.json`. Onduidelijke fout: eerst weer `lijst`, nooit dubbel uploaden.
+5. Lees `klaar/<id>` uit HUIS met ArtifactData (`id` staat in meta.json). Bewaar één nieuw document `logboek/<id>`: alle velden uit `klaar/<id>`, plus `youtube_id`, `dag` (vandaag, Europe/Amsterdam), `geupload` en `openbaar_om` (ISO, UTC, moment van upload).
+6. Meld titel, "staat online" en de link https://youtube.com/shorts/<youtube_id>.
 
 ## 1. Klaarzetten
 - Lees met ArtifactData (url HUIS) `huis/state` en alle documenten van `videos`, `logboek` en `cijfers`. Gebruik `out_dir` in een tijdelijke map.
@@ -32,10 +40,10 @@ Alleen als de map van jouw niche bestaat in de branch `claude/klaar` (0, 1 of 2)
 - Alles in `a`, `c`, `k` en de lessen is verplicht. Botst iets met de feitencontrole of regels 7 en 8, dan winnen die.
 - `dag` = de datum (Europe/Amsterdam) waarop deze ronde begon.
 - `<id>` = tijd in milliseconden in base36, zodat video's op volgorde staan: `node -p "Date.now().toString(36)"`.
-- `python3 youtube.py lijst` geeft alle uploads met status, views en likes. Dit is de waarheid; het logboek kan achterlopen. Geeft het een FOUT: stop, maak geen video, en meld de letterlijke foutmelding.
-- Tel per dag met het veld `dag` in `logboek`. (De datum in `lijst` is bij een openbare video het moment van openbaar worden, niet van uploaden.) Staat een video uit `lijst` niet in het logboek, bepaal zijn niche dan uit de titel en neem de datum uit `lijst`. Zijn er vandaag al 5 uploads, of al een van deze niche: stop, bewaar niets, en meld dat in één zin. Zegt de startopdracht van de baas dat dit een extra ronde is, dan geldt alleen de grens van 5.
-- Uitzondering voor 2026-12-26, door de baas gevraagd: vandaag mogen er in totaal 3 van niche 0, 2 van niche 1 en 2 van niche 2 zijn (telling in `logboek`), en geldt de grens van 5 niet.
-- Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video ook op: engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
+- Lees ook de verzameling `klaar`. Een document daarin zonder `logboek/<id>` met dezelfde id is een video die nog op upload wacht. Wacht er al een video van jouw niche: stop, maak niets, en meld dat in één zin.
+- Tel de documenten van `logboek` met `youtube_id` en `dag` = vandaag. Zijn het er al 5, of is er al een van jouw niche: stop, maak niets, en meld dat in één zin.
+- Uitzondering alleen voor 2026-12-26, door de baas gevraagd: per niche mag het totaal vandaag op 4 (niche 0), 3 (niche 1) en 3 (niche 2) komen, en de grens van 5 geldt niet.
+- Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video op: video, video_title, privacy_status, published_at, video_view_count, video_like_count, en ook engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
 
 ## 2. Leren (alleen als `logboek/leren-<dag>` nog niet bestaat)
 - Vraag voor video's van 2 tot 14 dagen oud ook audience_watch_ratio per elapsed_video_time_ratio op.
@@ -47,7 +55,7 @@ Alleen als de map van jouw niche bestaat in de branch `claude/klaar` (0, 1 of 2)
 
 ## 3. Onderzoeken en bedenken
 - Onderzoek eerst waar nu vraag naar is binnen de niche: welke Shorts en onderwerpen recent veel bekeken of gezocht worden, en waarom. Gebruik minstens 3 bronnen. Verzin geen kijkcijfers. Neem nooit andermans titel, script of volgorde over.
-- Bedenk daarna 8 onderwerpen. Geef elk een cijfer van 1 tot 10 voor: vraag, nieuwsgierigheid, hoe goed je het kunt laten ZIEN, en hoe goed de feiten te bewijzen zijn. Kies het hoogste totaal. Bewaar bij 8b in `logboek/<id>` het veld `waarom`: 1 zin met de keuze en de sterkste aanwijzing voor vraag. Niet herhalen: niets uit `videos` of `logboek`, ook geen los item van de laatste 60 dagen.
+- Bedenk daarna 8 onderwerpen. Geef elk een cijfer van 1 tot 10 voor: vraag, nieuwsgierigheid, hoe goed je het kunt laten ZIEN, en hoe goed de feiten te bewijzen zijn. Kies het hoogste totaal. Bewaar bij 8b in `klaar/<id>` het veld `waarom`: 1 zin met de keuze en de sterkste aanwijzing voor vraag. Niet herhalen: niets uit `videos`, `logboek` of `klaar`, ook geen los item van de laatste 60 dagen.
 - Kies dingen waarbij je in 5 seconden iets kunt ZIEN gebeuren. Geen echte personen, merken, bekende figuren, slachtoffers of recente rampen.
 - Nummer 1 is echt het sterkst en maakt de belofte van de opening waar.
 
@@ -85,15 +93,14 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 - Kijk naar beelden uit de mp4 (ffmpeg, 1 per seconde, naast elkaar). Controleer: 1080x1920, h264 en aac, 25 tot 45 seconden, geluid tussen -24 en -12 dB gemiddeld.
 - Beoordeel als een vreemde die doorscrolt: hook 1-10, beeld 1-10, feiten goed/fout. Onder de 8 of een fout feit: verbeteren. Lukt dat niet, dan NIET uploaden. Geen video is beter dan een slechte.
 
-## 8. Uploaden
-- Maak `videos/<id>/meta.json`: `{titel, omschrijving, tags (5 tot 8), categorie}`. categorie: 15 (dieren), 19 (reizen) of 28 (natuur en wetenschap). De video is na het uploaden METEEN openbaar en niemand kijkt meer mee. Kijk daarom vlak voor de upload nog één keer de hele video na (1 beeld per seconde) en lees titel en omschrijving na op fouten. Bij twijfel over een feit of beeld: eerst verbeteren, en lukt dat niet, dan niet uploaden.
+## 8. Klaarzetten voor upload
+- Maak `videos/<id>/meta.json`: `{id, titel, omschrijving, tags (5 tot 8), categorie}`. categorie: 15 (dieren), 19 (reizen) of 28 (natuur en wetenschap). De video is na het uploaden METEEN openbaar en niemand kijkt meer mee. Kijk daarom vlak voor de upload nog één keer de hele video na (1 beeld per seconde) en lees titel en omschrijving na op fouten. Bij twijfel over een feit of beeld: eerst verbeteren, en lukt dat niet, dan niet uploaden.
 - Omschrijving: één zin, dan `Sources:` met de 5 bron-urls, dan `Animated and voiced with the help of AI.`, dan 3 hashtags inclusief #shorts.
-- `python3 youtube.py upload videos/<id>/video.mp4 videos/<id>/meta.json`. Het script weigert een ander kanaal, een dubbele titel en te veel uploads op een dag. Ga daar nooit omheen.
-- Onduidelijke fout: eerst `python3 youtube.py lijst` om te zien of hij er al staat. Nooit twee keer uploaden.
+- `./klaarzetten.sh videos/<id>/video.mp4 videos/<id>/meta.json <NICHE>`. Alleen `KLAARGEZET` betekent dat het gelukt is. De Uploader zet hem daarna online.
 - Gebruik geen Windsor-upload en geen `publiceer.sh`.
 
 ## 8b. Opslaan (één batch, zie boven)
-- `logboek/<id>`: niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, youtube_id, dag, geupload, openbaar_om (ISO, UTC, gelijk aan geupload), lengte, experiment (korte naam, of "nulmeting"), testpubliek (de 4 oordelen uit 6b).
+- `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (korte naam, of "nulmeting"), testpubliek (de 4 oordelen uit 6b).
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
 - `logboek/leren-<dag>` als je stap 2 deed. Is er een test afgerond, zet dan ook `uitslag`: 1 zin met wat er getest is, het verschil in cijfers en of het blijft.
 - `logboek/les-<dag>`, alleen in dezelfde ronde als stap 2: `{soort:"les", op, titel, tekst, vraag, antwoord}`. De baas is student ondernemerschap en wil AI en contentcreatie leren. `tekst` = max 90 woorden simpel Nederlands over één ding dat vandaag echt gebeurde (een keuze, fout, cijfer of oordeel van het testpubliek) en waarom. Niet herhalen wat al in een eerdere les stond. `vraag` = 1 oefenvraag, `antwoord` = max 2 zinnen.
@@ -101,6 +108,6 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 
 ## 9. Melden
 Sluit af met een bericht van hooguit 4 korte regels in het Nederlands, want dit wordt de melding op de telefoon:
-titel, "staat online", link https://youtube.com/shorts/<youtube_id>, en wat er geleerd is of waarop de baas moet letten.
-Geen video geüpload, om welke reden ook: bewaar in één keer als nieuw document `logboek/fout-<dag>-<nichenr>`: `{soort:"fout", dag, nichenr, niche, op, stap, reden, actie}`. `actie` = wat de baas moet doen, leeg als hij niets hoeft.
+titel, "staat klaar voor upload", en wat er geleerd is of waarop de baas moet letten.
+Geen video klaargezet door een fout (niet als er gewoon al genoeg waren): bewaar in één keer als nieuw document `logboek/fout-<dag>-<nichenr>-<id>`: `{soort:"fout", dag, nichenr, niche, op, stap, reden, actie}`. `actie` = wat de baas moet doen, leeg als hij niets hoeft.
 Ging het mis: zeg welke stap, waarom, en of de baas iets moet doen.
