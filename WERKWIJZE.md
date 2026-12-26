@@ -63,8 +63,9 @@ Onderzoekt en maakt niets. Doet alleen dit:
 Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
 - `hook`: precies twee zinnen. Zin 1 gaat over nummer 1, maakt nieuwsgierig en noemt niet wat het is. Zin 2, max 6 woorden, zegt welke Top 5 het is. De videomaker laat bij zin 1 nummer 1 al bewegen, maar zwaar geblokt met een vraagteken erover, en flitst bij zin 2 langs de andere vier.
 - `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 15 woorden. Na nummer 3 een korte herinnering aan nummer 1.
-- `slot`: korte vraag aan de kijker over nummer 1, max 7 woorden. Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("If that made you go huh, like and subscribe!"). Zet dus zelf nergens anders "like" of "subscribe" in. `hookTitel` en `slotTitel`: twee regels van max 16 tekens.
-- `titel`: max 80 tekens, foutloos Engels, verraadt nummer 1 niet.
+- `slot`: korte vraag aan de kijker over nummer 1, max 7 woorden. Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("If that made you go huh, like and subscribe!"). Zet dus zelf nergens anders "like" of "subscribe" in. `slotTitel`: twee regels van max 16 tekens. Een `hookTitel` maak je niet meer.
+- Beeld in de opening: de naam van de Top 5 staat groot in beeld ("TOP 5 STRANGEST WATERFALLS"). Die komt vanzelf uit `titel`, alles na `| Top 5`. De spoiler over nummer 1 komt alleen van de stem en de ondertitels.
+- `titel`: altijd in de vorm `<nieuwsgierige zin>?! | Top 5 <onderwerp>`, met een onderwerp van max 28 tekens. Max 80 tekens, foutloos Engels, verraadt nummer 1 niet.
 
 ## 5. Feiten controleren
 - Open voor ELK feit de pagina zelf en zoek voor elk getal, "biggest/only/first" en alles in de tegenwoordige tijd een tweede bron. Klopt het vandaag nog? (Een brug die ooit bewoog, kan nu buiten gebruik zijn.)
@@ -104,7 +105,7 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
 - `logboek/leren-<dag>` als je stap 2 deed. Is er een test afgerond, zet dan ook `uitslag`: 1 zin met wat er getest is, het verschil in cijfers en of het blijft.
 - `logboek/les-<dag>`, alleen in dezelfde ronde als stap 2: `{soort:"les", op, titel, tekst, vraag, antwoord}`. De baas is student ondernemerschap en wil AI en contentcreatie leren. `tekst` = max 90 woorden simpel Nederlands over één ding dat vandaag echt gebeurde (een keuze, fout, cijfer of oordeel van het testpubliek) en waarom. Niet herhalen wat al in een eerdere les stond. `vraag` = 1 oefenvraag, `antwoord` = max 2 zinnen.
-- `videos/<id>` (id,titel,hookTitel,hook,items,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
+- `videos/<id>` (id,titel,hook,items,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
 
 ## 9. Melden
 Sluit af met een bericht van hooguit 4 korte regels in het Nederlands, want dit wordt de melding op de telefoon:

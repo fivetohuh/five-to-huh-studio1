@@ -15,7 +15,7 @@ def check():
         for w in words:
             if w in T(v[k]).split():e.append(f'{k} verraadt nummer 1: "{w}"')
     for w in words:
-        if w in T(' '.join(v['hookTitel'])).split():e.append(f'hookTitel verraadt nummer 1: "{w}"')
+        if w in T(' '.join(v.get('hookTitel') or [])).split():e.append(f'hookTitel verraadt nummer 1: "{w}"')
     if len(v['titel'])>90:e.append('titel langer dan 90 tekens')
     said=T(' '.join([v['hook'],v['slot']]+[i['zin'] for i in v['items']]))
     for i in v['items']:
