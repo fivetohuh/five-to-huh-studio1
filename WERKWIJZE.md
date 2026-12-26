@@ -16,8 +16,9 @@ Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
 - Alles in `a`, `c`, `k` en de lessen is verplicht. Botst iets met de feitencontrole of regels 7 en 8, dan winnen die.
 - `dag` = de datum (Europe/Amsterdam) waarop deze ronde begon.
 - `<id>` = tijd in milliseconden in base36, zodat video's op volgorde staan: `node -p "Date.now().toString(36)"`.
-- Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video op: video, video_title, video_category, privacy_status, views, engaged_views, average_view_percentage, likes, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25.
-- YouTube is de waarheid, het logboek kan achterlopen. Staan er vandaag al 5 uploads, of al een van deze niche: stop. (Kijk naar logboek, en naar `get_action_history` voor uploads van vandaag.)
+- `python3 youtube.py lijst` geeft alle uploads met status, views en likes. Dit is de waarheid; het logboek kan achterlopen. Geeft het een FOUT: stop, maak geen video, en meld de letterlijke foutmelding.
+- Staan er vandaag (Europe/Amsterdam) al 5 uploads, of volgens logboek of titel al een van deze niche: stop.
+- Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video ook op: engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
 
 ## 2. Leren (alleen als `logboek/leren-<dag>` nog niet bestaat)
 - Vraag voor video's van 2 tot 14 dagen oud ook audience_watch_ratio per elapsed_video_time_ratio op.
@@ -66,10 +67,11 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 - Beoordeel als een vreemde die doorscrolt: hook 1-10, beeld 1-10, feiten goed/fout. Onder de 8 of een fout feit: verbeteren. Lukt dat niet, dan NIET uploaden. Geen video is beter dan een slechte.
 
 ## 8. Uploaden
-- `bash publiceer.sh videos/<id>/video.mp4 <id>` geeft een openbare link.
-- Windsor `youtube_upload_video`: account uit `get_connectors` (controleer met get_data dat channel_title "Five to huh?!" is), privacy_status `private`, publish_at = nu + 2 uur 10 minuten, made_for_kids false, category_id 15 (dieren), 19 (reizen) of 28 (natuur en wetenschap), 5 tot 8 tags.
+- Maak `videos/<id>/meta.json`: `{titel, omschrijving, tags (5 tot 8), categorie, publiceer_op}`. categorie: 15 (dieren), 19 (reizen) of 28 (natuur en wetenschap). publiceer_op = nu + 2 uur 10 minuten, ISO in UTC.
 - Omschrijving: één zin, dan `Sources:` met de 5 bron-urls, dan `Animated and voiced with the help of AI.`, dan 3 hashtags inclusief #shorts.
-- Nooit direct openbaar. Nooit twee keer uploaden: bij een onduidelijke fout eerst met get_data en get_action_history kijken of hij er al staat.
+- `python3 youtube.py upload videos/<id>/video.mp4 videos/<id>/meta.json`. Het script weigert een ander kanaal, een dubbele titel en minder dan 2 uur privé. Ga daar nooit omheen.
+- Onduidelijke fout: eerst `python3 youtube.py lijst` om te zien of hij er al staat. Nooit twee keer uploaden.
+- Gebruik geen Windsor-upload en geen `publiceer.sh`.
 
 ## 8b. Opslaan (één batch, zie boven)
 - `logboek/<id>`: niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, youtube_id, dag, geupload, openbaar_om (ISO, UTC), lengte, experiment (korte naam, of "nulmeting"), testpubliek (de 4 oordelen uit 6b).
