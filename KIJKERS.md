@@ -1,10 +1,10 @@
 # Het testpubliek: losse kijkers die niets weten
 Jij kunt je eigen video niet meer voor het eerst zien. Daarom kijken anderen, en die krijgen alleen wat een echte kijker krijgt.
 
-- **Gemini kijkt eerst, dat is gratis**: `python3 kijkers.py <proef> videos/<id>`. Zegt het script "GEMINI NIET BESCHIKBAAR", start dan losse agents (Agent-tool, `model: sonnet`, `subagent_type: Explore` als die er is, niet op de achtergrond) met alleen deze opdracht: "Read <bestand> and do exactly what it says. Reply with only the JSON." Het script noemt de bestanden. Zonder Gemini doe je alleen proef 1 en proef 3, en proef 3 met één agent (Fan): zo blijft de limiet heel. Zet zelf niets over de video in je opdracht.
+- **Gemini kijkt eerst, dat is gratis**: `python3 kijkers.py <proef> videos/<id>`. Lukt dat, start dan GEEN agents, ook niet als extra mening. "LET OP" betekent dat 1 of 2 kijkers niet antwoordden: ga door met de rest. Alleen als het script "GEMINI NIET BESCHIKBAAR" zegt, start je losse agents (Agent-tool, `model: sonnet`, `subagent_type: Explore` als die er is, niet op de achtergrond) met alleen deze opdracht: "Read <bestand> and do exactly what it says. Reply with only the JSON." Het script noemt de bestanden. Zonder Gemini doe je alleen proef 1 en proef 3, en proef 3 met één agent (Fan): zo blijft de limiet heel. Zet zelf niets over de video in je opdracht. Bewaar de letterlijke reden straks als `proces.gemini` (nooit een sleutel); lukte Gemini, zet daar dan "keek mee". Zegt de reden "netwerk dicht" of "sleutel", probeer Gemini deze ronde dan niet nog eens.
 - Kijkers geven nooit zelf een cijfer, ze zeggen wat ze DOEN. `render.py oordeel` rekent.
 - Klachten zijn goud, smaak is een schatting. Zeggen 2 kijkers hetzelfde: oplossen. Zegt 1 het: alleen als jij het in de beelden terugziet. Echte kijkcijfers winnen altijd.
-- Repareer meteen, alleen dat ene stuk. Daarna hooguit 1 keer opnieuw kijken. Nooit de hele video opnieuw.
+- Repareer meteen, alleen dat ene stuk. Daarna hooguit 1 keer opnieuw kijken, met `kijkers.py kijk videos/<id> <wie>` voor alleen de kijker die het eerst wegveegde. Nooit de hele video opnieuw.
 
 **Proef 1, idee en tekst** (5b, voor het tekenen). `videos/<id>/proef/items.txt`: 7 gecontroleerde items in willekeurige volgorde, elk 1 zin, zonder nummers. `proef/script.txt`: de regels zoals ze klinken, 1 per regel. Dan `kijkers.py idee`. De 2 van `weg` vallen af, de sterkste van `doorsturen` wordt nummer 1 als je hem goed kunt laten zien. Verbeter de regels met een klacht.
 

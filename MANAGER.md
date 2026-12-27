@@ -102,7 +102,7 @@ Klein en snel. Je maakt hier geen video.
 
 **3b. Updaten (de Updater).** Zet `live/manager` op `stap:"updaten"`. Stap 3 gaat over de video's, deze stap alleen over HET WERK: waar loopt het team vast, wat kost onnodig tijd of limiet, welke stap wordt overgeslagen, welke regels spreken elkaar tegen?
 - **Alleen als er iets te leren valt:** staat er sinds de laatste update geen fout, geen `controleer` van vandaag en geen echte `proces.hinder`, sla 3b dan helemaal over.
-- Lees van de laatste 2 dagen: `proces`, `rondes`, `testpubliek`, `veegtest`, `gemini_eerst`, `verbetering` en `gemini_reden` in `klaar` en `logboek`, en alle fouten. Lees ook `huis/updates`.
+- Lees van de laatste 2 dagen: `proces`, `rondes`, `testpubliek`, `veegtest`, `gemini_eerst`, `verbetering`, `gemini_reden` en `proces.gemini` in `klaar` en `logboek`, en alle fouten. Lees ook `huis/updates`.
 - **Eerst terugkijken:** staat er een update op `gedaan` met `controleer` van vandaag of eerder? Kijk in echte rondes van daarna of het werkte. Ja: `werkt`, met in `effect` wat je zag. Slechter: `git revert`, `terug`. Nog niet te zien: `controleer` 2 dagen later.
 - **Dan hooguit ÉÉN update per dag**, het punt dat het meeste oplost en dat je met een echt voorbeeld kunt aanwijzen. Geen voorbeeld is geen update: niets doen is prima. Zet de overige punten op `bezig`.
 - Zelf doen (`gedaan`): fouten in scripts, onduidelijke of botsende regels, dubbel werk, een vaste valkuil voorkomen. Test zoals in A4, leg vast zoals in A5. Voeg niet alleen toe: haal ook regels weg die niets doen, want een te lange werkwijze wordt slecht gelezen.
