@@ -31,6 +31,8 @@ Een regel erbij schrijven is geen verbetering als de code het probleem veroorzaa
 
 **5. Vastleggen.** Bewaar in de opdracht `terug`: `{commit: <oude main>, state: <oude waarden van wat je in huis/state wijzigde, als JSON-tekst>}`. Code of tekst: één commit op `main` met een algemene omschrijving, daarna `git push origin main` (afgewezen: `git pull --rebase` en opnieuw). Test na de push nog één keer met een schone kloon dat `render.py voorbeeld sheet` werkt.
 
+Verandert de opdracht hoe alle video's eruitzien of klinken, dan is de lopende test niet meer zuiver: zet in `huis/experiment` `start` op nu en noem de verandering in `wat`.
+
 **6. Video maken (alleen als `maak` waar is).** Volg `WERKWIJZE.md` als Maker, met de verbetering erin.
 - Niche: `niche` uit de opdracht. Leeg: de niche van `video`, anders de niche met de beste cijfers waar niets klaarstaat.
 - Staat er in die niche nog een video te wachten op upload: kies een andere niche. Zijn alle drie bezet, of zijn er vandaag al 5 video's online: maak geen video en meld dat in `resultaat`.
