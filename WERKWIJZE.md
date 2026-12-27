@@ -13,9 +13,17 @@ Stoppen is de laatste keus. Lees de foutmelding, zoek de oorzaak, herstel die en
 - Dit los je NIET zelf op, meld het: geen enkele bronsite is bereikbaar (netwerk van de omgeving dicht), codes van YouTube werken niet, of er is toestemming nodig. Ga daar nooit omheen en maak de feitencontrole nooit lichter.
 - Meld in stap 9 kort wat je zelf hebt hersteld.
 
+## Laat zien waar je bent
+Het dashboard van de baas toont live wat je doet. Zet daarom bij het BEGIN van elke stap hieronder `live/maker-<NICHE>` in HUIS, met `set`: `{stap, tekst, titel, begon, op, klaar:false}`.
+- `stap` is precies een van: `onderzoek` (stap 1 tot en met 3), `schrijven` (4), `feiten` (5), `animeren` (6), `publiek` (6b), `maken` (7, renderen), `keuren` (7, nakijken).
+- `tekst`: wat je nu doet, max 8 woorden gewoon Nederlands ("Tekent nummer 3, de octopus"). `titel` zodra je hem weet. `begon` = start van de ronde, `op` = nu, beide met `date -u +%Y-%m-%dT%H:%M:%SZ`.
+- Bestaat het document al, geef dan `if_version` mee (uit een `get` aan het begin, daarna uit het antwoord op je vorige `set`). Bij animeren en maken mag je het tussendoor één keer bijwerken.
+- Klaar, gestopt of mislukt: zet als allerlaatste `klaar:true`.
+- Meld alleen wat echt zo is. Lukt het melden niet, ga dan gewoon door met je werk.
+
 ## Opslaan in het huis: één keer, alleen nieuw
-Elke wijziging in de huis-database kan de baas om akkoord vragen. Daarom:
-- Tijdens de ronde alleen LEZEN. Niets tussendoor opslaan.
+Al het andere sla je pas aan het eind op:
+- Tijdens de ronde verder alleen LEZEN.
 - Sla alles op in ÉÉN `batch` in stap 8b, nadat de video klaarstaat. Alleen nieuwe documenten, nooit een bestaand document wijzigen of verwijderen. Ook `huis/state` niet.
 - Wordt het opslaan geweigerd of blijft het wachten: de video staat dan al klaar. Probeer het niet anders, noem het in de melding.
 
@@ -26,7 +34,7 @@ Je startopdracht zegt welke rol je hebt. Doe nooit het werk van de andere rol.
 Maakt de video en zet hem klaar. Heeft geen codes van YouTube, dus `youtube.py` gebruik je niet. Doe stap 1 tot en met 8b en 9.
 
 ### Uploader
-Onderzoekt en maakt niets. Doet alleen dit:
+Onderzoekt en maakt niets. Staat er iets klaar om te uploaden, zet dan vóór stap 4 `live/upload-<NICHE>` in HUIS: `{stap:"upload", tekst:"Zet de video online", titel, begon, op, klaar:false}` (bestaat het al: eerst `get`, dan `set` met `if_version`), en na stap 5 of bij een fout hetzelfde met `klaar:true`. Lukt dat niet, ga gewoon door. Verder alleen dit:
 1. `python3 youtube.py kanaal`. Fout: stop en meld de letterlijke foutmelding.
 2. `git fetch origin claude/klaar-<NICHE>`. Bestaat die branch niet: sla 3 tot en met 5 over, doe stap 6 en meld in één zin dat er niets klaarstaat. Anders: `git worktree add -f klaar FETCH_HEAD`.
 3. `python3 youtube.py lijst`. Staat de titel uit `klaar/meta.json` er al op, sla dan de upload over. Staat `logboek/<id>` ook al in het huis, sla dan ook 5 over en meld na stap 6 in één zin dat er niets nieuws is.
