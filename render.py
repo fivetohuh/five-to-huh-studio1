@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|opening|einde|mp4
+"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|opening|einde|mp4|kaft
 <map>/video.json = {titel,hookTitel[2],hook,items[5]{naam,zin,bron},slot,slotTitel[2],films{slug:film}}"""
 import http.server,threading,functools,re,json,base64,sys,os,subprocess,unicodedata
 from playwright.sync_api import sync_playwright
@@ -31,6 +31,10 @@ def check():
                 if not ok:e.append(f"{i['naam']}: tekst in beeld '{k}' heeft geen bron in \"kreten\"")
     if not v.get('feitencheck'):e.append('geen feitencheck ingevuld')
     return e
+if MODE=='kaft':# klein plaatje van de video voor in het huis
+    d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',D+'/video.mp4'],capture_output=True,text=True,check=True).stdout)
+    b=subprocess.run(['ffmpeg','-v','error','-ss',str(d*.72),'-i',D+'/video.mp4','-frames:v','1','-vf','scale=216:-2','-q:v','6','-f','mjpeg','-'],capture_output=True,check=True).stdout
+    json.dump({'src':'data:image/jpeg;base64,'+base64.b64encode(b).decode()},open(D+'/beeld.json','w'));print('beeld.json',len(b));sys.exit()
 err=check();print('CONTROLE:','goed' if not err else '');[print(' -',x) for x in err]
 if MODE=='check' or err:sys.exit(bool(err))
 H=type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None})

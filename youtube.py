@@ -2,6 +2,7 @@
 """Eigen koppeling met YouTube.
   python3 youtube.py kanaal                      welk kanaal is gekoppeld
   python3 youtube.py lijst                       laatste 50 uploads met status en cijfers
+  python3 youtube.py cijfers                     cijfers.json met weergaven, likes en abonnees
   python3 youtube.py upload video.mp4 meta.json  upload; meteen openbaar, of met publiceer_op eerst prive
 meta.json = {titel, omschrijving, tags[], categorie, publiceer_op (ISO, UTC, mag weg)}
 Het refresh token staat NIET hier: de beveiligde proxy van Claude voegt het toe aan het tokenverzoek."""
@@ -35,7 +36,7 @@ def upload(k,f,m):
     op=m.get('publiceer_op')
     if op and D.datetime.fromisoformat(op.replace('Z','+00:00'))<D.datetime.now(D.timezone.utc)+D.timedelta(minutes=5):sys.exit('FOUT: publicatietijd ligt niet in de toekomst')
     oud=lijst(k)
-    dag=D.datetime.now(D.timezone.utc).strftime('%Y-%m-%d');grens=11 if dag=='2026-12-26' else 5
+    dag=D.datetime.now(D.timezone.utc).strftime('%Y-%m-%d');grens=5
     if sum(x['geupload'][:10]==dag for x in oud)>=grens:sys.exit('FOUT: vandaag al genoeg uploads')
     if any(x['titel']==m['titel'] for x in oud):sys.exit('FOUT: deze titel staat al op het kanaal')
     b=json.dumps({'snippet':{'title':m['titel'],'description':m['omschrijving'],'tags':m.get('tags',[]),'categoryId':str(m['categorie']),'defaultLanguage':'en'},'status':{'selfDeclaredMadeForKids':False,**({'privacyStatus':'private','publishAt':op} if op else {'privacyStatus':'public'})}}).encode()
@@ -50,4 +51,7 @@ if __name__=='__main__':
     k=sleutel()
     if a[0]=='kanaal':c=kanaal(k);print(c['snippet']['title'],c['statistics'])
     elif a[0]=='lijst':print(json.dumps(lijst(k),indent=1,ensure_ascii=False))
+    elif a[0]=='cijfers':# eigen meting: weergaven, likes en abonnees, zonder Windsor
+        c=kanaal(k)['statistics'];n=lambda x:int(x) if x is not None else None;v={x['id']:{q:n(x[p]) for q,p in(('views','views'),('likes','likes')) if x.get(p) is not None} for x in lijst(k)}
+        json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'kanaal':{} if c.get('hiddenSubscriberCount') else {'abonnees':n(c.get('subscriberCount'))},'videos':v},open('cijfers.json','w'));print('cijfers.json',len(v),'video\'s')
     elif a[0]=='upload':print(json.dumps(upload(k,a[1],json.load(open(a[2])))))

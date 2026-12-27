@@ -28,11 +28,12 @@ Maakt de video en zet hem klaar. Heeft geen codes van YouTube, dus `youtube.py` 
 ### Uploader
 Onderzoekt en maakt niets. Doet alleen dit:
 1. `python3 youtube.py kanaal`. Fout: stop en meld de letterlijke foutmelding.
-2. `git fetch origin claude/klaar-<NICHE>`. Bestaat die branch niet: meld in één zin dat er niets klaarstaat en stop. Anders: `git worktree add -f klaar FETCH_HEAD`.
-3. `python3 youtube.py lijst`. Staat de titel uit `klaar/meta.json` er al op, sla dan de upload over. Staat `logboek/<id>` ook al in het huis, meld dan in één zin dat er niets nieuws is en stop.
+2. `git fetch origin claude/klaar-<NICHE>`. Bestaat die branch niet: sla 3 tot en met 5 over, doe stap 6 en meld in één zin dat er niets klaarstaat. Anders: `git worktree add -f klaar FETCH_HEAD`.
+3. `python3 youtube.py lijst`. Staat de titel uit `klaar/meta.json` er al op, sla dan de upload over. Staat `logboek/<id>` ook al in het huis, sla dan ook 5 over en meld na stap 6 in één zin dat er niets nieuws is.
 4. `python3 youtube.py upload klaar/video.mp4 klaar/meta.json`. Onduidelijke fout: eerst weer `lijst`, nooit dubbel uploaden.
 5. Lees `klaar/<id>` uit HUIS met ArtifactData (`id` staat in meta.json). Bewaar één nieuw document `logboek/<id>`: alle velden uit `klaar/<id>`, plus `youtube_id`, `dag` (vandaag, Europe/Amsterdam), `geupload` en `openbaar_om` (ISO, UTC, moment van upload).
-6. Meld titel, "staat online" en de link https://youtube.com/shorts/<youtube_id>.
+6. `python3 youtube.py cijfers <dag>-u<NICHE>` maakt `cijfers.json`. Bewaar dat met `file_path` als nieuw document `cijfers/<dag>-u<NICHE>` (bestaat dat al, zet er dan de tijd achter: `-1942`). Zo zijn er ook cijfers als Windsor niet werkt. Doe deze stap ook als er niets te uploaden was.
+7. Meld titel, "staat online" en de link https://youtube.com/shorts/<youtube_id>.
 
 ## 1. Klaarzetten
 - Lees met ArtifactData (url HUIS) `huis/state` en alle documenten van `videos`, `logboek` en `cijfers`. Gebruik `out_dir` in een tijdelijke map.
@@ -41,17 +42,12 @@ Onderzoekt en maakt niets. Doet alleen dit:
 - `dag` = de datum (Europe/Amsterdam) waarop deze ronde begon.
 - `<id>` = tijd in milliseconden in base36, zodat video's op volgorde staan: `node -p "Date.now().toString(36)"`.
 - Lees ook de verzameling `klaar`. Een document daarin zonder `logboek/<id>` met dezelfde id is een video die nog op upload wacht. Wacht er al een video van jouw niche: stop, maak niets, en meld dat in één zin.
-- Tel de documenten van `logboek` met `youtube_id` en `dag` = vandaag. Zijn het er al 5, of is er al een van jouw niche: stop, maak niets, en meld dat in één zin.
-- Uitzondering alleen voor 2026-12-26, door de baas gevraagd: per niche mag het totaal vandaag op 4 (niche 0), 3 (niche 1) en 3 (niche 2) komen, en de grens van 5 geldt niet.
+- Tel de documenten van `logboek` met `youtube_id` en `dag` = vandaag. Zijn het er al 5, of is er al een van jouw niche zonder veld `opdracht`: stop, maak niets, en meld dat in één zin. (Werk je aan een opdracht van de Manager, dan geldt alleen de 5.)
+- Lees `huis/experiment`: de lopende test. Doe wat er bij `wat` staat en noteer `naam` straks als `experiment`.
 - Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video op: video, video_title, privacy_status, published_at, video_view_count, video_like_count, en ook engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
 
-## 2. Leren (alleen als `logboek/leren-<dag>` nog niet bestaat)
-- Vraag voor video's van 2 tot 14 dagen oud ook audience_watch_ratio per elapsed_video_time_ratio op.
-- Staat een video na zijn publicatietijd nog op privé of is hij weg, dan heeft de baas hem gestopt. Zoek de waarschijnlijkste oorzaak en noem die in de melding als vermoeden.
-- Beoordeel een lopend experiment pas na minstens 6 video's met elk minstens 100 weergaven. Beter dan ervoor: maak er een les van. Slechter of gelijk: draai terug. Te weinig gegevens: wacht en zeg dat.
-- Er loopt hooguit één experiment tegelijk (één verandering: hook, lengte, tempo, onderwerp of slot).
-- Blijft een niche na minstens 10 video's duidelijk achter, wissel dan niet zelf maar stel in de melding een nieuwe voor, met bronnen.
-- Onthoud voor stap 8b: `logboek/leren-<dag>` = `{soort:"leren", op, tekst, les, experiment, details}`. `tekst` = hooguit 2 korte zinnen in gewoon Nederlands voor de baas. `les` = alleen als iets bewezen is, anders leeg. `details` = wat je zag en waarom.
+## 2. Leren
+Dat doet de Manager elke ochtend (`MANAGER.md`). Jij verandert geen regels en start geen test. Gebruik de cijfers wel om je onderwerp te kiezen: kijk welke eigen video's boven de 100 weergaven kwamen en wat ze gemeen hebben.
 
 ## 3. Onderzoeken en bedenken
 - Onderzoek eerst waar nu vraag naar is binnen de niche: welke Shorts en onderwerpen recent veel bekeken of gezocht worden, en waarom. Gebruik minstens 3 bronnen. Verzin geen kijkcijfers. Neem nooit andermans titel, script of volgorde over.
@@ -60,6 +56,7 @@ Onderzoekt en maakt niets. Doet alleen dit:
 - Nummer 1 is echt het sterkst en maakt de belofte van de opening waar.
 
 ## 4. Schrijven
+Elke video heeft een eigen invalshoek: iets wat jij aan deze vijf opvalt of met elkaar verbindt, en wat een lijstje van internet niet zegt. Gebruik niet dezelfde soort openingszin als in de laatste 5 video's. YouTube weigert kanalen die op massaproductie lijken.
 Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
 - `hook`: precies twee zinnen. Zin 1 gaat over nummer 1, maakt nieuwsgierig en noemt niet wat het is. Zin 2, max 6 woorden, zegt welke Top 5 het is. De videomaker laat bij zin 1 nummer 1 al bewegen, maar zwaar geblokt met een vraagteken erover, en flitst bij zin 2 langs de andere vier.
 - `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 15 woorden. Na nummer 3 een korte herinnering aan nummer 1.
@@ -101,10 +98,9 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 - Gebruik geen Windsor-upload en geen `publiceer.sh`.
 
 ## 8b. Opslaan (één batch, zie boven)
-- `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (korte naam, of "nulmeting"), testpubliek (de 4 oordelen uit 6b).
+- `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (`naam` uit `huis/experiment`, of "nulmeting"), waarom, testpubliek (de 4 oordelen uit 6b).
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
-- `logboek/leren-<dag>` als je stap 2 deed. Is er een test afgerond, zet dan ook `uitslag`: 1 zin met wat er getest is, het verschil in cijfers en of het blijft.
-- `logboek/les-<dag>`, alleen in dezelfde ronde als stap 2: `{soort:"les", op, titel, tekst, vraag, antwoord}`. De baas is student ondernemerschap en wil AI en contentcreatie leren. `tekst` = max 90 woorden simpel Nederlands over één ding dat vandaag echt gebeurde (een keuze, fout, cijfer of oordeel van het testpubliek) en waarom. Niet herhalen wat al in een eerdere les stond. `vraag` = 1 oefenvraag, `antwoord` = max 2 zinnen.
+- `beelden/<id>`: `python3 render.py videos/<id> kaft` maakt `videos/<id>/beeld.json`. Zet dat bestand met `file_path` in de batch.
 - `videos/<id>` (id,titel,hook,items,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
 
 ## 9. Melden
