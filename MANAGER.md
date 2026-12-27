@@ -53,14 +53,18 @@ Klein en snel. Je maakt hier geen video.
 **2. Meten.** Haal met Windsor (connector youtube) per video op: views, likes, engaged_views, average_view_percentage, shares, subscribers_gained, en van het kanaal subscriber_count. Vanaf 2026-12-25. Bewaar `cijfers/<dag>-m` = `{op, kanaal:{abonnees}, videos:{"<youtube_id>":{views, engaged_views, afgekeken, likes, shares, abonnees}}}`. Vul nooit 0 in voor iets wat ontbreekt. Doet Windsor het niet: gebruik de nieuwste `cijfers`.
 
 **3. Leren.** In `huis/experiment` staat de lopende test: `{naam, wat, start, doel, vorige}`. Eén test tegelijk, één verandering per test.
-- Beoordeel pas als `doel` video's sinds `start` elk minstens 24 uur online zijn. Vergelijk ze met evenveel video's ervoor: aantal met 100 of meer weergaven, mediaan van de weergaven, en als die er is de mediaan van het bekeken percentage. Tel ALLE video's mee, ook de flops. Vergelijk per niche, want niches verschillen.
-- Beter alleen als minstens 3 video's meer de 100 halen EN de mediaan hoger is. Dan blijft het en wordt het een les in `huis/state.l`. Anders is er geen verschil gezien: zet het terug, behalve als de eigenaar er zelf om vroeg. Schrijf het verschil op zonder het groter te maken: bij zulke aantallen kan toeval meespelen.
+- Vergelijk nooit op totaal aantal weergaven. Dat hangt vooral af van aan wie YouTube een video laat zien: met 9 tegen 9 video's mis je zelfs een verdubbeling meestal. Kijk naar wat kijkers DOEN zodra ze hem zien:
+  - **blijft hangen** = engaged_views / views (hoeveel mensen niet meteen doorvegen). Zegt iets over de opening.
+  - **bekeken** = average_view_percentage. Zegt iets over tempo, lengte en slot.
+- Tel per groep alle weergaven van alle video's bij elkaar op (test tegen de video's ervoor). Oordeel pas als beide groepen minstens 1.500 weergaven hebben, verdeeld over minstens 4 video's met elk 100 of meer. Nog niet zover: wacht, en zeg hoeveel er nog ontbreekt.
+- Beter = minstens 5 procentpunt hoger EN bij de meeste losse video's zichtbaar. Dan blijft het en wordt het een les in `huis/state.l`. Slechter: terugzetten. Ertussenin: geen verschil gezien, dan mag het blijven als de eigenaar erom vroeg.
+- Is er na 21 video's nog geen oordeel mogelijk: sluit af met "geen uitspraak" en begin een nieuwe test.
 - Test klaar of afwezig: start de volgende. Kies wat het meeste kan opleveren volgens de cijfers en onderzoek met bron: onderwerp, eerste 3 seconden, lengte, tempo of slot. Voer hem in op de juiste laag (A3, A4, A5) en schrijf `huis/experiment` opnieuw.
 - Zelf veranderen mag alleen bij deze vijf. Andere niche, meer video's per dag of een andere stijl: maak er een idee van.
 
 **4. Idee (hooguit 1 per dag, alleen als er een goede reden is).** `ideeen/<id>` = `{titel, waarom, opdracht, status:"open", op}`. `waarom` noemt het cijfer of de bron. `opdracht` = wat het team dan precies moet doen. Niet herhalen wat al `nee` kreeg. Staan er al 3 open: geen nieuw idee.
 
-**5. Doel bewaken.** YouTube betaalt pas bij 1.000 abonnees en 10 miljoen weergaven op Shorts in 90 dagen, en weigert kanalen met massaproductie volgens een vast sjabloon. Lijken de laatste 9 video's te veel op elkaar (zelfde soort openingszin, zelfde beelden, zelfde bouw), zorg dan met een test of idee voor meer eigenheid.
+**5. Doel bewaken.** Vanaf 1 februari 2027 betaalt YouTube nieuwe kanalen pas bij 1.000 abonnees en 20 miljoen gekwalificeerde weergaven op Shorts in 90 dagen, en weigert kanalen met massaproductie volgens een vast sjabloon. Lijken de laatste 9 video's te veel op elkaar (zelfde soort openingszin, zelfde beelden, zelfde bouw), zorg dan met een test of idee voor meer eigenheid.
 
 **6. Les voor de eigenaar.** `logboek/les-<dag>` = `{soort:"les", op, titel, tekst, vraag, antwoord}`. Hij is student ondernemerschap en wil AI en contentcreatie leren. `tekst` = max 90 woorden simpel Nederlands over één ding dat echt gebeurde en waarom. Geen herhaling. `vraag` = 1 oefenvraag, `antwoord` = max 2 zinnen.
 

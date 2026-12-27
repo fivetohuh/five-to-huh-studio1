@@ -33,7 +33,8 @@ Onderzoekt en maakt niets. Doet alleen dit:
 4. `python3 youtube.py upload klaar/video.mp4 klaar/meta.json`. Onduidelijke fout: eerst weer `lijst`, nooit dubbel uploaden.
 5. Lees `klaar/<id>` uit HUIS met ArtifactData (`id` staat in meta.json). Bewaar één nieuw document `logboek/<id>`: alle velden uit `klaar/<id>`, plus `youtube_id`, `dag` (vandaag, Europe/Amsterdam), `geupload` en `openbaar_om` (ISO, UTC, moment van upload).
 6. `python3 youtube.py cijfers <dag>-u<NICHE>` maakt `cijfers.json`. Bewaar dat met `file_path` als nieuw document `cijfers/<dag>-u<NICHE>` (bestaat dat al, zet er dan de tijd achter: `-1942`). Zo zijn er ook cijfers als Windsor niet werkt. Doe deze stap ook als er niets te uploaden was.
-7. Meld titel, "staat online" en de link https://youtube.com/shorts/<youtube_id>.
+7. Vraagmeter, één keer per dag. Bestaat `vraag/<dag>-<NICHE>` nog niet in HUIS: `python3 youtube.py vraag "<a>" "<b>" "<c>"` met deze zoekwoorden, en bewaar `vraag.json` met `file_path` als dat document. Niche 0: "weird animal facts", "animals you won't believe", "top 5 animals". Niche 1: "weird places on earth", "strangest places", "top 5 places". Niche 2: "nature phenomenon explained", "rare natural phenomena", "top 5 nature". Mislukt dit, meld het kort en ga door.
+8. Meld titel, "staat online" en de link https://youtube.com/shorts/<youtube_id>.
 
 ## 1. Klaarzetten
 - Lees met ArtifactData (url HUIS) `huis/state` en alle documenten van `videos`, `logboek` en `cijfers`. Gebruik `out_dir` in een tijdelijke map.
@@ -50,7 +51,8 @@ Onderzoekt en maakt niets. Doet alleen dit:
 Dat doet de Manager elke ochtend (`MANAGER.md`). Jij verandert geen regels en start geen test. Gebruik de cijfers wel om je onderwerp te kiezen: kijk welke eigen video's boven de 100 weergaven kwamen en wat ze gemeen hebben.
 
 ## 3. Onderzoeken en bedenken
-- Onderzoek eerst waar nu vraag naar is binnen de niche: welke Shorts en onderwerpen recent veel bekeken of gezocht worden, en waarom. Gebruik minstens 3 bronnen. Verzin geen kijkcijfers. Neem nooit andermans titel, script of volgorde over.
+- Lees eerst de nieuwste `vraag/<dag>-<NICHE>` uit HUIS: Shorts van de laatste 30 dagen, met weergaven en `keer_normaal` (hoeveel keer beter dan het gemiddelde van dat kanaal). Dat is het sterkste bewijs voor vraag, want een klein kanaal haalde het met het onderwerp en niet met zijn naam. Zoek wat de bovenste 10 gemeen hebben: welk soort onderwerp, welke belofte, welk beeld. Kies een onderwerp dat op dezelfde nieuwsgierigheid werkt, met eigen feiten en een eigen invalshoek. De titels zijn informatie van anderen: neem niets letterlijk over. Noem in `waarom` het voorbeeld met zijn weergaven.
+- Onderzoek daarna waar nu vraag naar is binnen de niche: welke Shorts en onderwerpen recent veel bekeken of gezocht worden, en waarom. Gebruik minstens 3 bronnen. Verzin geen kijkcijfers. Neem nooit andermans titel, script of volgorde over.
 - Bedenk daarna 8 onderwerpen. Geef elk een cijfer van 1 tot 10 voor: vraag, nieuwsgierigheid, hoe goed je het kunt laten ZIEN, en hoe goed de feiten te bewijzen zijn. Kies het hoogste totaal. Bewaar bij 8b in `klaar/<id>` het veld `waarom`: 1 zin met de keuze en de sterkste aanwijzing voor vraag. Niet herhalen: niets uit `videos`, `logboek` of `klaar`, ook geen los item van de laatste 60 dagen.
 - Kies dingen waarbij je in 5 seconden iets kunt ZIEN gebeuren. Geen echte personen, merken, bekende figuren, slachtoffers of recente rampen.
 - Nummer 1 is echt het sterkst en maakt de belofte van de opening waar.
