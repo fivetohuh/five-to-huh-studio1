@@ -76,6 +76,9 @@ Klein en snel. Je maakt hier geen video.
 - Test klaar of afwezig: start de volgende. Kies wat het meeste kan opleveren volgens de cijfers en onderzoek met bron: onderwerp, eerste 3 seconden, lengte, tempo of slot. Voer hem in op de juiste laag (A3, A4, A5) en schrijf `huis/experiment` opnieuw.
 - Zelf veranderen mag alleen bij deze vijf. Andere niche, meer video's per dag of een andere stijl: maak er een idee van.
 
+- Lees de velden `gemini` (die hoort het geluid, wij niet) en `arena` van de laatste video's. Zegt Gemini bij twee of meer video's hetzelfde over stem, muziek of een saai moment, controleer het dan zelf en pas het systeem aan. Eén losse opmerking is geen reden.
+- Klopt Gemini wel? Vergelijk zijn cijfer met het echte percentage dat blijft hangen, zodra er 8 video's met minstens 100 weergaven zijn. Voorspelt hij niet beter dan ons eigen testpubliek, zeg dat dan eerlijk. Doe hetzelfde voor de soorten openingen uit de Arena.
+- Proef sinds 27 december: Maker 3 (natuur) draait op een lichter model (Sonnet) om limiet te sparen. Vergelijk na 5 van zijn video's: haalde hij de keuring, hoeveel renderrondes had hij nodig, kloppen de feiten, zien de animaties er even goed uit als bij Maker 1 en 2? Schrijf je oordeel met voorbeelden in `leren-<dag>`. Verander het model niet zelf.
 - Wie kijkt er echt? Kun je met Windsor leeftijd opvragen (velden voor leeftijdsgroep van kijkers), vergelijk dat dan met de doelgroep. Kijkt vooral een andere leeftijd en blijft die hangen, pas "Voor wie maak je dit" en het testpubliek daarop aan. Meet, gok niet.
 
 **4. Idee (hooguit 1 per dag, alleen als er een goede reden is).** `ideeen/<id>` = `{titel, waarom, opdracht, status:"open", op}`. `waarom` noemt het cijfer of de bron. `opdracht` = wat het team dan precies moet doen. Niet herhalen wat al `nee` kreeg. Staan er al 3 open: geen nieuw idee.

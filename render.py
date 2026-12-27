@@ -32,7 +32,7 @@ def check():
     if v.get('oud'):return e # video van voor Fivo, alleen om mee te testen
     if not v.get('feitencheck'):e.append('geen feitencheck ingevuld')
     # opening: binnen een seconde duidelijk waar het over gaat, daarna een gok met twee antwoorden
-    n=lambda s:len(s.split());stam=lambda s:{w[:5] for w in T(s).split() if len(w)>3 and w not in('most','that','with','these','from','this','have','ever')}
+    n=lambda s:len(s.split());stam=lambda s:{w.rstrip('s')[:5] for w in T(s).split() if len(w)>3 and w not in('most','that','with','these','from','this','have','ever')}
     over=re.split(r'top\s*(?:5|five)\s+',v['titel'],flags=re.I)[-1]
     if n(v['hook'])>10:e.append('hook langer dan 10 woorden')
     if not stam(over)&stam(v['hook']):e.append(f'hook zegt niet waar de video over gaat: gebruik een woord uit "{over}"')
@@ -77,7 +77,28 @@ def veeg():# meet de gemaakte video zoals een kijker die snel wegveegt
     for x in(vf,vf.split('drawtext')[0]):
         if subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-vf',x+f'tile=12x{c}','-frames:v','1',D+'/veeg.jpg']).returncode==0:break
     print('veeg.jpg klaar: 2 beelden per seconde, met de tijd erbij')
+ARENA=('soort','hook','flits','raad','gok','slot','slotTitel')
+def arena():# drie openingen naast elkaar, daarna kiest het testpubliek er een
+    a=v.get('arena') or {}
+    if sorted(a)!=['A','B','C']:sys.exit('FOUT: "arena" moet precies A, B en C hebben')
+    if len({x.get('soort') for x in a.values()})<3 or len({x.get('hook') for x in a.values()})<3:sys.exit('FOUT: de drie openingen moeten echt verschillen (soort en hook)')
+    if len(sys.argv)>4 and sys.argv[3]=='kies':
+        w=sys.argv[4];c=json.loads(sys.argv[5]) if len(sys.argv)>5 else {}
+        if w not in a:sys.exit('FOUT: kies A, B of C')
+        if c and c.get(w,0)<max(c.values()):sys.exit('FOUT: de winnaar heeft niet het hoogste cijfer')
+        v.update({k:x for k,x in a[w].items() if k in ARENA and k!='soort'});v['arenaUitslag']={'winnaar':w,'openingen':[{'letter':k,'soort':a[k]['soort'],'hook':a[k]['hook'],'cijfer':c.get(k)} for k in 'ABC']}
+        json.dump(v,open(D+'/video.json','w'));print('GEKOZEN',w,a[w]['hook']);return
+    fouten=0;delen=[]
+    for k in 'ABC':
+        T=f'{D}/arena_{k}';os.makedirs(T,exist_ok=True);x={**v,**{q:y for q,y in a[k].items() if q!='soort'}};x.pop('arena');json.dump(x,open(T+'/video.json','w'))
+        q=subprocess.run([sys.executable,R+'/render.py',T,'opening'],capture_output=True,text=True);print(k,a[k]['soort']+':',q.stdout.strip().replace('\n',' | ')[:500]);fouten+=q.returncode!=0 or 'fouten: []' not in q.stdout;delen.append(T+'/opening.jpg')
+    if fouten:sys.exit('FOUT: los eerst de meldingen hierboven op')
+    f=''.join(f"[{i}]scale=1200:-2,pad=iw:ih+56:0:56:0x12211f,drawtext=text={k}:fontsize=44:fontcolor=white:x=14:y=8[{k}];" for i,k in enumerate('ABC'))
+    for g in(f,re.sub(r',drawtext=[^\[]+','',f)):
+        if subprocess.run(['ffmpeg','-v','error','-y',*sum((['-i',x] for x in delen),[]),'-filter_complex',g+'[A][B][C]vstack=3','-frames:v','1',D+'/arena.jpg']).returncode==0:break
+    print('arena.jpg klaar: van boven naar onder A, B en C')
 if MODE=='veeg':veeg();sys.exit()
+if MODE=='arena':arena();sys.exit()
 if MODE=='kaft':# klein plaatje van de video voor in het huis
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',D+'/video.mp4'],capture_output=True,text=True,check=True).stdout)
     b=subprocess.run(['ffmpeg','-v','error','-ss',str(d*.72),'-i',D+'/video.mp4','-frames:v','1','-vf','scale=216:-2','-q:v','6','-f','mjpeg','-'],capture_output=True,check=True).stdout
