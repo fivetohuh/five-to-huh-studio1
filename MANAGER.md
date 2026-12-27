@@ -23,10 +23,13 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 **Is `soort` "video"** (de knop Maak video): er valt niets te verbeteren. Sla 2 tot en met 5 over en maak meteen de video volgens `WERKWIJZE.md`, met `live/maker-<niche>` bij elke stap, want de baas kijkt live mee.
 - `niche` leeg: kies de niche waar nu niet aan gewerkt wordt. Staat er na "over:" een onderwerp in `tekst`, neem dat; is het niet te maken of niet te bewijzen, kies het dichtstbijzijnde en zeg dat.
 - `online` waar: verder als stap 6.
+- Ook hier geldt 6c uit `WERKWIJZE.md`: haalt hij geen 8, dan gaat hij terug naar de kamers, tot 3 rondes. Lever nooit een voorbeeld onder de 7 op zonder die rondes. Zet in de opdracht `cijfer` (gemiddelde van het testpubliek, 1 decimaal) en `rondes`.
 - `online` niet waar: het is een VOORBEELD. Zet niets in `klaar`, start geen upload. Doe dit:
   1. `./klaarzetten.sh <video> <meta> voorbeeld-<id van de opdracht>`. `video_url` = de regel `LINK` die hij geeft.
   2. Maak een kleine versie: `ffmpeg -i video.mp4 -vf scale=540:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k -movflags +faststart klein.mp4`. Upload die met de Artifact-tool: `url` = HUIS, `asset: true`, `file_path` = klein.mp4. `video_blob` = de `url` uit het antwoord. Lukt dit niet, laat het veld weg.
   3. Bewaar `videos/<id>`, nieuwe `films/<sleutel>` en `beelden/<id>`, en zet in de opdracht: `status:"klaar"`, `klaar_op`, `titel`, `resultaat` (1 zin), `video_url`, `video_blob`, `klaar_doc` (alles wat anders in `klaar/<id>` had gestaan, als JSON-tekst).
+
+**Is `soort` "verbeter"**: de baas wil voorbeeld `bron` beter. Bouw `video.json` na uit `videos/<video_id>` en `films` in HUIS, neem de klachten uit `klaar_doc` van die opdracht (testpubliek, veegtest, gemini) en eventueel zijn eigen woorden in `tekst`, en doe 6c. Feiten blijven gecontroleerd. Geef de nieuwe versie een nieuw video-id en nieuwe filmsleutels waar je iets veranderde, en lever hem op als nieuw VOORBEELD (de 3 punten hierboven, met het id van deze opdracht). Zet in `resultaat` het oude en het nieuwe cijfer en wat er anders is. Wordt hij niet beter: zeg dat eerlijk en zet op `mislukt`.
 
 **Is `soort` "online"**: het voorbeeld uit opdracht `bron` mag online. Haal branch `claude/voorbeeld-<bron>` op, zet hem met `klaarzetten.sh` in zijn niche, bewaar `klaar_doc` uit die opdracht als `klaar/<id>` met `opdracht: <bron>`, en start de upload zoals in stap 6. Staat er in die niche al een video te wachten: wacht niet, zet de opdracht op `mislukt` met de reden en zet `gevraagd:false` in opdracht `bron`. Verder niets.
 
