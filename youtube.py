@@ -47,8 +47,25 @@ def vraag(k,zoek,dagen=30):
         s=x['snippet'];w=int(x.get('statistics',{}).get('viewCount') or 0);st=c.get(s['channelId'],{});a=0 if st.get('hiddenSubscriberCount') else int(st.get('subscriberCount') or 0);n=int(st.get('videoCount') or 0);d=duur(x['contentDetails'].get('duration'))
         if d>90 or d<5 or w<20000 or (s.get('defaultAudioLanguage') or s.get('defaultLanguage') or 'en')[:2]!='en':continue
         gem=int(st.get('viewCount') or 0)/n if n else 0
-        uit.append({'titel':s['title'][:120],'weergaven':w,'abonnees':a,'keer_normaal':round(w/gem,1) if gem else None,'seconden':d,'dagen_oud':(D.datetime.now(D.timezone.utc)-D.datetime.fromisoformat(s['publishedAt'].replace('Z','+00:00'))).days,'reacties':int(x['statistics'].get('commentCount') or 0),'url':'https://youtube.com/shorts/'+x['id']})
+        uit.append({'titel':s['title'][:120],'weergaven':w,'abonnees':a,'keer_normaal':round(w/gem,1) if gem else None,'seconden':d,'dagen_oud':(D.datetime.now(D.timezone.utc)-D.datetime.fromisoformat(s['publishedAt'].replace('Z','+00:00'))).days,'reacties':int(x['statistics'].get('commentCount') or 0),'url':'https://youtube.com/shorts/'+x['id'],'_k':s['channelId'],'_h':hash_(s['title']+' '+s.get('description',''))})
     return sorted(uit,key=lambda q:-(q['keer_normaal'] or 0)*min(1,q['weergaven']/2e5))[:25]
+LEEG=set('shorts short youtubeshorts ytshorts shortsfeed shortsvideo shortvideo shortsviral viral viralvideo viralshorts trending trend fyp foryou foryoupage explore subscribe like new video youtube reels tiktok kids forkids cartoon cartoonsforkids'.split())
+VAST={'15':['animals','animalfacts','wildlife'],'19':['travel','geography','earth'],'28':['nature','science','earth']}
+hash_=lambda t:[h.lower() for h in re.findall(r'(?<![\w/&])#(\w+)',t or '')]
+def hashtags(shorts):
+    """Welke hashtags staan bij Shorts die het opvallend goed doen? Alleen als meerdere kanalen ze gebruiken; lege hashtags tellen niet."""
+    b={}
+    for x in shorts:
+        for h in set(x.pop('_h')):
+            if h not in LEEG and not h.isdigit():b.setdefault(h,{'kanalen':set(),'keer':[]});b[h]['kanalen'].add(x['_k']);b[h]['keer'].append(x['keer_normaal'] or 0)
+        x.pop('_k')
+    return [{'hashtag':'#'+h,'kanalen':len(q['kanalen']),'keer_normaal':sorted(q['keer'])[len(q['keer'])//2]} for h,q in sorted(b.items(),key=lambda i:-len(i[1]['kanalen'])) if len(q['kanalen'])>1][:20]
+def zet_hashtags(oms,cat):
+    """Precies 3 passende hashtags onderaan de omschrijving. Haalt lege en dubbele weg en vult aan met de niche."""
+    h=[]
+    for q in hash_(oms)+VAST.get(str(cat),[]):
+        if q not in LEEG and q not in h:h.append(q)
+    return re.sub(r'[ \t]*(?<![\w/&])#\w+','',oms).rstrip()+'\n\n'+' '.join('#'+q for q in h[:3])
 STRAAT='aura|cooked|cook|lowkey|highkey|lowkenuinely|mid|cap|no cap|fr|ngl|bet|rizz|mog|mogged|mogging|maxxing|crash out|crashing out|unc|chopped|glazing|larp|larping|crine|delulu|ate|clock it|based|goat|slay|bussin|sigma|skibidi|ohio|gyatt|bruh|bro|lol|lmao|sus|w|l|6 7|67|peak|tuff'.split('|')
 GEWOON=set("the a an and or but if so to of in on at for with from by is are was were be been am it its it's this that these those i you he she we they me him her us them my your his our their not no yes do does did don't doesn't didn't can can't could would will won't just like very too as at up out about what when where why how who which than then there here have has had i'm you're he's she's that's there's they're one two get got go going see know think really more most some any all only even also because into over after before now still never ever much many new video videos short shorts name please good love people make made time look looks say said want need right way back thing things first last day us im dont".split())
 def taal(k,shorts):
@@ -69,6 +86,8 @@ def taal(k,shorts):
     return {'reacties':n,'videos':nv,'straattaal':dict(st.most_common(25)),'woorden':{w:q for w,q in los.most_common(400) if len(bij[w])>=3 and q>=4 and w not in STRAAT} if n else {},**({'fout':fout} if fout and not nv else {})}
 def upload(k,f,m):
     kanaal(k)
+    m['omschrijving']=zet_hashtags(m['omschrijving'],m['categorie'])
+    if '#' in m['titel']:sys.exit('FOUT: geen hashtags in de titel')
     if len(m['titel'])>100:sys.exit('FOUT: titel te lang')
     op=m.get('publiceer_op')
     if op and D.datetime.fromisoformat(op.replace('Z','+00:00'))<D.datetime.now(D.timezone.utc)+D.timedelta(minutes=5):sys.exit('FOUT: publicatietijd ligt niet in de toekomst')
@@ -92,5 +111,5 @@ if __name__=='__main__':
         c=kanaal(k)['statistics'];n=lambda x:int(x) if x is not None else None;v={x['id']:{q:n(x[p]) for q,p in(('views','views'),('likes','likes')) if x.get(p) is not None} for x in lijst(k)}
         json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'kanaal':{} if c.get('hiddenSubscriberCount') else {'abonnees':n(c.get('subscriberCount'))},'videos':v},open('cijfers.json','w'));print('cijfers.json',len(v),'video\'s')
     elif a[0]=='vraag':
-        u=vraag(k,a[1:]);w=taal(k,u);w['woorden']=dict(list(w['woorden'].items())[:40]);json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'zoek':a[1:4],'shorts':u,'taal':w},open('vraag.json','w'),ensure_ascii=False);print('vraag.json',len(u),'shorts,',w['reacties'],'reacties geteld',w.get('fout',''))
+        u=vraag(k,a[1:]);hs=hashtags(u);w=taal(k,u);w['woorden']=dict(list(w['woorden'].items())[:40]);json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'zoek':a[1:4],'shorts':u,'taal':w,'hashtags':hs},open('vraag.json','w'),ensure_ascii=False);print('vraag.json',len(u),'shorts,',w['reacties'],'reacties geteld',w.get('fout',''))
     elif a[0]=='upload':print(json.dumps(upload(k,a[1],json.load(open(a[2])))))
