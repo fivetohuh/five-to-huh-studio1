@@ -20,6 +20,16 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 ## A. Een opdracht uitvoeren
 **1. Aannemen.** Zet `status:"bezig"`, `bezig_op` (ISO) en `stap`. Werk `stap` hooguit 4 keer bij, in gewoon Nederlands ("Vergelijkt oud en nieuw").
 
+**Is `soort` "video"** (de knop Maak video): er valt niets te verbeteren. Sla 2 tot en met 5 over en maak meteen de video volgens `WERKWIJZE.md`, met `live/maker-<niche>` bij elke stap, want de baas kijkt live mee.
+- `niche` leeg: kies de niche waar nu niet aan gewerkt wordt. Staat er na "over:" een onderwerp in `tekst`, neem dat; is het niet te maken of niet te bewijzen, kies het dichtstbijzijnde en zeg dat.
+- `online` waar: verder als stap 6.
+- `online` niet waar: het is een VOORBEELD. Zet niets in `klaar`, start geen upload. Doe dit:
+  1. `./klaarzetten.sh <video> <meta> voorbeeld-<id van de opdracht>`. `video_url` = de regel `LINK` die hij geeft.
+  2. Maak een kleine versie: `ffmpeg -i video.mp4 -vf scale=540:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k -movflags +faststart klein.mp4`. Upload die met de Artifact-tool: `url` = HUIS, `asset: true`, `file_path` = klein.mp4. `video_blob` = de `url` uit het antwoord. Lukt dit niet, laat het veld weg.
+  3. Bewaar `videos/<id>`, nieuwe `films/<sleutel>` en `beelden/<id>`, en zet in de opdracht: `status:"klaar"`, `klaar_op`, `titel`, `resultaat` (1 zin), `video_url`, `video_blob`, `klaar_doc` (alles wat anders in `klaar/<id>` had gestaan, als JSON-tekst).
+
+**Is `soort` "online"**: het voorbeeld uit opdracht `bron` mag online. Haal branch `claude/voorbeeld-<bron>` op, zet hem met `klaarzetten.sh` in zijn niche, bewaar `klaar_doc` uit die opdracht als `klaar/<id>` met `opdracht: <bron>`, en start de upload zoals in stap 6. Staat er in die niche al een video te wachten: wacht niet, zet de opdracht op `mislukt` met de reden en zet `gevraagd:false` in opdracht `bron`. Verder niets.
+
 **2. Begrijpen.** Lees `huis/state`, `huis/experiment`, `logboek`, `klaar`, `cijfers`. Gaat het over één video (`video.id`), lees dan `videos/<id>` en de films, bouw `video.json` na en bekijk hem met `render.py`. Schrijf voor jezelf 2 of 3 toetsbare punten op: "beter betekent dat je in beeld ... ziet". Vraagt hij om het zwakste punt: kies op basis van cijfers en wat je zelf ziet, en leg de keuze uit.
 Is de opdracht onverstandig (misleidend, andermans clips, spam, meer dan 5 uploads per dag), voer dan de verstandige variant uit of zet hem op `mislukt` met de reden.
 
