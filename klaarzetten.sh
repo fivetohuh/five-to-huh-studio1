@@ -8,7 +8,7 @@ import json,sys;m=json.load(open(sys.argv[1]));w=[k for k in('id','titel','omsch
 if w or len(m['titel'])>100 or 'publiceer_op' in m:sys.exit('FOUT: meta.json klopt niet, mist of fout: '+(', '.join(w) or 'titel/publiceer_op'))
 P
 cd "$(dirname "$0")"; U=$(git remote get-url origin); S=$(stat -c %s "$V"); [ "$S" -lt 95000000 ] || { echo "FOUT: te groot: $S"; exit 1; }
-T=$(mktemp -d); cp "$V" "$T/video.mp4"; cp "$M" "$T/meta.json"; cd "$T"; git init -q -b klaar
+T=$(mktemp -d); cp "$V" "$T/video.mp4"; cp "$M" "$T/meta.json"; J="$(dirname "$V")/video.json"; [ -f "$J" ] && [ "${N#voorbeeld-}" = "$N" ] && cp "$J" "$T/video.json"; cd "$T"; git init -q -b klaar
 G="git -c user.name=fivetohuh -c user.email=fivetohuh@users.noreply.github.com -c commit.gpgsign=false"
-$G add video.mp4 meta.json; $G commit -qm "klaar"; git push -q -f "$U" "klaar:refs/heads/$B"
+$G add -A; $G commit -qm "klaar"; git push -q -f "$U" "klaar:refs/heads/$B"
 [ "$(git ls-remote "$U" "refs/heads/$B" | cut -f1)" = "$(git rev-parse HEAD)" ] && { echo "KLAARGEZET op $B"; echo "LINK https://raw.githubusercontent.com/$(echo "$U" | sed -E "s#.*[:/]([^/]+/[^/]+)\$#\1#; s#\.git\$##")/$B/video.mp4"; } || { echo "FOUT: push niet terug te vinden"; exit 1; }
