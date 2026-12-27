@@ -77,7 +77,7 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 - Schrijf elke film naar een eigen bestand en voeg samen onder `films` met als sleutel de naam in kleine letters met streepjes (zonder "the-" vooraan).
 - `python3 render.py videos/<id> check` en daarna `sheet`. Bekijk `sheet.jpg` met Read, streng: direct herkenbaar, anatomie klopt, niets zweeft los, past in beeld, gebeurt er echt iets? Verbeter en kijk opnieuw. Hooguit 3 rondes.
 - `python3 render.py videos/<id> einde` geeft 16 beelden van de afsluiter: controleer dat hij goed leesbaar is.
-- `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg`: elke seconde gebeurt er iets, nummer 1 is niet direct te herkennen, en de voorproef van de andere vier laat hun beste actie zien. Herken je nummer 1 meteen, geef die film dan in het voorlaatste shot een bredere of vreemdere uitsnede.
+- `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg`: elke seconde gebeurt er iets, nummer 1 is niet direct te herkennen, en de voorproef van de andere vier laat hun beste actie zien. Herken je nummer 1 meteen, geef die film dan in het voorlaatste shot een bredere of vreemdere uitsnede. Staat `k.opening` op `glas`, dan zoekt een vergrootglas zelf de plek met de meeste actie in de laatste twee shots en het eerste shot van nummer 1. Verraadt dat te veel, pas dan de camera of de plaats van het onderwerp in dat shot aan.
 
 ## 6b. Testpubliek (voor het renderen)
 Bekijk script en `sheet.jpg` vier keer opnieuw, elke keer als één van deze kijkers. Schrijf hun oordeel op zonder ze te laten overleggen, en wees zo streng als iemand die scrollt.
