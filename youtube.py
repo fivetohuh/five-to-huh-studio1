@@ -3,7 +3,7 @@
   python3 youtube.py kanaal                      welk kanaal is gekoppeld
   python3 youtube.py lijst                       laatste 50 uploads met status en cijfers
   python3 youtube.py cijfers                     cijfers.json met weergaven, likes en abonnees
-  python3 youtube.py vraag "zoekwoord" ...       vraag.json: Shorts die nu opvallend goed lopen
+  python3 youtube.py vraag "zoekwoord" ...       vraag.json: Shorts die nu opvallend goed lopen, en geteld welke woorden kijkers daar gebruiken
   python3 youtube.py upload video.mp4 meta.json  upload; meteen openbaar, of met publiceer_op eerst prive
 meta.json = {titel, omschrijving, tags[], categorie, publiceer_op (ISO, UTC, mag weg)}
 Het refresh token staat NIET hier: de beveiligde proxy van Claude voegt het toe aan het tokenverzoek."""
@@ -49,6 +49,24 @@ def vraag(k,zoek,dagen=30):
         gem=int(st.get('viewCount') or 0)/n if n else 0
         uit.append({'titel':s['title'][:120],'weergaven':w,'abonnees':a,'keer_normaal':round(w/gem,1) if gem else None,'seconden':d,'dagen_oud':(D.datetime.now(D.timezone.utc)-D.datetime.fromisoformat(s['publishedAt'].replace('Z','+00:00'))).days,'reacties':int(x['statistics'].get('commentCount') or 0),'url':'https://youtube.com/shorts/'+x['id']})
     return sorted(uit,key=lambda q:-(q['keer_normaal'] or 0)*min(1,q['weergaven']/2e5))[:25]
+STRAAT='aura|cooked|cook|lowkey|highkey|lowkenuinely|mid|cap|no cap|fr|ngl|bet|rizz|mog|mogged|mogging|maxxing|crash out|crashing out|unc|chopped|glazing|larp|larping|crine|delulu|ate|clock it|based|goat|slay|bussin|sigma|skibidi|ohio|gyatt|bruh|bro|lol|lmao|sus|w|l|6 7|67|peak|tuff'.split('|')
+GEWOON=set("the a an and or but if so to of in on at for with from by is are was were be been am it its it's this that these those i you he she we they me him her us them my your his our their not no yes do does did don't doesn't didn't can can't could would will won't just like very too as at up out about what when where why how who which than then there here have has had i'm you're he's she's that's there's they're one two get got go going see know think really more most some any all only even also because into over after before now still never ever much many new video videos short shorts name please good love people make made time look looks say said want need right way back thing things first last day us im dont".split())
+def taal(k,shorts):
+    """Welke woorden staan er in echte reacties? Alleen tellingen: geen namen, geen hele reacties. Kost 1 punt per video."""
+    from collections import Counter
+    st=Counter();los=Counter();bij={};n=nv=0;fout=None
+    for x in sorted(shorts,key=lambda q:-q['reacties'])[:12]:
+        if not x['reacties']:continue
+        try:_,j=ga(API+'youtube/v3/commentThreads?'+P.urlencode(dict(part='snippet',textFormat='plainText',order='relevance',maxResults=100,videoId=x['url'].rsplit('/',1)[1])),kop=k)
+        except SystemExit as e:# reacties uit, of geen recht om ze te lezen
+            fout=str(e)[:200];continue
+        nv+=1
+        for c in j.get('items',[]):
+            t=c['snippet']['topLevelComment']['snippet'].get('textOriginal') or c['snippet']['topLevelComment']['snippet'].get('textDisplay') or '';t=' '+' '.join(re.findall(r"[a-z0-9']+",t.lower().replace('\u2019',"'")))+' ';n+=1
+            for w in STRAAT:
+                if f' {w} ' in t:st[w]+=1
+            for w in {w for w in t.split() if len(w)>2 and w not in GEWOON and not w.isdigit()}:los[w]+=1;bij.setdefault(w,set()).add(x['url'])
+    return {'reacties':n,'videos':nv,'straattaal':dict(st.most_common(25)),'woorden':{w:q for w,q in los.most_common(400) if len(bij[w])>=3 and q>=4 and w not in STRAAT} if n else {},**({'fout':fout} if fout and not nv else {})}
 def upload(k,f,m):
     kanaal(k)
     if len(m['titel'])>100:sys.exit('FOUT: titel te lang')
@@ -74,5 +92,5 @@ if __name__=='__main__':
         c=kanaal(k)['statistics'];n=lambda x:int(x) if x is not None else None;v={x['id']:{q:n(x[p]) for q,p in(('views','views'),('likes','likes')) if x.get(p) is not None} for x in lijst(k)}
         json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'kanaal':{} if c.get('hiddenSubscriberCount') else {'abonnees':n(c.get('subscriberCount'))},'videos':v},open('cijfers.json','w'));print('cijfers.json',len(v),'video\'s')
     elif a[0]=='vraag':
-        u=vraag(k,a[1:]);json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'zoek':a[1:4],'shorts':u},open('vraag.json','w'),ensure_ascii=False);print('vraag.json',len(u),'shorts')
+        u=vraag(k,a[1:]);w=taal(k,u);w['woorden']=dict(list(w['woorden'].items())[:40]);json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'zoek':a[1:4],'shorts':u,'taal':w},open('vraag.json','w'),ensure_ascii=False);print('vraag.json',len(u),'shorts,',w['reacties'],'reacties geteld',w.get('fout',''))
     elif a[0]=='upload':print(json.dumps(upload(k,a[1],json.load(open(a[2])))))

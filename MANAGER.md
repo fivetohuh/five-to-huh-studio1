@@ -66,6 +66,15 @@ Klein en snel. Je maakt hier geen video.
 
 **2. Meten.** Haal met Windsor (connector youtube) per video op: views, likes, engaged_views, average_view_percentage, shares, subscribers_gained, en van het kanaal subscriber_count. Vanaf 2026-12-25. Bewaar `cijfers/<dag>-m` = `{op, kanaal:{abonnees}, videos:{"<youtube_id>":{views, engaged_views, afgekeken, likes, shares, abonnees}}}`. Vul nooit 0 in voor iets wat ontbreekt. Doet Windsor het niet: gebruik de nieuwste `cijfers`.
 
+**2b. Trends (de Trendwatcher).** Zet `live/manager` op `stap:"trends"` en werk `huis/trends` bij, vóór je verder gaat: de eerste maker begint om 08:51.
+- **Elke dag, licht:** lees de nieuwste `vraag/<dag>-0`, `-1` en `-2`. Welke onderwerpen en vormen komen bij meerdere uitschieters terug? Let op: de vraagmeter zoekt met vaste woorden, dus "won't believe" en "top 5" in titels zijn geen trend maar onze eigen zoekopdracht. Lees `taal`: geteld in echte reacties. Dat is beter bewijs voor woorden dan een lijstje op internet. Een woord dat daar vaak staat, wordt gebruikt.
+- **Elke 3 dagen, grondig** (veld `grondig` ouder dan 3 dagen of leeg): zoek op het web wat tieners van 13 tot 17 nu kijken, zeggen en nadoen. Hooguit 6 zoekopdrachten en 6 pagina's. Kijk ook naar seizoen, feestdagen en grote natuur- of dierennieuwtjes van deze week.
+- **Woorden:** zoek van elk nieuw woord de betekenis op bij 2 bronnen. `status`: `nu` (wordt gebruikt), `stijgt`, `uit` (tieners lachen erom) of `verboden` (seksueel, beledigend, haat, of vooral uit vrouwonvriendelijke hoek). Twijfel is `verboden`. Hooguit 24 woorden, haal oude weg.
+- **Onderwerpen:** hooguit 9, minstens 1 per niche, met het echte cijfer en de link als bewijs. Heb je geen cijfer, zeg dan in `waarom` dat het een idee is. Geen tragedies, geen echte personen, geen merken of figuren van anderen.
+- **Doorsturen:** `doorgestuurd` = per kamer één concrete zin over wat die nu met de trends moet doen: `res` (onderwerp), `wri` (woorden), `are` (openingen), `tp` (waar de kijkers op letten). Geen kamer iets sturen waar hij niets aan heeft.
+- Vorm van `huis/trends`: `{op, grondig, samenvatting, onderwerpen:[{onderwerp, waarom, niche, bron}], vormen:[{vorm, waarom}], woorden:[{woord, betekenis, voorbeeld, status}], doorgestuurd:[{kamer, tekst}], bronnen:[url]}`. Tekst in simpel Nederlands, `voorbeeld` in het Engels. `niche` is 0, 1 of 2. Lukt het onderzoek niet, laat het oude staan en schrijf niet dat het vernieuwd is.
+- **Helpt het ook?** `klaar/<id>.trend` zegt welke trend een video gebruikte. Zijn er minstens 4 met en 4 zonder, vergelijk dan met de regels van stap 3. Helpt een trend niet, zeg dat dan en haal hem weg.
+
 **3. Leren.** In `huis/experiment` staat de lopende test: `{naam, wat, start, doel, vorige}`. Eén test tegelijk, één verandering per test.
 - Vergelijk nooit op totaal aantal weergaven. Dat hangt vooral af van aan wie YouTube een video laat zien: met 9 tegen 9 video's mis je zelfs een verdubbeling meestal. Kijk naar wat kijkers DOEN zodra ze hem zien:
   - **blijft hangen** = engaged_views / views (hoeveel mensen niet meteen doorvegen). Zegt iets over de opening.
