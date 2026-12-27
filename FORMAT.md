@@ -1,4 +1,8 @@
 # Filmformaat
+Schrijf films in Python met de tekendoos: `videos/<id>/maak.py`, zie `voorbeeld/maak.py`. `from teken import *` geeft:
+- bouwstenen: `film(lucht,deeltjes,decor,delen,shots)`, `dec(id,diepte,svg)`, `deel(id,ouder,x,y,svg,leven,kracht,fase)`, `shot(bij,camera,anim,f=[fx(...)],kreet=(t,"TEKST"))`, `fx(soort,t,x,y,maat,duur,kleur,x2,y2)`, `k(t,dx,dy,graden,sx,sy,zichtbaar)`, verlopen `D(L('id',c1,c2)+R('id2',c1,c2), svg)`, `bewaar(pad, **{'naam-met-streepje': film})`
+- kant en klaar, voet op x,y, m = maat: `mens(id,x,y,kl,broek,h)` (lijst van 3 delen), `auto(x,y,kl,m,links)`, `boot(x,y,kl,m)`, `wolk(x,y,m)`, `boom(x,y,m)`, `den(x,y,h)`, `struik(x,y,m)`, `rots(x,y,m)`, `huis(x,y,b,h,kl)`, `vulkaan(x,y,b,h)`
+- over de hele breedte vanaf y: `gras(y,seed)`, `water(y,c,c2)`, `weg(y,h)`, `berg(y,hoogte,c1,c2)`, `wolkrand(y,n,r0,r1,c1,c2,c3,seed)`
 
 Formaat (JSON): {"lucht":["#boven","#onder"],"deeltjes":"geen|bellen|stof|sneeuw|regen|vonken|sterren|mist|bladeren","decor":[...],"delen":[...],"shots":[...]}
 Coördinaten: midden van het beeld is 0,0. Zichtbaar bij zoom 1: x -540..540, y -900..1020. Houd het onderwerp tussen y -350 en 330 (daarboven staat de titel, daaronder de ondertitels). Het onderwerp is 700 tot 1000 breed.

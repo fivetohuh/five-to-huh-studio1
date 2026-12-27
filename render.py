@@ -52,12 +52,12 @@ def check():
     for i in v['items']:
         f=i.get('fivo') or {};c=f.get('cijfer');z=T(f.get('zegt','')).split()
         if c not in(1,2,3,4,5):e.append(i['naam']+': geen cijfer van Fivo (1-5)')
-        elif ['one','two','three','four','five'][c-1] not in z:e.append(i['naam']+': Fivo zegt zijn cijfer niet')
-        elif len(z)>7:e.append(i['naam']+': reactie van Fivo langer dan 7 woorden')
+        elif not v.get('oud') and z and z[-1] in('one','two','three','four','five'):e.append(i['naam']+': Fivo zegt zijn cijfer hardop, dat verwart met het aftellen')
+        elif len(z)>7:e.append(i['naam']+': reactie van Fivo langer dan 6 woorden')
         if not 2<=len(i.get('soort',''))<=24:e.append(i['naam']+': geen soort (wat is het, in simpele woorden, max 24 tekens)')
         if n(i['zin'])>14:e.append(i['naam']+': zin langer dan 14 woorden')
     tot=n(' '.join([v['hook'],v.get('raad',''),v['slot']]+[i['zin']+' '+(i.get('fivo') or {}).get('zegt','') for i in v['items']]))
-    if tot>108:e.append(f'script te lang: {tot} woorden, maximaal 108')
+    if tot>98 and not v.get('lang'):e.append(f'script te lang: {tot} woorden, maximaal 98')
     return e
 def veeg():# meet de gemaakte video zoals een kijker die snel wegveegt
     import numpy as np
@@ -145,7 +145,7 @@ with sync_playwright() as p:
         d=g.evaluate("""async()=>{const L=Studio.len(),ts=[];for(let i=0;i<L.length-1;i++){if(typeof L[i][0]!=='number')continue;const a=L[i][1],z=L[i+1][1];for(let k=0;k<8;k++)ts.push(a+(z-a)*(.12+.86*k/7.2))}const o=document.createElement('canvas');o.width=2160;o.height=2400;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));ts.forEach((v,i)=>{Studio.still(v);x.drawImage(document.getElementById('vc'),(i%8)*270,Math.floor(i/8)*480,270,480)});return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/sheet.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('sheet.jpg klaar')
     elif MODE=='kijk':# kijkstroken VOOR het renderen, rechtstreeks uit de studio
-        schoon();F=.81# zonder stem schat de studio de tijd te lang; met stem is een video 19% korter
+        schoon();F=.92# zonder stem schat de studio de tijd te lang; met stem is een video 8% korter
         n,e=g.evaluate("f=>{const e=Studio.len().at(-1)[1]+3.2;return[Math.ceil(e*f/3),e]}",F)
         for k in range(n):
             d=g.evaluate("""async([k,e,f])=>{const o=document.createElement('canvas');o.width=1620;o.height=480;const x=o.getContext('2d');if(!k)await new Promise(r=>setTimeout(r,2500));for(let i=0;i<6;i++){const t=(k*3+i*.5)/f;if(t>=e)break;Studio.still(t+.02);x.drawImage(document.getElementById('vc'),i*270,0,270,480)}return o.toDataURL('image/jpeg',.86)}""",[k,e,F])

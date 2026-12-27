@@ -474,7 +474,9 @@ if(u>.93){g.fillStyle=`rgba(255,255,255,${cl((u-.93)/.07)})`;g.fillRect(0,0,1080
 /* met p.gok: eerst zeggen waar het over gaat, dan de gokvraag. Zonder gok: het oude raadsel vooraan */
 let WIJD=0;/* hoogste zoom tijdens de openingsflitsen */
 const gokGoed=q=>!!(q&&q.wat&&q.a&&q.b&&(q.goed==="a"||q.goed==="b"));
-const segments=p=>{const gok=store.k.fivo&&p.raad&&gokGoed(p.gok),raad=store.k.fivo&&p.raad?[gok?{n:"raad",text:p.raad,gok:p.gok}:{n:"raad",text:p.raad,min:3.6}]:[],flits=list(p.flits).map(q=>5-q).filter(q=>q>=0&&q<4).slice(0,3),hook={n:"hook",text:p.hook,eerst:gok?flits.length===3?flits:[0,3,1]:null};return[...(gok?[hook,...raad]:[...raad,hook]),...p.items.flatMap((i,k)=>[{n:5-k,naam:i.naam,soort:i.soort,text:(gok&&k&&k<4?NUM[k][0].toUpperCase()+NUM[k].slice(1)+"! ":`Number ${NUM[k]}. `)+i.zin},...(store.k.fivo&&i.fivo?.zegt?[{n:"oordeel",text:i.fivo.zegt,cijfer:Math.min(5,Math.max(1,Math.round(i.fivo.cijfer)))}]:[])]),{n:"end",text:p.slot},{n:"cta",text:p.cta||CTA}]};
+/* het cijfer staat in de meter; hardop loopt het door het aftellen heen */
+const zonderCijfer=t=>String(t).replace(/([.!?])\s*(one|two|three|four|five)[.!]*\s*$/i,"$1");
+const segments=p=>{const gok=store.k.fivo&&p.raad&&gokGoed(p.gok),raad=store.k.fivo&&p.raad?[gok?{n:"raad",text:p.raad,gok:p.gok}:{n:"raad",text:p.raad,min:3.6}]:[],flits=list(p.flits).map(q=>5-q).filter(q=>q>=0&&q<4).slice(0,3),hook={n:"hook",text:p.hook,eerst:gok?flits.length===3?flits:[0,3,1]:null};return[...(gok?[hook,...raad]:[...raad,hook]),...p.items.flatMap((i,k)=>[{n:5-k,naam:i.naam,soort:i.soort,text:(gok&&k&&k<4?NUM[k][0].toUpperCase()+NUM[k].slice(1)+"! ":`Number ${NUM[k]}. `)+i.zin},...(store.k.fivo&&i.fivo?.zegt?[{n:"oordeel",text:zonderCijfer(i.fivo.zegt),cijfer:Math.min(5,Math.max(1,Math.round(i.fivo.cijfer)))}]:[])]),{n:"end",text:p.slot},{n:"cta",text:p.cta||CTA}]};
 /* afsluiter: duim omhoog en abonneren, op het moment dat de stem het zegt */
 const CTA="Huh? Like and subscribe!";
 function woordTijd(s,woord){const w=s.text.toLowerCase().split(" "),tot=w.reduce((a,c)=>a+weight(c),0);let a=0;for(const c of w){if(c.startsWith(woord))return a/tot*s.v;a+=weight(c)}return s.v*.6}
@@ -517,7 +519,7 @@ const motief=Array.from({length:8},(_,i)=>i%2===0||rnd()<.45?ladder[Math.floor(r
 const tik=(at,a)=>{const o=Math.round(at*SR);let l=0;for(let i=0;i<SR*.05&&o+i<N;i++){const x=Math.random()*2-1;bed[o+i]+=(x-l)*a*Math.exp(-i/SR*95);l=x}},een=T.find(s=>s.n===1)?.a??1e9;
 for(let k=0,at=0;at<N/SR-.3;k++,at+=st){const maat=Math.floor(k/8),b=k%8,a=ak[maat%4],stil=at>een-1.1&&at<een;if(stil)continue;if(b===0||b===3||b===6)noot(at,f(a[0]-12)/1,.34,.5,"bas");const m=motief[(b+(maat%4===3?3:0))%8];if(m!=null){noot(at,f(m+12+(maat%2&&b>5?2:0)),.2,.45);noot(at,f(m),.12,.45)}if(b===0||b===4)[0,1,2].forEach(z=>noot(at+z*.012,f(a[z]),.085,.9,"bas"));if(at>een&&b%2)noot(at,f(a[b%3]+12),.09,.3);if(b%2)tik(at,.055);if(b===4)tik(at,.12)}
 if(een<1e8){const o=Math.round((een-1.1)*SR),n=1.1*SR|0;let l=0;for(let i=0;i<n&&o+i<N;i++){const u=i/n;l+=((Math.random()*2-1)-l)*(.03+.4*u);if(o+i>=0)bed[o+i]+=l*u*u*.5}}
-for(let i=0;i<N;i++){const k=i/1200,j=k|0,e=env[j]+(env[j+1]-env[j])*(k-j);mix[i]+=bed[i]*sterk*(1-.35*Math.min(1,e*3.2))}}
+for(let i=0;i<N;i++){const k=i/1200,j=k|0,e=env[j]+(env[j+1]-env[j])*(k-j);mix[i]+=bed[i]*sterk*(1-.72*Math.min(1,e*3.2))}}
 /* scherpe opening: meteen echte actie in een zoeklicht, de rest blijft donker */
 function zoeklicht(q,x,d,K,pl={y:1000,r:350}){const u=cl(x/d),tel=x/.95,f=films[slug(q.naam)];plek(q);const m=f.shots.length,i=Math.max(0,m-2),keus=(pl.keus?.(i)??[[i,.3],[Math.max(0,i-1),.3],[i,.55],[0,.3]])[Math.floor(tel)%4],a=q.b[keus[0]],z=q.b[keus[0]+1]??q.d,y=tel%1;
 scene2(q.naam,q,Math.min(z-.03,a+(z-a)*keus[1]+y*.95));const zo=(pl.zo??1.8)+y*.14+(1-ease(y/.18))*.18;g.save();g.translate(540,pl.y-40);g.scale(zo,zo);g.translate(-540+S(t*1.7)*18,-900+S(t*1.3)*14);g.drawImage(g.canvas,0,0);g.restore();
@@ -614,21 +616,23 @@ if(kreet&&kreet.x>=0){const m=kreet.tekst.match(/^(\d+)(?![.,\d])(.*)$/),a=cl(kr
 if(fv)fivoLaag(T,i,x);
 /* ondertitels: het gesproken woord licht op */
 const w=s.text.split(" "),tot=w.reduce((a,c)=>a+weight(c),0),q=Math.min(.999,x/s.v)*tot;let acc=0,cur=0;for(let k=0;k<w.length;k++){acc+=weight(w[k]);if(q<acc){cur=k;break}}
-let a=0,b=0;for(let k=0;k<w.length;){a=k;let n=0;do{n++;k++}while(k<w.length&&n<K.woorden&&!/[.!?]$/.test(w[k-1]));b=k;if(cur<k)break}
+const G=s.groep??=groepen(w,K.woorden),[a,b]=G.find(z=>cur<z[1])??G.at(-1);
 const words=w.slice(a,b).map(z=>z.toUpperCase());let size=K.letter;g.font=`900 ${size}px Poppins, sans-serif`;const ws=()=>words.map(z=>g.measureText(z).width),gap=()=>size*.55;let m=ws(),W2=m.reduce((x,y)=>x+y,0)+gap()*(words.length-1);if(W2>860){size*=860/W2;g.font=`900 ${size}px Poppins, sans-serif`;m=ws();W2=m.reduce((x,y)=>x+y,0)+gap()*(words.length-1)}
 let X0=540-W2/2;words.forEach((z,k)=>{const on=a+k===cur;pop(X0+m[k]/2,1450,on?1.1:1,0,()=>text(z,0,0,size,on?K.accent:"#fff",18));X0+=m[k]+gap()});
 const e=T.at(-1);g.fillStyle=K.accent;g.fillRect(0,0,1080*now/(e.a+e.d),14)}
+/* knipt een zin in stukjes die je in een oogopslag leest: bij leestekens, voor kleine woordjes, nooit een los staartwoord */
+function groepen(w,mx){const o=[],KL=/^(a|an|the|of|to|in|on|at|by|for|with|from|its|his|her|their|and|or|but|is|are|this|that)$/i,L=(a,b)=>w.slice(a,b).join(" ").length;let a=0;while(a<w.length){let b=a+1;while(b<w.length&&b-a<mx+1&&!/[.!?:;,]$/.test(w[b-1])&&L(a,b+1)<=(b-a<mx?21:15))b++;while(b-a>1&&b<w.length&&KL.test(w[b-1]))b--;if(b===w.length-1&&!/[.!?:;,]$/.test(w[b-1])&&L(a,b+1)<=25)b++;o.push([a,b]);a=b}return o}
 /* geluid bij beeld: vegen, klappen, water, lucht */
 function sounds(p,T,mix,SR){const vol=store.k.fx,add=(at,dur,amp,fn)=>{amp*=vol;let o=Math.round(at*SR),lp=0;for(let i=0;i<dur*SR&&o+i<mix.length;i++)if(o+i>=0)mix[o+i]+=fn(i/SR,i/SR/dur)*amp};const noise=(c)=>{let l=0;return()=>l+=((Math.random()*2-1)-l)*c};
 const whoosh=(at,a=.16)=>{const n=noise(.22);add(at-.12,.42,a,(s,u)=>n()*S(u*Math.PI)**2*2.2)},boom=(at,a=.3)=>add(at,.4,a,s=>S(TAU*(95*s-70*s*s))*Math.exp(-s*11)),water=(at,a=.13,d=.6)=>{const n=noise(.45);add(at,d,a,(s,u)=>n()*(1-u)*S(Math.min(1,u*9)*1.57)*1.6)},plop=(at,a=.1)=>add(at,.09,a,s=>S(TAU*(380*s+2600*s*s))*Math.exp(-s*26)),zap=(at)=>add(at,.45,.12,s=>(S(TAU*110*s)>0?1:-1)*(.4+Math.random()*.6)*Math.exp(-s*6));
 T.forEach((s,i)=>{if(i)whoosh(s.a);if(s.naam)boom(s.a+.17,.34);const f=films[slug(s.naam||"")];if(!f)return;s.b??=starts(f,s);f.shots.forEach((h,k)=>{const a=s.a+s.b[k],len=(s.b[k+1]??s.d)-s.b[k];if(k)whoosh(a,.09);if(h.kreet)boom(a+h.kreet.t*len,.22);
 for(const e of h.fx){const x=a+e.t*len;if(/klap|schok/.test(e.soort))boom(x,.26);if(/spetter|straal/.test(e.soort))water(x,.15,e.soort==="straal"?1:.5);if(e.soort==="stroom")for(let n=0;n<6;n++)plop(x+.15+n*.19+Math.random()*.08,.05);if(e.soort==="bliksem")zap(x);if(e.soort==="glans")[1180,1570,2090].forEach((q,n)=>add(x+n*.07,.35,.05,s=>S(TAU*q*s)*Math.exp(-s*9)))}})});
-T.forEach(s=>{if(s.gok){for(let k=0;k<3;k++)add(s.a+k*s.d/3,.09,.34,z=>S(TAU*(k===2?1250:940)*z)*Math.exp(-z*46));gokTijd(s).forEach(z=>{plop(s.a+z,.24);boom(s.a+z,.16)})}else if(s.n==="raad")for(let k=0;k<5;k++){const x=s.a+k*s.d/5;add(x,.09,k===4?.5:.36,z=>S(TAU*(k===4?1250:940)*z)*Math.exp(-z*46));if(k===4)add(s.a+s.d-.12,.4,.3,z=>(S(TAU*196*z)+S(TAU*294*z))*Math.exp(-z*6))}if(s.n==="oordeel"){const w=s.a+tel5(s);for(let x=s.a+.12;x<w-.05;x+=.075)add(x,.05,.13,z=>(Math.random()*2-1)*Math.exp(-z*70));for(let k=0;k<s.cijfer;k++)add(w+k*.065,.35,.17,z=>S(TAU*[523,659,784,1047,1319][k]*z)*Math.exp(-z*9));if(s.cijfer>4)boom(w,.4)}});
+T.forEach(s=>{if(s.gok){for(let k=0;k<3;k++)add(s.a+k*s.d/3,.09,.34,z=>S(TAU*(k===2?1250:940)*z)*Math.exp(-z*46));gokTijd(s).forEach(z=>{plop(s.a+z,.24);boom(s.a+z,.16)})}else if(s.n==="raad")for(let k=0;k<5;k++){const x=s.a+k*s.d/5;add(x,.09,k===4?.5:.36,z=>S(TAU*(k===4?1250:940)*z)*Math.exp(-z*46));if(k===4)add(s.a+s.d-.12,.4,.3,z=>(S(TAU*196*z)+S(TAU*294*z))*Math.exp(-z*6))}if(s.n==="oordeel"){const w=s.a+tel5(s);for(let x=s.a+.12;x<w-.05;x+=.075)add(x,.05,.06,z=>(Math.random()*2-1)*Math.exp(-z*70));for(let k=0;k<s.cijfer;k++)add(w+k*.065,.35,.17,z=>S(TAU*[523,659,784,1047,1319][k]*z)*Math.exp(-z*9));if(s.cijfer>4)boom(w,.4)}});
 T.filter(s=>s.n==="cta").forEach(s=>{for(const [w,h] of [["like",0],["subscribe",1]]){const x=s.a+woordTijd(s,w);boom(x,.22);plop(x,.2);[1320,1760,2640].forEach((q,n)=>add(x+.03+n*.06,.4,.05+.02*h,z=>S(TAU*q*z)*Math.exp(-z*8)))}});
 T.filter(s=>s.n==="hook").forEach(s=>{const w=best(T,4)?hookKnip(T,s):s.d;for(let x=0;x<w-.2;x+=.85)boom(s.a+x+.02,x?.2:.34);if(w<s.d){const N=FLITS(T).length;for(let k=0;k<N;k++){const x=s.a+w+k*(s.d-w)/N;whoosh(x,.15);boom(x+.03,.2)}}})}
 /* stille voorvertoning op het scherm */
 /* rust na elke zin, in seconden */
-const ADEM=.08;/* na het cijfer van Fivo .3, anders zie je de uitslag niet */
+const ADEM=.13;/* na het cijfer van Fivo .3, anders zie je de uitslag niet */
 let playing=0;const guess=p=>{let at=0;return segments(p).map(s=>{const v=.35+s.text.length*.058/store.k.tempo,d=Math.max(s.min||0,v+(s.n==="oordeel"?.3:ADEM)),o={...s,a:at,d,v};at+=d;return o})};
 async function play(only){const id=++playing,p=P;$("vv").pause?.();$("vv").hidden=true;$("vc").hidden=false;await prepare(p);if(id!==playing)return;const T=guess(p),s=only==null?null:T[only+1],a=s?s.a:0,z=s?s.a+s.d:T.at(-1).a+T.at(-1).d,t0=performance.now(),cx=$("vc").getContext("2d");
 const step=()=>{if(id!==playing||busy)return;const now=a+(performance.now()-t0)/1000;if(now>=z-.02){poster();sync();return}frame(cx,p,T,now);requestAnimationFrame(step)};step()}
@@ -646,18 +650,23 @@ const wasm=await get("ort.bin",on),model=new Uint8Array(92361271);let k=0;for(le
 const vocab=JSON.parse(new TextDecoder().decode(await get("vocab.json"))),O=ort.InferenceSession?ort:ort.default;O.env.wasm.numThreads=1;O.env.wasm.wasmBinary=wasm.buffer;O.env.wasm.wasmPaths=CDN+"onnxruntime-web@1.19.2/dist/";
 return kit={O,phonemize,vocab,session:await O.InferenceSession.create(model,{executionProviders:["wasm"]})}}
 async function speak(txt){const K=store.k,key=K.stem+K.tempo+txt;if(spoken.has(key))return spoken.get(key);const{O,phonemize,vocab,session}=await voiceKit();
-const eigen=K.stem==="fivo",hoog=eigen?1.13:1,stem=eigen?"am_puck":K.stem,voice=voices[stem]??=new Float32Array((await get(`voice-${stem}.bin`)).buffer);let ph="";
+const eigen=K.stem==="fivo",hoog=eigen?1.05:1,stem=eigen?"af_heart":K.stem,voice=voices[stem]??=new Float32Array((await get(`voice-${stem}.bin`)).buffer);let ph="";
 for(const p of txt.split(/([.,!?;:]+)/)){if(/^[.,!?;:]+$/.test(p))ph+=p[0]+" ";else if(p.trim())ph+=(await phonemize(p.trim(),"en-us")).join(" ")}
 const ids=[...ph.replace(/ʲ/g,"j").replace(/r/g,"ɹ").replace(/x/g,"k").replace(/ɬ/g,"l").trim()].map(c=>vocab[c]).filter(x=>x!=null).slice(0,500),n=ids.length;
 const out=await session.run({tokens:new O.Tensor("int64",BigInt64Array.from([0,...ids,0],BigInt),[1,n+2]),style:new O.Tensor("float32",voice.slice(n*256,n*256+256),[1,256]),speed:new O.Tensor("float32",[K.tempo/hoog],[1])});
 const d=Object.values(out)[0].data;let a=0,b=d.length-1;while(a<b&&Math.abs(d[a])<.012)a++;while(b>a&&Math.abs(d[b])<.012)b--;
-let r=Float32Array.from(d.subarray(Math.max(0,a-700),Math.min(d.length,b+1400)));if(hoog!==1){const o=new Float32Array(Math.floor(r.length/hoog));for(let i=0;i<o.length;i++){const p=i*hoog,j=p|0,f=p-j;o[i]=r[j]*(1-f)+(r[j+1]??0)*f}r=o}r=strak(r);spoken.set(key,r);return r}
+let r=Float32Array.from(d.subarray(Math.max(0,a-700),Math.min(d.length,b+1400)));if(hoog!==1){const o=new Float32Array(Math.floor(r.length/hoog));for(let i=0;i<o.length;i++){const p=i*hoog,j=p|0,f=p-j;const A=r[j-1]??0,B=r[j],C=r[j+1]??0,D=r[j+2]??0;o[i]=B+.5*f*(C-A+f*(2*A-5*B+4*C-D+f*(3*(B-C)+D-A)))}r=o}r=strak(r);spoken.set(key,r);return r}
 
-/* knipt stiltes binnen een zin terug tot 0,13 s, zodat er geen dode lucht valt */
-function strak(r,SR=24000){const w=240,rust=Math.round(SR*.065),o=[];let van=0,stil=-1;const klaar=e=>{if(stil>=0&&e-stil>rust*2){const a=stil+rust,b=e-rust;o.push([van,a]);van=b}stil=-1};
+/* knipt stiltes binnen een zin terug tot 0,17 s, zodat er geen dode lucht valt */
+function strak(r,SR=24000){const w=240,rust=Math.round(SR*.085),o=[];let van=0,stil=-1;const klaar=e=>{if(stil>=0&&e-stil>rust*2){const a=stil+rust,b=e-rust;o.push([van,a]);van=b}stil=-1};
 for(let i=0;i+w<=r.length;i+=w){let e=0;for(let k=0;k<w;k++)e+=r[i+k]**2;if(Math.sqrt(e/w)<.012){if(stil<0)stil=i}else klaar(i)}o.push([van,r.length]);
 const n=o.reduce((a,[x,y])=>a+y-x,0),u=new Float32Array(n);let p=0;o.forEach(([x,y],j)=>{for(let i=x;i<y;i++){const f=Math.min(1,j?(i-x)/96:1,j<o.length-1?(y-i)/96:1);u[p++]=r[i]*f}});return u}
 
+/* maakt de stem helder: gerommel eruit, medeklinkers naar voren, zacht en hard dichter bij elkaar */
+async function stemHelder(mix,SR){const c=new OfflineAudioContext(1,mix.length,SR),b=c.createBuffer(1,mix.length,SR),s=c.createBufferSource();b.copyToChannel(mix,0);s.buffer=b;const f=(type,freq,gain=0,Q=.8)=>{const q=c.createBiquadFilter();q.type=type;q.frequency.value=freq;q.gain.value=gain;q.Q.value=Q;return q},d=c.createDynamicsCompressor();d.threshold.value=-22;d.ratio.value=3;d.attack.value=.004;d.release.value=.12;d.knee.value=8;
+[f("highpass",95),f("peaking",320,-2),f("peaking",3100,3.5),d].reduce((a,z)=>(a.connect(z),z),s).connect(c.destination);s.start();const o=(await c.startRendering()).getChannelData(0);let e=0,n=0;for(const x of o)if(Math.abs(x)>.01){e+=x*x;n++}const g=.17/Math.sqrt(e/Math.max(1,n));for(let i=0;i<mix.length;i++)mix[i]=o[i]*g}
+/* 0 = stil, 1 = de stem praat; loopt vloeiend, zodat je het zakken van de muziek niet hoort */
+function volgStem(mix){const w=1200,e=new Float32Array(Math.ceil(mix.length/w)+2);for(let i=0;i<mix.length;i++){const k=i/w|0,a=Math.abs(mix[i]);if(a>e[k])e[k]=a}for(let k=1;k<e.length;k++)e[k]=Math.max(e[k],e[k-1]*.84);for(let k=e.length-2;k>=0;k--)e[k]=Math.max(e[k],e[k+1]*.6);return i=>{const k=i/w,j=k|0;return Math.min(1,(e[j]+(e[j+1]-e[j])*(k-j))*3.2)}}
 /* ---- video ---- */
 async function pickCodec(list,Enc,base){for(const [codec,name] of list){try{if((await Enc.isConfigSupported({...base,codec})).supported)return[codec,name]}catch(e){}}return null}
 const mondje=(x,SR)=>{const w=SR/30,o=[];let mx=.01;for(let i=0;i<x.length;i+=w){let e=0;for(let k=0;k<w;k++)e+=(x[(i+k)|0]||0)**2;o.push(Math.sqrt(e/w));mx=Math.max(mx,o.at(-1))}let l=0;return o.map(e=>l+=(Math.min(1,e/mx*1.25)-l)*.62)};
@@ -669,10 +678,10 @@ status("Animaties klaarzetten…");await prepare(p);say("Stem","Even mijn keel s
 const segs=segments(p),pcm=[];for(let i=0;i<segs.length;i++){status(`Stem inspreken: zin ${i+1} van ${segs.length}. De pagina kan even vastzitten.`);bar(i/segs.length);await nap(60);pcm.push(await speak(segs[i].text))}
 const SR=24000;let at=0;const T=segs.map((s,i)=>{const v=pcm[i].length/SR,d=Math.max(s.min||0,v+(s.n==="oordeel"?.3:ADEM)),o={...s,a:at,d,v,env:mondje(pcm[i],SR)};at+=d;return o});
 const mix=new Float32Array(Math.ceil(at*SR));T.forEach((s,i)=>{mix.set(pcm[i],Math.round(s.a*SR))});
-let e=0,c=0;for(const x of mix)if(Math.abs(x)>.01){e+=x*x;c++}const gain=.16/Math.sqrt(e/Math.max(1,c));for(let i=0;i<mix.length;i++)mix[i]=Math.tanh(mix[i]*gain*1.05);
-if(store.k.muziek>0)muziek(p,T,mix,SR,store.k.muziek*.75);
-if(store.k.ping)T.forEach(s=>{if(typeof s.n==="number")for(let i=0,o=Math.round(s.a*SR);i<SR*.35;i++)mix[o+i]+=(S(TAU*880*i/SR)+S(TAU*1320*i/SR))*Math.exp(-i/SR*12)*.09*store.k.fx});
-if(store.k.effecten)sounds(p,T,mix,SR);for(let i=0;i<mix.length;i++)mix[i]=Math.max(-.97,Math.min(.97,mix[i]));
+let e=0,c=0;for(const x of mix)if(Math.abs(x)>.01){e+=x*x;c++}const gain=.16/Math.sqrt(e/Math.max(1,c));for(let i=0;i<mix.length;i++)mix[i]*=gain;await stemHelder(mix,SR);
+const praat=volgStem(mix),fxbus=new Float32Array(mix.length);if(store.k.muziek>0)muziek(p,T,mix,SR,store.k.muziek*.75);
+if(store.k.ping)T.forEach(s=>{if(typeof s.n==="number")for(let i=0,o=Math.round(s.a*SR);i<SR*.35;i++)fxbus[o+i]+=(S(TAU*880*i/SR)+S(TAU*1320*i/SR))*Math.exp(-i/SR*12)*.09*store.k.fx});
+if(store.k.effecten)sounds(p,T,fxbus,SR);for(let i=0;i<mix.length;i++){const y=mix[i]+fxbus[i]*(1-.72*praat(i));mix[i]=Math.abs(y)<.8?y:Math.sign(y)*(.8+.17*Math.tanh((Math.abs(y)-.8)/.17))}
 const off=new OfflineAudioContext(1,Math.ceil(at*48000),48000),src=off.createBufferSource(),ab=off.createBuffer(1,mix.length,SR);ab.copyToChannel(mix,0);src.buffer=ab;src.connect(off.destination);src.start();const snd=(await off.startRendering()).getChannelData(0);
 const vb={width:1080,height:1920,bitrate:1e7,framerate:30},abase={sampleRate:48000,numberOfChannels:1,bitrate:128000};
 const vc=await pickCodec([["avc1.640028","avc"],["avc1.4d0028","avc"],["avc1.42e028","avc"],["vp09.00.40.08","vp9"]],VideoEncoder,vb),ac=await pickCodec([["mp4a.40.2","aac"],["opus","opus"]],AudioEncoder,abase);
