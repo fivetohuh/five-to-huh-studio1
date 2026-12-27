@@ -154,7 +154,7 @@ Een 6 is geen eindstand maar een opdracht. Ook bij een voorbeeld voor de baas.
 3. **Eerlijk opnieuw kijken.** Kun je een agent starten, laat die dan het testpubliek spelen met alleen de beelden en de beschrijving van de vier kijkers. Vertel hem NIET het vorige cijfer, het doel of wat je hebt veranderd. Kan dat niet: noem per kijker eerst wat er nog mis is en geef dan pas het cijfer. Een cijfer mag alleen omhoog als je kunt aanwijzen welke klacht weg is. Een 7 geven om klaar te zijn is erger dan een eerlijke 6.
 4. Na de laatste ronde:
    - 7 of hoger: door, met wat nog zwak is in `rondes`.
-   - onder de 7: niet klaarzetten en NIET met een nieuw onderwerp beginnen. Vandaag geen video in deze niche; schrijf in `proces.hinder` waarom, zodat de Updater ervan leert.
+   - onder de 7: NIET met een nieuw onderwerp beginnen en NIET klaarzetten voor upload. Maak hem wel helemaal af (7) en geef hem aan de baas ter beoordeling (8c). Schrijf in `proces.hinder` waarom het geen 7 werd, zodat de Updater ervan leert.
 5. Verander je na het laatste kijken nog iets groots, laat dan opnieuw kijken: het cijfer moet horen bij de video die je oplevert.
 6. Bewaar in `klaar/<id>` het veld `rondes`: `[{gemiddeld, klacht, kamer, gedaan}]`, 1 per ronde, korte zinnen in simpel Nederlands.
 
@@ -169,7 +169,7 @@ Een 6 is geen eindstand maar een opdracht. Ook bij een voorbeeld voor de baas.
   4. `veeg` meldt nergens een beeld dat langer dan 2,5 seconde (ongeveer) hetzelfde blijft. Kleine beweging binnen hetzelfde plaatje telt niet: wissel van plek, kleur of afstand. Geen stiltes.
   5. Er zit minstens één moment in dat een tiener doorstuurt of waar hij om lacht. Noem het.
   6. Alle feiten goed, alles leesbaar, niets staat voor iets anders.
-- Dan nog cijfers als een vreemde: hook 1-10, beeld 1-10. Onder de 7: terug naar de kamer die het kan oplossen (6c, samen hooguit 2 rondes). Daarna nog onder de 7, of een harde eis die niet lukt: NIET uploaden. Geen video is beter dan een slechte.
+- Dan nog cijfers als een vreemde: hook 1-10, beeld 1-10. Onder de 7: terug naar de kamer die het kan oplossen (6c, samen hooguit 2 rondes). Daarna nog onder de 7, of een harde eis over beeld, tempo of geluid die niet lukt: niet uploaden maar naar de baas (8c). Geen video is beter dan een slechte.
 - Bewaar in `klaar/<id>` ook `veegtest`: max 5 regels tekst, seconde plus wat je hebt verbeterd.
 
 ## 8. Klaarzetten voor upload
@@ -184,6 +184,15 @@ Een 6 is geen eindstand maar een opdracht. Ook bij een voorbeeld voor de baas.
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
 - `beelden/<id>`: `python3 render.py videos/<id> kaft` maakt `videos/<id>/beeld.json`. Zet dat bestand met `file_path` in de batch.
 - `videos/<id>` (id,titel,raad,gok,flits,hook,items met `fivo` en `soort`,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
+
+## 8c. Onder de 7: de baas beslist
+De video is af en klopt, maar het testpubliek vond hem te zwak. Hij gaat niet vanzelf online; de baas kan hem bekijken en alsnog posten.
+- Nooit voor een video met een feit dat niet klopt, beeld van anderen of iets wat niet mag op YouTube. Die lever je helemaal niet op.
+- Sla 8 (klaarzetten in de niche) en `klaar/<id>` over. Maak wel `meta.json` zoals in 8. Dan:
+  1. `./klaarzetten.sh videos/<id>/video.mp4 videos/<id>/meta.json voorbeeld-<id>`. `video_url` = de regel `LINK`.
+  2. `ffmpeg -i video.mp4 -vf scale=540:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k -movflags +faststart klein.mp4` en upload die met de Artifact-tool: `url` = HUIS, `asset: true`, `file_path` = klein.mp4. `video_blob` = de `url` uit het antwoord. Lukt dit niet: laat het veld weg.
+  3. Bewaar in de batch van 8b, in plaats van `klaar/<id>`, een nieuw document `opdrachten/<id>`: `{soort:"video", van:"maker", online:false, maak:false, gevraagd:false, status:"klaar", op, klaar_op, niche: <NICHE>, tekst:"Jij beslist: het testpubliek gaf een <cijfer>", titel, video_id:"<id>", video_url, video_blob, cijfer, rondes, resultaat, klaar_doc}`. `resultaat` = in 1 of 2 zinnen het zwakste punt en het sterkste punt, eerlijk. `klaar_doc` = alles wat anders in `klaar/<id>` had gestaan, als JSON-tekst. Dit is het enige document dat je in `opdrachten` mag maken.
+- Melding (9): "<titel>. Het testpubliek gaf een <cijfer>, dus hij staat niet online. Bekijk hem bij Video's en beslis zelf."
 
 ## 9. Melden
 Sluit af met een bericht van hooguit 4 korte regels in het Nederlands, want dit wordt de melding op de telefoon:

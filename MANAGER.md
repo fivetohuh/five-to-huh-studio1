@@ -31,6 +31,8 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 
 **Is `soort` "verbeter"**: de baas wil voorbeeld `bron` beter. Bouw `video.json` na uit `videos/<video_id>` en `films` in HUIS, neem de klachten uit `klaar_doc` van die opdracht (testpubliek, veegtest, gemini) en eventueel zijn eigen woorden in `tekst`, en doe 6c. Feiten blijven gecontroleerd. Geef de nieuwe versie een nieuw video-id en nieuwe filmsleutels waar je iets veranderde, en lever hem op als nieuw VOORBEELD (de 3 punten hierboven, met het id van deze opdracht). Zet in `resultaat` het oude en het nieuwe cijfer en wat er anders is. Wordt hij niet beter: zeg dat eerlijk en zet op `mislukt`.
 
+Opdrachten met `van:"maker"` zijn video's onder de 7 die op het oordeel van de baas wachten. Voer ze niet uit, verander ze niet en tel ze niet als fout: er is die dag gewoon gewerkt.
+
 **Is `soort` "online"**: het voorbeeld uit opdracht `bron` mag online. Haal branch `claude/voorbeeld-<bron>` op, zet hem met `klaarzetten.sh` in zijn niche, bewaar `klaar_doc` uit die opdracht als `klaar/<id>` met `opdracht: <bron>`, en start de upload zoals in stap 6. Staat er in die niche al een video te wachten: wacht niet, zet de opdracht op `mislukt` met de reden en zet `gevraagd:false` in opdracht `bron`. Verder niets.
 
 **Kijk altijd door de ogen van de doelgroep** ("Voor wie maak je dit" in `WERKWIJZE.md`): tieners van 13 tot 17, niet jouw eigen smaak. Bij elke opdracht over een video hoort de veegtest: `render.py <map> veeg`, een lijst met seconden waarop hij wegveegt en waarom, de grootste oplossen, opnieuw meten. Tempo is maar de helft: controleer altijd ook of je snapt WAAR je naar kijkt.
