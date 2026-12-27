@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|opening|einde|mp4|veeg|kaft
+"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|plaat|kijk|kijk mp4|oordeel|opening|einde|mp4|veeg|kaft
 <map>/video.json = {titel,hookTitel[2],hook,items[5]{naam,zin,bron},slot,slotTitel[2],films{slug:film}}"""
 import http.server,threading,functools,re,json,base64,sys,os,subprocess,unicodedata
 from playwright.sync_api import sync_playwright
@@ -77,6 +77,21 @@ def veeg():# meet de gemaakte video zoals een kijker die snel wegveegt
     for x in(vf,vf.split('drawtext')[0]):
         if subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-vf',x+f'tile=12x{c}','-frames:v','1',D+'/veeg.jpg']).returncode==0:break
     print('veeg.jpg klaar: 2 beelden per seconde, met de tijd erbij')
+def stroken_mp4():# kijkstroken uit een gemaakte video: 3 seconden per plaatje, 2 beelden per seconde
+    d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',D+'/video.mp4'],capture_output=True,text=True,check=True).stdout);schoon()
+    n=int(-(-d//3))
+    for k in range(n):subprocess.run(['ffmpeg','-v','error','-y','-ss',str(k*3),'-t','3','-i',D+'/video.mp4','-vf','fps=2,scale=270:480,tile=6x1','-frames:v','1','-q:v','4',f'{D}/kijk/{k+1:02d}.jpg'],check=True)
+    print(f'kijk/01.jpg tot {n:02d}.jpg klaar, video duurt {d:.1f} s')
+def schoon():
+    import shutil
+    shutil.rmtree(D+'/kijk',ignore_errors=True);os.makedirs(D+'/kijk')
+def oordeel():# rekent het cijfer uit wat de kijkers DEDEN; kijkers geven zelf nooit een cijfer
+    K=json.load(open(sys.argv[3]));L=float(sys.argv[4]);u=[]
+    for k in K:
+        w=k.get('weg');b=1 if w is None else min(1,max(0,float(w)/L));s=1 if k.get('snapt_1s') else 0;v=k.get('onduidelijk') or [];o=max(0,1-len(v)/3);p=1 if k.get('doorsturen') else 0
+        u.append({**k,'blijft':round(b*100),'cijfer':round(1+4.5*b+1.5*s+1.5*o+1.5*p,1)})
+    c=round(sum(x['cijfer'] for x in u)/len(u),1);kr=[round(100*sum(x.get('weg') is None or float(x['weg'])>t for x in u)/len(u)) for t in range(0,int(L)+1,3)]
+    j={'cijfer':c,'lengte':L,'kromme':kr,'kijkers':u};json.dump(j,open(D+'/oordeel.json','w'),ensure_ascii=False,indent=1);print(json.dumps({'cijfer':c,'kromme':kr,'per_kijker':[(x.get('wie'),x['cijfer'],x.get('weg')) for x in u]},ensure_ascii=False))
 ARENA=('soort','hook','flits','raad','gok','slot','slotTitel')
 def arena():# drie openingen naast elkaar, daarna kiest het testpubliek er een
     a=v.get('arena') or {}
@@ -99,6 +114,8 @@ def arena():# drie openingen naast elkaar, daarna kiest het testpubliek er een
     print('arena.jpg klaar: van boven naar onder A, B en C')
 if MODE=='veeg':veeg();sys.exit()
 if MODE=='arena':arena();sys.exit()
+if MODE=='kijk' and 'mp4' in sys.argv:stroken_mp4();sys.exit()
+if MODE=='oordeel':oordeel();sys.exit()
 if MODE=='kaft':# klein plaatje van de video voor in het huis
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',D+'/video.mp4'],capture_output=True,text=True,check=True).stdout)
     b=subprocess.run(['ffmpeg','-v','error','-ss',str(d*.72),'-i',D+'/video.mp4','-frames:v','1','-vf','scale=216:-2','-q:v','6','-f','mjpeg','-'],capture_output=True,check=True).stdout
@@ -127,6 +144,19 @@ with sync_playwright() as p:
     if MODE=='sheet':
         d=g.evaluate("""async()=>{const L=Studio.len(),ts=[];for(let i=0;i<L.length-1;i++){if(typeof L[i][0]!=='number')continue;const a=L[i][1],z=L[i+1][1];for(let k=0;k<8;k++)ts.push(a+(z-a)*(.12+.86*k/7.2))}const o=document.createElement('canvas');o.width=2160;o.height=2400;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));ts.forEach((v,i)=>{Studio.still(v);x.drawImage(document.getElementById('vc'),(i%8)*270,Math.floor(i/8)*480,270,480)});return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/sheet.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('sheet.jpg klaar')
+    elif MODE=='kijk':# kijkstroken VOOR het renderen, rechtstreeks uit de studio
+        schoon();F=.81# zonder stem schat de studio de tijd te lang; met stem is een video 19% korter
+        n,e=g.evaluate("f=>{const e=Studio.len().at(-1)[1]+3.2;return[Math.ceil(e*f/3),e]}",F)
+        for k in range(n):
+            d=g.evaluate("""async([k,e,f])=>{const o=document.createElement('canvas');o.width=1620;o.height=480;const x=o.getContext('2d');if(!k)await new Promise(r=>setTimeout(r,2500));for(let i=0;i<6;i++){const t=(k*3+i*.5)/f;if(t>=e)break;Studio.still(t+.02);x.drawImage(document.getElementById('vc'),i*270,0,270,480)}return o.toDataURL('image/jpeg',.86)}""",[k,e,F])
+            open(f'{D}/kijk/{k+1:02d}.jpg','wb').write(base64.b64decode(d.split(',')[1]))
+        print(f'kijk/01.jpg tot {n:02d}.jpg klaar, video duurt ongeveer {e*F:.1f} s')
+    elif MODE=='plaat':# elk nummer als los plaatje zonder naam of tekst: herkent een vreemde het?
+        schoon();ns=g.evaluate("()=>Studio.len().map((l,i,a)=>typeof l[0]==='number'?[l[0],l[1],a[i+1][1]]:null).filter(Boolean)")
+        for i,(m,a,z) in enumerate(ns):
+            d=g.evaluate("""async([a,z,i])=>{const o=document.createElement('canvas');o.width=1620;o.height=500;const x=o.getContext('2d');if(!i)await new Promise(r=>setTimeout(r,2500));[.3,.6,.9].forEach((q,k)=>{Studio.still(a+(z-a)*q);x.drawImage(document.getElementById('vc'),0,380,1080,1000,k*540,0,540,500)});return o.toDataURL('image/jpeg',.86)}""",[a,z,i])
+            open(f'{D}/kijk/plaat{i+1}.jpg','wb').write(base64.b64decode(d.split(',')[1]))
+        print('kijk/plaat1.jpg tot plaat5.jpg klaar (plaat1 = nummer 5)')
     elif MODE=='einde':
         d=g.evaluate("""async()=>{const L=Studio.len(),z=L.at(-1)[1],o=document.createElement('canvas');o.width=8*270;o.height=2*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<16;i++){Studio.still(z+i*.19);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/einde.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('einde.jpg klaar')

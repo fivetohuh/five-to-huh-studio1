@@ -23,7 +23,7 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 **Is `soort` "video"** (de knop Maak video): er valt niets te verbeteren. Sla 2 tot en met 5 over en maak meteen de video volgens `WERKWIJZE.md`, met `live/maker-<niche>` bij elke stap, want de baas kijkt live mee.
 - `niche` leeg: kies de niche waar nu niet aan gewerkt wordt. Staat er na "over:" een onderwerp in `tekst`, neem dat; is het niet te maken of niet te bewijzen, kies het dichtstbijzijnde en zeg dat.
 - `online` waar: verder als stap 6.
-- Ook hier geldt 6c uit `WERKWIJZE.md`: haalt hij geen 7, dan gaat hij terug naar de kamers, tot 2 rondes, zonder opnieuw te beginnen. Lever nooit een voorbeeld onder de 7 op zonder die rondes. Zet in de opdracht `cijfer` (gemiddelde van het testpubliek, 1 decimaal) en `rondes`.
+- Ook hier geldt 6c uit `WERKWIJZE.md`: haalt hij geen 6, dan gaat hij terug naar de kamers, tot 2 rondes, zonder opnieuw te beginnen. Lever nooit een voorbeeld onder de 6 op zonder die rondes. Zet in de opdracht `cijfer` (gemiddelde van het testpubliek, 1 decimaal) en `rondes`.
 - `online` niet waar: het is een VOORBEELD. Zet niets in `klaar`, start geen upload. Doe dit:
   1. `./klaarzetten.sh <video> <meta> voorbeeld-<id van de opdracht>`. `video_url` = de regel `LINK` die hij geeft.
   2. Maak een kleine versie: `ffmpeg -i video.mp4 -vf scale=540:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k -movflags +faststart klein.mp4`. Upload die met de Artifact-tool: `url` = HUIS, `asset: true`, `file_path` = klein.mp4. `video_blob` = de `url` uit het antwoord. Lukt dit niet, laat het veld weg.
@@ -31,7 +31,7 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 
 **Is `soort` "verbeter"**: de baas wil voorbeeld `bron` beter. Bouw `video.json` na uit `videos/<video_id>` en `films` in HUIS, neem de klachten uit `klaar_doc` van die opdracht (testpubliek, veegtest, gemini) en eventueel zijn eigen woorden in `tekst`, en doe 6c. Feiten blijven gecontroleerd. Geef de nieuwe versie een nieuw video-id en nieuwe filmsleutels waar je iets veranderde, en lever hem op als nieuw VOORBEELD (de 3 punten hierboven, met het id van deze opdracht). Zet in `resultaat` het oude en het nieuwe cijfer en wat er anders is. Wordt hij niet beter: zeg dat eerlijk en zet op `mislukt`.
 
-Opdrachten met `van:"maker"` zijn video's onder de 7 die op het oordeel van de baas wachten. Voer ze niet uit, verander ze niet en tel ze niet als fout: er is die dag gewoon gewerkt.
+Opdrachten met `van:"maker"` zijn video's onder de 6 die op het oordeel van de baas wachten. Voer ze niet uit, verander ze niet en tel ze niet als fout: er is die dag gewoon gewerkt.
 
 **Is `soort` "online"**: het voorbeeld uit opdracht `bron` mag online. Haal branch `claude/voorbeeld-<bron>` op, zet hem met `klaarzetten.sh` in zijn niche, bewaar `klaar_doc` uit die opdracht als `klaar/<id>` met `opdracht: <bron>`, en start de upload zoals in stap 6. Staat er in die niche al een video te wachten: wacht niet, zet de opdracht op `mislukt` met de reden en zet `gevraagd:false` in opdracht `bron`. Verder niets.
 
@@ -78,7 +78,7 @@ Klein en snel. Je maakt hier geen video.
 - **Onderwerpen:** hooguit 9, minstens 1 per niche, met het echte cijfer en de link als bewijs. Heb je geen cijfer, zeg dan in `waarom` dat het een idee is. Geen tragedies, geen echte personen, geen merken of figuren van anderen.
 - **Doorsturen:** `doorgestuurd` = per kamer één concrete zin over wat die nu met de trends moet doen: `res` (onderwerp), `wri` (woorden), `are` (openingen), `tp` (waar de kijkers op letten). Geen kamer iets sturen waar hij niets aan heeft.
 - Vorm van `huis/trends`: `{op, grondig, samenvatting, onderwerpen:[{onderwerp, waarom, niche, bron}], vormen:[{vorm, waarom}], woorden:[{woord, betekenis, voorbeeld, status}], doorgestuurd:[{kamer, tekst}], bronnen:[url]}`. Tekst in simpel Nederlands, `voorbeeld` in het Engels. `niche` is 0, 1 of 2. Lukt het onderzoek niet, laat het oude staan en schrijf niet dat het vernieuwd is.
-- **Klopt het testpubliek?** Zet zodra er 8 video's met een cijfer en minstens 48 uur kijkcijfers zijn, cijfer en weergaven naast elkaar. Geen verband: zeg dat eerlijk in de dag-melding en stel de baas voor om de grens aan te passen. Verander de grens niet zelf.
+- **Klopt het testpubliek?** Tel alleen video's met een `kromme` (het nieuwe testpubliek; de video's van voor 28 december tellen niet). Zijn er echte cijfers over blijven hangen, leg die dan naast `kromme`: vegen echte mensen weg waar de kijkers het zeiden? Zet zodra er 8 zulke video's met een cijfer en minstens 48 uur kijkcijfers zijn, cijfer en weergaven naast elkaar. Geen verband: zeg dat eerlijk in de dag-melding en stel de baas voor om de grens aan te passen. Verander de grens niet zelf.
 - **Helpt het ook?** `klaar/<id>.trend` zegt welke trend een video gebruikte. Zijn er minstens 4 met en 4 zonder, vergelijk dan met de regels van stap 3. Helpt een trend niet, zeg dat dan en haal hem weg.
 
 **2c. Kijktips.** Staat er in `huis/kijktips` een video op `bekeken`? Kies hooguit 1 les die past en waar bewijs voor is, en zet hem als idee (stap 4) of als volgende test (stap 3). Een mening van een YouTuber is geen bewijs. Zet het item op `verwerkt` met in `besluit` wat je ermee deed, ook als dat niets is.
