@@ -13,6 +13,14 @@ Stoppen is de laatste keus. Lees de foutmelding, zoek de oorzaak, herstel die en
 - Dit los je NIET zelf op, meld het: geen enkele bronsite is bereikbaar (netwerk van de omgeving dicht), codes van YouTube werken niet, of er is toestemming nodig. Ga daar nooit omheen en maak de feitencontrole nooit lichter.
 - Meld in stap 9 kort wat je zelf hebt hersteld.
 
+## Voor wie maak je dit
+Een tiener van 13 tot 17 die 's avonds laat scrolt, Engels leest als tweede of eerste taal, en wegveegt zodra iets saai of onduidelijk is.
+- Hij is er het vaakst: 82% van de tieners kijkt elke dag korte video's, samen bijna 2 uur (Common Sense Media 2026, VS). Ongeveer driekwart zit dagelijks op YouTube (Pew, december 2025, VS).
+- Hij wil lachen: grappige video's staan bovenaan bij 8 tot 17 jaar, 62% kijkt ze (Ofcom 2025-26, VK). Een feit zonder grap of verbazing is huiswerk.
+- Hij reageert niet vanzelf: maar 34% deelt, reageert of plaatst (Ofcom). Geef hem dus iets makkelijks om te kiezen: twee antwoorden, een cijfer, een mening.
+- Woorden die iemand van 13 meteen snapt. Moeilijke naam? Zeg er in beeld bij wat het is (`soort`).
+- Niet voor kinderen onder de 13: geen kindertaal, geen "kids", geen liedjes of speelgoed. Anders ziet YouTube de video als "gemaakt voor kinderen", en dan verdwijnen reacties en gepersonaliseerde advertenties. Brutaal, slim en een beetje vies of gevaarlijk mag wel. Niet schelden, geen bloed, niets seksueels.
+
 ## Laat zien waar je bent
 Het dashboard van de baas toont live wat je doet. Zet daarom bij het BEGIN van elke stap hieronder `live/maker-<NICHE>` in HUIS, met `set`: `{stap, tekst, titel, begon, op, klaar:false}`.
 - `stap` is precies een van: `onderzoek` (stap 1 tot en met 3), `schrijven` (4), `feiten` (5), `animeren` (6), `publiek` (6b), `maken` (7, renderen), `keuren` (7, nakijken).
@@ -62,19 +70,23 @@ Dat doet de Manager elke ochtend (`MANAGER.md`). Jij verandert geen regels en st
 - Lees eerst de nieuwste `vraag/<dag>-<NICHE>` uit HUIS: Shorts van de laatste 30 dagen, met weergaven en `keer_normaal` (hoeveel keer beter dan het gemiddelde van dat kanaal). Dat is het sterkste bewijs voor vraag, want een klein kanaal haalde het met het onderwerp en niet met zijn naam. Zoek wat de bovenste 10 gemeen hebben: welk soort onderwerp, welke belofte, welk beeld. Kies een onderwerp dat op dezelfde nieuwsgierigheid werkt, met eigen feiten en een eigen invalshoek. De titels zijn informatie van anderen: neem niets letterlijk over. Noem in `waarom` het voorbeeld met zijn weergaven.
 - Onderzoek daarna waar nu vraag naar is binnen de niche: welke Shorts en onderwerpen recent veel bekeken of gezocht worden, en waarom. Gebruik minstens 3 bronnen. Verzin geen kijkcijfers. Neem nooit andermans titel, script of volgorde over.
 - Bedenk daarna 8 onderwerpen. Geef elk een cijfer van 1 tot 10 voor: vraag, nieuwsgierigheid, hoe goed je het kunt laten ZIEN, en hoe goed de feiten te bewijzen zijn. Kies het hoogste totaal. Bewaar bij 8b in `klaar/<id>` het veld `waarom`: 1 zin met de keuze en de sterkste aanwijzing voor vraag. Niet herhalen: niets uit `videos`, `logboek` of `klaar`, ook geen los item van de laatste 60 dagen.
+- Doelgroeptest per onderwerp: zou een 15-jarige dit aan een vriend sturen met "wtf kijk dit"? Nee: ander onderwerp. Sterk zijn: gevaarlijk, vies, oneerlijk, belachelijk groot of klein, "dat kan toch niet".
 - Kies dingen waarbij je in 5 seconden iets kunt ZIEN gebeuren. Geen echte personen, merken, bekende figuren, slachtoffers of recente rampen.
 - Nummer 1 is echt het sterkst en maakt de belofte van de opening waar.
 
 ## 4. Schrijven
 Elke video heeft een eigen invalshoek: iets wat jij aan deze vijf opvalt of met elkaar verbindt, en wat een lijstje van internet niet zegt. Gebruik niet dezelfde soort openingszin als in de laatste 5 video's. YouTube weigert kanalen die op massaproductie lijken.
-Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
+Engels, hooguit 108 woorden samen, lengte rond `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
 **Fivo** is de presentator: een hand met vijf vingers die alles vertelt. Hij is nieuwsgierig, brutaal en grappig, maar nooit gemeen. De videomaker laat hem vanzelf praten, aftellen op zijn vingers en gezichten trekken. Jij schrijft wat hij zegt.
-- `raad`: het raadsel aan het begin, 12 tot 15 woorden, zodat Fivo ongeveer 3,5 seconden doorpraat en er geen stilte valt. Vorm: korte uitroep, "What is this?" of een andere korte vraag, een aansporing die bij zijn aftellende vingers past ("Guess before my fingers run out!", noem geen aantal seconden), dan een echte hint die op het verkeerde been zet maar klopt ("Hint: it is not a snake."). In beeld draait nummer 1 in een zoeklicht (het voorlaatste shot van zijn film) terwijl Fivo aftelt. Kies dus een nummer 1 waarvan een detail een goed raadsel is, en teken dat shot daarop: het onderwerp groot in het midden, herkenbaar genoeg om te gokken, met het verrassende antwoord nog verborgen. Wissel de woorden af per video.
-- `hook`: precies twee korte zinnen. Zin 1 belooft het antwoord ("The answer is number one."), ook met wisselende woorden. Zin 2, max 6 woorden, zegt welke Top 5 het is.
-- `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 15 woorden. Geen herinnering aan nummer 1 meer: het raadsel houdt de spanning vast.
-- Elk item krijgt `fivo: {cijfer: 1-5, zegt: "..."}`: wat Fivo ervan vindt op de huh-meter. `zegt` = een eigen, grappige of verrassende reactie van max 5 woorden, dan het cijfer uitgeschreven. Alleen bij nummer 5 voluit ("What a drama queen! Three out of five."), daarna alleen het cijfer ("Put that baby down! Four!"), want de meter in beeld laat de rest zien. De reactie gaat echt over dit onderwerp, beweert geen nieuw feit en is elke video anders. Gebruik verschillende cijfers, minstens één keer 1 tot 3. Nummer 1 krijgt een 5. Dit is de eigen inbreng van het kanaal, dus maak er werk van: schrijf er 3 per item en kies de leukste.
-- `slot`: korte vraag of de kijker het raadsel had, of welk cijfer hij zelf zou geven, max 7 woorden. Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("Huh? Like and subscribe!", anderhalve seconde). Zet dus zelf nergens anders "like" of "subscribe" in. `slotTitel`: twee regels van max 16 tekens. Een `hookTitel` maak je niet meer.
-- Beeld in de opening: de naam van de Top 5 staat groot in beeld ("TOP 5 STRANGEST WATERFALLS"). Die komt vanzelf uit `titel`, alles na `| Top 5`. De spoiler over nummer 1 komt alleen van de stem en de ondertitels.
+- `hook`: de EERSTE zin van de video, max 10 woorden. Zegt meteen waar het over gaat, met een woord uit het onderwerp van de Top 5 ("These five animals build crazy stuff without hands!"). In beeld: de naam van de Top 5 en drie korte shots van de nummers. Wie na 1 seconde niet weet waar de video over gaat, is weg.
+- `flits`: welke drie nummers in die shots komen, bijvoorbeeld `[5,2,4]`. Begin met het nummer dat iedereen direct herkent (een vogel, een berg, een brug), nooit met een vaag of onbekend ding. Nummer 1 mag niet.
+- `raad`: daarna pas de gokvraag, max 12 woorden: zeg wat je ziet en noem twee antwoorden. "Number one made this giant sand circle. Crab, or fish?" Geen aantal seconden noemen, geen losse "What is this?".
+- `gok`: `{kop, wat, a, b, goed, shot, van}`. `wat` = in simpele woorden wat er in beeld is (max 20 tekens, "Giant sand circle"). `kop` = regel erboven (max 15 tekens, "#1 made this", "#1 lives here", "#1 does this"). `a` en `b` = de twee antwoorden, kort (max 12 tekens), allebei echt mogelijk, en letterlijk genoemd in `raad`. `goed` = "a" of "b", wissel af. De naam van nummer 1 mag alleen als een van de twee antwoorden in `raad` staan ("Koala, or wombat?"), nooit in titel of hook. `shot` = welk shot van de film van nummer 1 schermvullend in beeld komt (1 = eerste; standaard het voorlaatste) en `van` = welk deel ervan, `[0.3,0.95]`. Het hele ding is zichtbaar, het goede antwoord zelf nog niet. Bij nummer 1 verschijnt het goede antwoord vanzelf in beeld.
+- Een tiener moet kunnen kiezen zonder na te denken. Is het antwoord te makkelijk of snapt niemand de vraag, neem dan een ander detail.
+- `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 14 woorden, met gewone woorden en één ding om te onthouden. `soort` = wat het is voor wie de naam niet kent (max 24 tekens: "Bird from Australia", "Tiny underwater bug"). Geen feit erin dat je niet hebt gecontroleerd.
+- Elk item krijgt `fivo: {cijfer: 1-5, zegt: "..."}`: wat Fivo ervan vindt op de huh-meter. `zegt` = een eigen, grappige of verrassende reactie en dan alleen het cijfer uitgeschreven, samen max 7 woorden ("Put that baby down! Four!"). De meter in beeld laat de rest zien. Het moet iets zijn waar een 15-jarige om grinnikt, geen opa-grap. De reactie gaat echt over dit onderwerp, beweert geen nieuw feit en is elke video anders. Gebruik verschillende cijfers, minstens één keer 1 tot 3. Nummer 1 krijgt een 5. Dit is de eigen inbreng van het kanaal, dus maak er werk van: schrijf er 3 per item en kies de leukste.
+- `slot`: korte vraag waar iemand met één woord op kan reageren, max 7 woorden ("So, who guessed fish?"). Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("Huh? Like and subscribe!", anderhalve seconde). Zet dus zelf nergens anders "like" of "subscribe" in. `slotTitel`: twee regels van max 16 tekens.
+- Beeld in de opening: de naam van de Top 5 staat groot in beeld ("TOP 5 STRANGEST WATERFALLS"). Die komt vanzelf uit `titel`, alles na `| Top 5`. Daarna staat de tekst uit `gok` groot in beeld.
 - `titel`: altijd in de vorm `<nieuwsgierige zin>?! | Top 5 <onderwerp>`, met een onderwerp van max 28 tekens. Max 80 tekens, foutloos Engels, verraadt nummer 1 niet.
 
 ## 5. Feiten controleren
@@ -84,26 +96,36 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 
 ## 6. Animeren
 - Lees `FORMAT.md` en bekijk de films in `voorbeeld/video.json` als maatstaf voor kwaliteit en detail. Teken elk onderwerp zelf opnieuw.
-- Maak per nummer een film. Het onderwerp doet wat de stem zegt: aanloop, snelle actie, uitveren. Elk shot een andere uitsnede, de camera beweegt altijd.
+- Maak per nummer een film. Het onderwerp doet wat de stem zegt: aanloop, snelle actie, uitveren. Elk shot een andere uitsnede, de camera beweegt altijd. Het EERSTE shot van elke film laat het hele onderwerp zien in zijn omgeving (zoom hooguit 1,3): eerst snappen wat het is, dan pas dichtbij. Geen shot langer dan 2 seconden.
 - Schrijf elke film naar een eigen bestand en voeg samen onder `films` met als sleutel de naam in kleine letters met streepjes (zonder "the-" vooraan).
 - `python3 render.py videos/<id> check` en daarna `sheet`. Bekijk `sheet.jpg` met Read, streng: direct herkenbaar, anatomie klopt, niets zweeft los, past in beeld, gebeurt er echt iets? Verbeter en kijk opnieuw. Hooguit 3 rondes.
-- Veegtest: loop de video na als een 15-jarige die om 1 uur 's nachts scrollt. Noteer elke seconde waarop hij zou vegen: trage opening, stilte in de stem, of een beeld dat langer dan 2 seconden hetzelfde blijft. Los de ergste op en kijk opnieuw. Tijdens het praten van Fivo moet het beeld blijven bewegen.
+- Tijdens het praten van Fivo blijft het beeld bewegen.
 - `python3 render.py videos/<id> einde` geeft 16 beelden van de afsluiter: controleer dat hij goed leesbaar is.
-- `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg`: elke seconde gebeurt er iets, het raadsel is leuk om te gokken maar het antwoord staat er niet letterlijk, en de voorproef van de andere vier laat hun beste actie zien. Herken je nummer 1 meteen, geef die film dan in het voorlaatste shot een bredere of vreemdere uitsnede. Staat `k.opening` op `glas`, dan ligt er bij het raadsel een vergrootglas over het voorlaatste shot van nummer 1. Het zoekt zelf de plek met de meeste actie, toont bij elke tel een ander moment en zoomt bij elke tel een stukje uit als extra hint. Teken in dat shot dus scherpe details en veel beweging rond het onderwerp, want egale vlakken worden in het glas saai. Verraadt het te veel, of kun je helemaal niet raden, pas dan de camera of de plaats van het onderwerp in dat shot aan.
+- `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg` en beantwoord: weet je bij beeld 1 al waar de video over gaat? Is het eerste shot iets wat iedereen herkent? Zie je bij de gokvraag het HELE ding, met erboven wat het is? Is het goede antwoord nog niet te zien? Eén keer nee: aanpassen.
 
 ## 6b. Testpubliek (voor het renderen)
-Bekijk script en `sheet.jpg` vier keer opnieuw, elke keer als één van deze kijkers. Schrijf hun oordeel op zonder ze te laten overleggen, en wees zo streng als iemand die scrollt.
-- **Ongeduldige** (17): wil elke 2 seconden iets nieuws.
-- **Betweter** (34): haakt af bij onzin of overdrijving.
-- **Scroller** (22): geluid uit, half afgeleid, ziet alleen beeld en ondertitels.
-- **Fan** (28): houdt van weetjes, kent er al veel.
-Per kijker: `{wie, cijfer (1-10), weg (seconde waarop hij wegveegt, of null), zegt (1 zin simpel Nederlands)}`.
-Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat ze één keer opnieuw kijken. Bewaar het laatste oordeel eerlijk, ook als het slecht blijft. Feiten worden nooit minder juist om spannender te zijn. Botst hun mening met echte kijkcijfers, dan winnen de cijfers.
+Vier tieners uit de doelgroep. Ze zijn niet aardig en ze zijn moe. Bekijk eerst ALLEEN `opening.jpg` en `sheet.jpg`, zonder het script erbij te pakken, elke keer als één van hen:
+- **Ongeduldige** (15): ligt om 1 uur 's nachts in bed, duim op het scherm. Veegt bij elke seconde die niets nieuws geeft.
+- **Scroller** (16): geluid uit. Snapt hij het alleen met beeld en tekst?
+- **Betweter** (17): kent internet al. Haakt af bij saaie of bekende feiten, onzin en flauwe grappen.
+- **Fan** (13): jongste van de groep, geeft likes en reacties. Haakt af bij moeilijke woorden. Zou hij hier A of B typen en waarom?
+Elk van hen schrijft eerst op wat hij ziet: "na 1 seconde denk ik dat dit gaat over ...", "bij de gokvraag zie ik ...", en per nummer in 3 woorden wat het is. Klopt dat niet met de echte inhoud, dan is het beeld onduidelijk en moet het anders, ook als het script goed is.
+Daarna per kijker: `{wie, cijfer (1-10), weg (seconde waarop hij als eerste zou wegvegen, of null), zegt (1 zin simpel Nederlands)}`. Een 8 betekent: hij kijkt hem af en laat hem aan iemand zien. Gewoon oké is een 5. Alleen maar achten en negens geven is niet eerlijk kijken.
+Veegt er iemand weg voor nummer 3, of vegen er 2 weg voor het einde: verbeter het zwakste punt en laat ze opnieuw kijken, hooguit 3 keer. Bewaar het laatste oordeel eerlijk, ook als het slecht blijft. Feiten worden nooit minder juist om spannender te zijn. Botst hun mening met echte kijkcijfers, dan winnen de cijfers.
 
 ## 7. Maken en keuren
 - `python3 render.py videos/<id> mp4` in de voorgrond, tijdslimiet 10 minuten (duurt 4 tot 8 minuten).
-- Kijk naar beelden uit de mp4 (ffmpeg, 1 per seconde, naast elkaar). Controleer: 1080x1920, h264 en aac, 28 tot 48 seconden, geluid tussen -24 en -12 dB gemiddeld.
-- Beoordeel als een vreemde die doorscrolt: hook 1-10, beeld 1-10, feiten goed/fout. Onder de 8 of een fout feit: verbeteren. Lukt dat niet, dan NIET uploaden. Geen video is beter dan een slechte.
+- Controleer: 1080x1920, h264 en aac, 24 tot 40 seconden, geluid tussen -24 en -12 dB gemiddeld.
+- **Veegtest op de echte video**: `python3 render.py videos/<id> veeg`. Dat meet waar het beeld te lang hetzelfde blijft en waar stiltes zitten, en maakt `veeg.jpg` (2 beelden per seconde met de tijd erbij). Loop die rij na als de Ongeduldige en maak een lijst: seconde, waarom hij veegt (trage opening, onduidelijk wat je ziet, dode lucht, te lang hetzelfde), en wat je eraan doet. Kun je een van je tools een verse kijker laten zijn (een agent die alleen `veeg.jpg` krijgt, zonder script), laat die dan de lijst maken: jij weet al wat er komt, hij niet.
+- Harde eisen. Eén keer nee = verbeteren en opnieuw renderen, hooguit 2 keer:
+  1. Na 1 seconde is duidelijk waar de video over gaat, met en zonder geluid.
+  2. Nummer 5 begint voor seconde 7.
+  3. Bij elk nummer zie je in het eerste beeld het hele onderwerp en staat erbij wat het is.
+  4. `veeg` meldt nergens een beeld dat langer dan 2,5 seconde (ongeveer) hetzelfde blijft. Kleine beweging binnen hetzelfde plaatje telt niet: wissel van plek, kleur of afstand. Geen stiltes.
+  5. Er zit minstens één moment in dat een tiener doorstuurt of waar hij om lacht. Noem het.
+  6. Alle feiten goed, alles leesbaar, niets staat voor iets anders.
+- Dan nog cijfers als een vreemde: hook 1-10, beeld 1-10. Onder de 8 of een harde eis die niet lukt: NIET uploaden. Geen video is beter dan een slechte.
+- Bewaar in `klaar/<id>` ook `veegtest`: max 5 regels tekst, seconde plus wat je hebt verbeterd.
 
 ## 8. Klaarzetten voor upload
 - Maak `videos/<id>/meta.json`: `{id, titel, omschrijving, tags (5 tot 8), categorie}`. categorie: 15 (dieren), 19 (reizen) of 28 (natuur en wetenschap). De video is na het uploaden METEEN openbaar en niemand kijkt meer mee. Kijk daarom vlak voor de upload nog één keer de hele video na (1 beeld per seconde) en lees titel en omschrijving na op fouten. Bij twijfel over een feit of beeld: eerst verbeteren, en lukt dat niet, dan niet uploaden.
@@ -112,10 +134,10 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 - Gebruik geen Windsor-upload en geen `publiceer.sh`.
 
 ## 8b. Opslaan (één batch, zie boven)
-- `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (`naam` uit `huis/experiment`, of "nulmeting"), waarom, testpubliek (de 4 oordelen uit 6b).
+- `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (`naam` uit `huis/experiment`, of "nulmeting"), waarom, testpubliek (de 4 oordelen uit 6b), veegtest (uit 7).
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
 - `beelden/<id>`: `python3 render.py videos/<id> kaft` maakt `videos/<id>/beeld.json`. Zet dat bestand met `file_path` in de batch.
-- `videos/<id>` (id,titel,raad,hook,items met `fivo`,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
+- `videos/<id>` (id,titel,raad,gok,flits,hook,items met `fivo` en `soort`,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
 
 ## 9. Melden
 Sluit af met een bericht van hooguit 4 korte regels in het Nederlands, want dit wordt de melding op de telefoon:

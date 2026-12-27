@@ -30,6 +30,8 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 
 **Is `soort` "online"**: het voorbeeld uit opdracht `bron` mag online. Haal branch `claude/voorbeeld-<bron>` op, zet hem met `klaarzetten.sh` in zijn niche, bewaar `klaar_doc` uit die opdracht als `klaar/<id>` met `opdracht: <bron>`, en start de upload zoals in stap 6. Staat er in die niche al een video te wachten: wacht niet, zet de opdracht op `mislukt` met de reden en zet `gevraagd:false` in opdracht `bron`. Verder niets.
 
+**Kijk altijd door de ogen van de doelgroep** ("Voor wie maak je dit" in `WERKWIJZE.md`): tieners van 13 tot 17, niet jouw eigen smaak. Bij elke opdracht over een video hoort de veegtest: `render.py <map> veeg`, een lijst met seconden waarop hij wegveegt en waarom, de grootste oplossen, opnieuw meten. Tempo is maar de helft: controleer altijd ook of je snapt WAAR je naar kijkt.
+
 **2. Begrijpen.** Lees `huis/state`, `huis/experiment`, `logboek`, `klaar`, `cijfers`. Gaat het over één video (`video.id`), lees dan `videos/<id>` en de films, bouw `video.json` na en bekijk hem met `render.py`. Schrijf voor jezelf 2 of 3 toetsbare punten op: "beter betekent dat je in beeld ... ziet". Vraagt hij om het zwakste punt: kies op basis van cijfers en wat je zelf ziet, en leg de keuze uit.
 Is de opdracht onverstandig (misleidend, andermans clips, spam, meer dan 5 uploads per dag), voer dan de verstandige variant uit of zet hem op `mislukt` met de reden.
 
@@ -73,6 +75,8 @@ Klein en snel. Je maakt hier geen video.
 - Is er na 21 video's nog geen oordeel mogelijk: sluit af met "geen uitspraak" en begin een nieuwe test.
 - Test klaar of afwezig: start de volgende. Kies wat het meeste kan opleveren volgens de cijfers en onderzoek met bron: onderwerp, eerste 3 seconden, lengte, tempo of slot. Voer hem in op de juiste laag (A3, A4, A5) en schrijf `huis/experiment` opnieuw.
 - Zelf veranderen mag alleen bij deze vijf. Andere niche, meer video's per dag of een andere stijl: maak er een idee van.
+
+- Wie kijkt er echt? Kun je met Windsor leeftijd opvragen (velden voor leeftijdsgroep van kijkers), vergelijk dat dan met de doelgroep. Kijkt vooral een andere leeftijd en blijft die hangen, pas "Voor wie maak je dit" en het testpubliek daarop aan. Meet, gok niet.
 
 **4. Idee (hooguit 1 per dag, alleen als er een goede reden is).** `ideeen/<id>` = `{titel, waarom, opdracht, status:"open", op}`. `waarom` noemt het cijfer of de bron. `opdracht` = wat het team dan precies moet doen. Niet herhalen wat al `nee` kreeg. Staan er al 3 open: geen nieuw idee.
 
