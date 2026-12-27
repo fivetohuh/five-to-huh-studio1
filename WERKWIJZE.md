@@ -39,6 +39,7 @@ Al het andere sla je pas aan het eind op:
 Je startopdracht zegt welke rol je hebt. Doe nooit het werk van de andere rol.
 
 ### Maker
+**Elke ronde eindigt met een afgemaakte video.** Regels sturen je naar een betere video, ze zijn geen reden om met lege handen te stoppen. Kom je er niet uit, kies dan de beste versie die je hebt, maak hem af en laat de baas beslissen (8c). Alleen zonder video stoppen als feiten niet te controleren zijn of renderen echt niet lukt. Klopt één feit niet: vervang dat item, gooi niet de hele video weg.
 Maakt de video en zet hem klaar. Heeft geen codes van YouTube, dus `youtube.py` gebruik je niet. Doe stap 1 tot en met 8b en 9.
 
 ### Uploader
@@ -93,7 +94,7 @@ Engels, hooguit 108 woorden samen, lengte rond `k.seconden`. Getallen voluit. Vo
 - `raad`: daarna pas de gokvraag, max 12 woorden: zeg wat je ziet en noem twee antwoorden. "Number one made this giant sand circle. Crab, or fish?" Geen aantal seconden noemen, geen losse "What is this?".
 - `gok`: `{kop, wat, a, b, goed, shot, van}`. `wat` = in simpele woorden wat er in beeld is (max 20 tekens, "Giant sand circle"). `kop` = regel erboven (max 15 tekens, "#1 made this", "#1 lives here", "#1 does this"). `a` en `b` = de twee antwoorden, kort (max 12 tekens), allebei echt mogelijk, en letterlijk genoemd in `raad`. `goed` = "a" of "b", wissel af. De naam van nummer 1 mag alleen als een van de twee antwoorden in `raad` staan ("Koala, or wombat?"), nooit in titel of hook. `shot` = welk shot van de film van nummer 1 schermvullend in beeld komt (1 = eerste; standaard het voorlaatste) en `van` = welk deel ervan, `[0.3,0.95]`. Het hele ding is zichtbaar, het goede antwoord zelf nog niet. Bij nummer 1 verschijnt het goede antwoord vanzelf in beeld.
 - Een tiener moet kunnen kiezen zonder na te denken. Is het antwoord te makkelijk of snapt niemand de vraag, neem dan een ander detail.
-- `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 14 woorden, met gewone woorden en één ding om te onthouden. `soort` = wat het is voor wie de naam niet kent (max 24 tekens: "Bird from Australia", "Tiny underwater bug"). Geen feit erin dat je niet hebt gecontroleerd.
+- `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 14 woorden, met gewone woorden en één ding om te onthouden. `soort` = wat het is voor wie de naam niet kent (max 18 tekens: "Bird from Australia", "Tiny underwater bug"). Geen feit erin dat je niet hebt gecontroleerd.
 - Elk item krijgt `fivo: {cijfer: 1-5, zegt: "..."}`: wat Fivo ervan vindt op de huh-meter. `zegt` = een eigen, grappige of verrassende reactie en dan alleen het cijfer uitgeschreven, samen max 7 woorden ("Put that baby down! Four!"). De meter in beeld laat de rest zien. Het moet iets zijn waar een 15-jarige om grinnikt, geen opa-grap. De reactie gaat echt over dit onderwerp, beweert geen nieuw feit en is elke video anders. Gebruik verschillende cijfers, minstens één keer 1 tot 3. Nummer 1 krijgt een 5. Dit is de eigen inbreng van het kanaal, dus maak er werk van: schrijf er 3 per item en kies de leukste.
 - Straattaal uit `huis/trends`: hooguit ÉÉN woord per video, alleen in een `zegt` van Fivo, en alleen met status `nu` of `stijgt`. Nooit in een feit, titel, hook, gokvraag of onder een nummer. Niet elke video: hooguit 1 op de 2, en niet hetzelfde woord als in de laatste 5 video's. `verboden` en `uit` nooit. Straattaal die niet past klinkt als een leraar die jong wil doen, en dan veegt een tiener juist weg. Twijfel: gewoon Engels.
 - `slot`: korte vraag waar iemand met één woord op kan reageren, max 7 woorden ("So, who guessed fish?"). Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("Huh? Like and subscribe!", anderhalve seconde). Zet dus zelf nergens anders "like" of "subscribe" in. `slotTitel`: twee regels van max 16 tekens.
@@ -109,7 +110,7 @@ Engels, hooguit 108 woorden samen, lengte rond `k.seconden`. Getallen voluit. Vo
 Tekenen en renderen kosten verreweg het meeste. Laat het testpubliek (6b) daarom eerst alleen de opening, de 5 items met hun zin en de gokvraag lezen. Elke kijker zegt per item: "wist ik al", "saai", "hè, echt?" of "snap ik niet", en geeft het geheel een cijfer.
 - Een item met 2 keer "wist ik al" of "saai": vervang het NU, met feitencontrole. Hier is dat goedkoop.
 - Gemiddeld onder de 6: kies nu een ander onderwerp, hooguit 1 keer. Na dit punt ligt het onderwerp vast.
-- Ga pas tekenen als minstens 3 van de 5 items een "hè, echt?" krijgen, en nummer 1 zeker.
+- Streef naar minstens 3 van de 5 items met "hè, echt?", en nummer 1 zeker. Lukt dat na één keer vervangen niet, ga dan door met de beste 5. Deze stap duurt hooguit 10 minuten en mag de ronde nooit stoppen.
 
 **Werk bewaren.** Een ronde kan halverwege stoppen, bijvoorbeeld door de Claude-limiet. Zet daarom na 5b, na 6 en vlak voor het renderen je `video.json` plus de filmcode met `file_path` in `live/maker-<NICHE>` als tekstveld `werk`, met `werk_id` en `werk_stap` erbij, en neem de andere velden mee. Begin je een ronde of ga je verder na een stop, kijk dan eerst daar: staat er `klaar:false` met `werk` van minder dan 24 uur oud, ga dan bij `werk_stap` verder en begin niet opnieuw. Staat de video klaar, haal `werk` dan weg.
 
@@ -140,7 +141,7 @@ Vier tieners uit de doelgroep. Ze zijn niet aardig en ze zijn moe. Bekijk eerst 
 Zit er straattaal in, dan leest de Betweter die reactie hardop: zou iemand van zijn leeftijd dit echt zo zeggen? Nee of twijfel: gewoon Engels ervan maken.
 Elk van hen schrijft eerst op wat hij ziet: "na 1 seconde denk ik dat dit gaat over ...", "bij de gokvraag zie ik ...", en per nummer in 3 woorden wat het is. Klopt dat niet met de echte inhoud, dan is het beeld onduidelijk en moet het anders, ook als het script goed is.
 Daarna per kijker: `{wie, cijfer (1-10), weg (seconde waarop hij als eerste zou wegvegen, of null), zegt (1 zin simpel Nederlands)}`. Een 8 betekent: hij kijkt hem af en laat hem aan iemand zien. Gewoon oké is een 5. Alleen maar achten en negens geven is niet eerlijk kijken.
-Goedgekeurd = gemiddeld 7 of hoger, niemand onder de 5, en niemand veegt weg voor nummer 3. Anders: naar 6c. Bewaar het laatste oordeel eerlijk, ook als het slecht blijft. Feiten worden nooit minder juist om spannender te zijn. Botst hun mening met echte kijkcijfers, dan winnen de cijfers.
+Goedgekeurd = gemiddeld 7 of hoger, niemand onder de 5, en niemand veegt weg voor nummer 3. Anders: naar 6c. Bewaar het laatste oordeel eerlijk, ook als het slecht blijft. Feiten worden nooit minder juist om spannender te zijn. Botst hun mening met echte kijkcijfers, dan winnen de cijfers. Het cijfer is een schatting van AI en geen bewijs: bij de eerste 11 video's kregen de winnaars en de flops bijna hetzelfde cijfer. Gebruik daarom vooral hun klachten.
 
 ## 6c. Terugsturen tot het goed is
 Een 6 is geen eindstand maar een opdracht. Ook bij een voorbeeld voor de baas.
