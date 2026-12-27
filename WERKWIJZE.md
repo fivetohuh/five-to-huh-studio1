@@ -60,9 +60,12 @@ Dat doet de Manager elke ochtend (`MANAGER.md`). Jij verandert geen regels en st
 ## 4. Schrijven
 Elke video heeft een eigen invalshoek: iets wat jij aan deze vijf opvalt of met elkaar verbindt, en wat een lijstje van internet niet zegt. Gebruik niet dezelfde soort openingszin als in de laatste 5 video's. YouTube weigert kanalen die op massaproductie lijken.
 Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
-- `hook`: precies twee zinnen. Zin 1 gaat over nummer 1, maakt nieuwsgierig en noemt niet wat het is. Zin 2, max 6 woorden, zegt welke Top 5 het is. De videomaker toont bij zin 1 meteen scherpe actie van nummer 1 in een klein zoeklicht, met de rest in het donker, en flitst bij zin 2 langs de andere vier.
-- `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 15 woorden. Na nummer 3 een korte herinnering aan nummer 1.
-- `slot`: korte vraag aan de kijker over nummer 1, max 7 woorden. Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("Huh? Like and subscribe!", anderhalve seconde). Zet dus zelf nergens anders "like" of "subscribe" in. `slotTitel`: twee regels van max 16 tekens. Een `hookTitel` maak je niet meer.
+**Fivo** is de presentator: een hand met vijf vingers die alles vertelt. Hij is nieuwsgierig, brutaal en grappig, maar nooit gemeen. De videomaker laat hem vanzelf praten, aftellen op zijn vingers en gezichten trekken. Jij schrijft wat hij zegt.
+- `raad`: het raadsel aan het begin, 5 seconden, max 14 woorden. Vorm: korte uitroep, "What is this?" of een andere korte vraag, "You have five seconds.", dan een echte hint die op het verkeerde been zet maar klopt ("Hint: it is not a snake."). In beeld draait nummer 1 in een zoeklicht (het voorlaatste shot van zijn film) terwijl Fivo aftelt. Kies dus een nummer 1 waarvan een detail een goed raadsel is, en teken dat shot daarop: het onderwerp groot in het midden, herkenbaar genoeg om te gokken, met het verrassende antwoord nog verborgen. Wissel de woorden af per video.
+- `hook`: precies twee korte zinnen. Zin 1 belooft het antwoord ("The answer is number one."), ook met wisselende woorden. Zin 2, max 6 woorden, zegt welke Top 5 het is.
+- `items`: precies 5, van nummer 5 naar nummer 1. `zin` begint met de naam en heeft max 15 woorden. Geen herinnering aan nummer 1 meer: het raadsel houdt de spanning vast.
+- Elk item krijgt `fivo: {cijfer: 1-5, zegt: "..."}`: wat Fivo ervan vindt op de huh-meter. `zegt` = een eigen, grappige of verrassende reactie van max 5 woorden, dan het cijfer uitgeschreven: "What a drama queen! Three out of five." De reactie gaat echt over dit onderwerp, beweert geen nieuw feit en is elke video anders. Gebruik verschillende cijfers, minstens één keer 1 tot 3. Nummer 1 krijgt een 5. Dit is de eigen inbreng van het kanaal, dus maak er werk van: schrijf er 3 per item en kies de leukste.
+- `slot`: korte vraag of de kijker het raadsel had, of welk cijfer hij zelf zou geven, max 7 woorden. Daarna komt altijd vanzelf de afsluiter met duim en abonneerknop ("Huh? Like and subscribe!", anderhalve seconde). Zet dus zelf nergens anders "like" of "subscribe" in. `slotTitel`: twee regels van max 16 tekens. Een `hookTitel` maak je niet meer.
 - Beeld in de opening: de naam van de Top 5 staat groot in beeld ("TOP 5 STRANGEST WATERFALLS"). Die komt vanzelf uit `titel`, alles na `| Top 5`. De spoiler over nummer 1 komt alleen van de stem en de ondertitels.
 - `titel`: altijd in de vorm `<nieuwsgierige zin>?! | Top 5 <onderwerp>`, met een onderwerp van max 28 tekens. Max 80 tekens, foutloos Engels, verraadt nummer 1 niet.
 
@@ -77,7 +80,7 @@ Engels, ongeveer 2,7 woorden per seconde, lengte `k.seconden`. Getallen voluit. 
 - Schrijf elke film naar een eigen bestand en voeg samen onder `films` met als sleutel de naam in kleine letters met streepjes (zonder "the-" vooraan).
 - `python3 render.py videos/<id> check` en daarna `sheet`. Bekijk `sheet.jpg` met Read, streng: direct herkenbaar, anatomie klopt, niets zweeft los, past in beeld, gebeurt er echt iets? Verbeter en kijk opnieuw. Hooguit 3 rondes.
 - `python3 render.py videos/<id> einde` geeft 16 beelden van de afsluiter: controleer dat hij goed leesbaar is.
-- `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg`: elke seconde gebeurt er iets, je ziet een spannend detail van nummer 1 maar nog niet wat het geheim is, en de voorproef van de andere vier laat hun beste actie zien. Herken je nummer 1 meteen, geef die film dan in het voorlaatste shot een bredere of vreemdere uitsnede. Staat `k.opening` op `glas`, dan zoekt een vergrootglas zelf de plek met de meeste actie in de laatste twee shots en het eerste shot van nummer 1. Verraadt dat te veel, pas dan de camera of de plaats van het onderwerp in dat shot aan.
+- `python3 render.py videos/<id> opening` geeft 24 beelden van de opening. Bekijk `opening.jpg`: elke seconde gebeurt er iets, het raadsel is leuk om te gokken maar het antwoord staat er niet letterlijk, en de voorproef van de andere vier laat hun beste actie zien. Herken je nummer 1 meteen, geef die film dan in het voorlaatste shot een bredere of vreemdere uitsnede. Staat `k.opening` op `glas`, dan zoekt een vergrootglas zelf de plek met de meeste actie in de laatste twee shots en het eerste shot van nummer 1. Verraadt dat te veel, pas dan de camera of de plaats van het onderwerp in dat shot aan.
 
 ## 6b. Testpubliek (voor het renderen)
 Bekijk script en `sheet.jpg` vier keer opnieuw, elke keer als één van deze kijkers. Schrijf hun oordeel op zonder ze te laten overleggen, en wees zo streng als iemand die scrollt.
@@ -90,7 +93,7 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 
 ## 7. Maken en keuren
 - `python3 render.py videos/<id> mp4` in de voorgrond, tijdslimiet 10 minuten (duurt 4 tot 8 minuten).
-- Kijk naar beelden uit de mp4 (ffmpeg, 1 per seconde, naast elkaar). Controleer: 1080x1920, h264 en aac, 25 tot 45 seconden, geluid tussen -24 en -12 dB gemiddeld.
+- Kijk naar beelden uit de mp4 (ffmpeg, 1 per seconde, naast elkaar). Controleer: 1080x1920, h264 en aac, 28 tot 48 seconden, geluid tussen -24 en -12 dB gemiddeld.
 - Beoordeel als een vreemde die doorscrolt: hook 1-10, beeld 1-10, feiten goed/fout. Onder de 8 of een fout feit: verbeteren. Lukt dat niet, dan NIET uploaden. Geen video is beter dan een slechte.
 
 ## 8. Klaarzetten voor upload
@@ -103,7 +106,7 @@ Vegen er 2 of meer weg voor nummer 1 begint: verbeter het zwakste punt en laat z
 - `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (`naam` uit `huis/experiment`, of "nulmeting"), waarom, testpubliek (de 4 oordelen uit 6b).
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
 - `beelden/<id>`: `python3 render.py videos/<id> kaft` maakt `videos/<id>/beeld.json`. Zet dat bestand met `file_path` in de batch.
-- `videos/<id>` (id,titel,hook,items,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
+- `videos/<id>` (id,titel,raad,hook,items met `fivo`,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
 
 ## 9. Melden
 Sluit af met een bericht van hooguit 4 korte regels in het Nederlands, want dit wordt de melding op de telefoon:

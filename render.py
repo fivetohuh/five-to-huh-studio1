@@ -29,7 +29,18 @@ def check():
             if k:
                 ok=v.get('kreten',{}).get(k)
                 if not ok:e.append(f"{i['naam']}: tekst in beeld '{k}' heeft geen bron in \"kreten\"")
+    if v.get('oud'):return e # video van voor Fivo, alleen om mee te testen
     if not v.get('feitencheck'):e.append('geen feitencheck ingevuld')
+    if not v.get('raad'):e.append('geen raadsel (raad) voor Fivo')
+    else:
+        if len(v['raad'].split())>16:e.append('raad te lang')
+        for w in words:
+            if w in T(v['raad']).split():e.append(f'raad verraadt nummer 1: "{w}"')
+    for i in v['items']:
+        f=i.get('fivo') or {};c=f.get('cijfer');z=T(f.get('zegt','')).split()
+        if c not in(1,2,3,4,5):e.append(i['naam']+': geen cijfer van Fivo (1-5)')
+        elif ['one','two','three','four','five'][c-1] not in z:e.append(i['naam']+': Fivo zegt zijn cijfer niet')
+        elif len(z)>11:e.append(i['naam']+': reactie van Fivo te lang')
     return e
 if MODE=='kaft':# klein plaatje van de video voor in het huis
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',D+'/video.mp4'],capture_output=True,text=True,check=True).stdout)
@@ -41,7 +52,7 @@ H=type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R+'/site'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 src=open(R+'/studio.html').read();src=re.sub(r'<script src="https://cdnjs[^>]*></script>',lambda m:'<script>'+open(R+'/npm/three.min.js').read()+'</script>',src)
 esc=lambda o:json.dumps(o).replace('</','<\\/')
-p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','items','slot','slotTitel','niche')};p0.update(id='nu',ok=True,keuring='')
+p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','raad','items','slot','slotTitel','niche')};p0.update(id='nu',ok=True,keuring='')
 db={'huis/state':state,'videos/nu':p0};db.update({'films/'+k:{'naam':k,'json':json.dumps(f)} for k,f in v['films'].items()})
 stub='<script>window.DB=%s;window.claude={use:async n=>n==="db"?{doc:p=>({get:async()=>({exists:!!DB[p],data:()=>DB[p]}),set:async()=>{}}),collection:c=>({limit:()=>({get:async()=>({docs:Object.keys(DB).filter(k=>k.startsWith(c+"/")).map(k=>({id:k.split("/")[1],data:()=>DB[k]}))})})})}:null}</script>'%esc(db)
 html='<!doctype html><meta charset=utf8><style>@font-face{font-family:Poppins;font-weight:900;src:url(pop.woff2)}</style><body style="margin:0">'+stub+src
