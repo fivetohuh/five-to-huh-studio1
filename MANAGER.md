@@ -78,6 +78,8 @@ Klein en snel. Je maakt hier geen video.
 - Vorm van `huis/trends`: `{op, grondig, samenvatting, onderwerpen:[{onderwerp, waarom, niche, bron}], vormen:[{vorm, waarom}], woorden:[{woord, betekenis, voorbeeld, status}], doorgestuurd:[{kamer, tekst}], bronnen:[url]}`. Tekst in simpel Nederlands, `voorbeeld` in het Engels. `niche` is 0, 1 of 2. Lukt het onderzoek niet, laat het oude staan en schrijf niet dat het vernieuwd is.
 - **Helpt het ook?** `klaar/<id>.trend` zegt welke trend een video gebruikte. Zijn er minstens 4 met en 4 zonder, vergelijk dan met de regels van stap 3. Helpt een trend niet, zeg dat dan en haal hem weg.
 
+**2c. Kijktips.** Staat er in `huis/kijktips` een video op `bekeken`? Kies hooguit 1 les die past en waar bewijs voor is, en zet hem als idee (stap 4) of als volgende test (stap 3). Een mening van een YouTuber is geen bewijs. Zet het item op `verwerkt` met in `besluit` wat je ermee deed, ook als dat niets is.
+
 **3. Leren.** In `huis/experiment` staat de lopende test: `{naam, wat, start, doel, vorige}`. Eén test tegelijk, één verandering per test.
 - Vergelijk nooit op totaal aantal weergaven. Dat hangt vooral af van aan wie YouTube een video laat zien: met 9 tegen 9 video's mis je zelfs een verdubbeling meestal. Kijk naar wat kijkers DOEN zodra ze hem zien:
   - **blijft hangen** = engaged_views / views (hoeveel mensen niet meteen doorvegen). Zegt iets over de opening.
