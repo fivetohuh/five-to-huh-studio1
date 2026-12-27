@@ -108,7 +108,7 @@ Engels, hooguit 108 woorden samen, lengte rond `k.seconden`. Getallen voluit. Vo
 ## 5b. Eerst het idee keuren, dan pas tekenen
 Tekenen en renderen kosten verreweg het meeste. Laat het testpubliek (6b) daarom eerst alleen de opening, de 5 items met hun zin en de gokvraag lezen. Elke kijker zegt per item: "wist ik al", "saai", "hè, echt?" of "snap ik niet", en geeft het geheel een cijfer.
 - Een item met 2 keer "wist ik al" of "saai": vervang het NU, met feitencontrole. Hier is dat goedkoop.
-- Gemiddeld onder de 7: kies nu een ander onderwerp, hooguit 1 keer. Na dit punt ligt het onderwerp vast.
+- Gemiddeld onder de 6: kies nu een ander onderwerp, hooguit 1 keer. Na dit punt ligt het onderwerp vast.
 - Ga pas tekenen als minstens 3 van de 5 items een "hè, echt?" krijgen, en nummer 1 zeker.
 
 **Werk bewaren.** Een ronde kan halverwege stoppen, bijvoorbeeld door de Claude-limiet. Zet daarom na 5b, na 6 en vlak voor het renderen je `video.json` plus de filmcode met `file_path` in `live/maker-<NICHE>` als tekstveld `werk`, met `werk_id` en `werk_stap` erbij, en neem de andere velden mee. Begin je een ronde of ga je verder na een stop, kijk dan eerst daar: staat er `klaar:false` met `werk` van minder dan 24 uur oud, ga dan bij `werk_stap` verder en begin niet opnieuw. Staat de video klaar, haal `werk` dan weg.
@@ -140,7 +140,7 @@ Vier tieners uit de doelgroep. Ze zijn niet aardig en ze zijn moe. Bekijk eerst 
 Zit er straattaal in, dan leest de Betweter die reactie hardop: zou iemand van zijn leeftijd dit echt zo zeggen? Nee of twijfel: gewoon Engels ervan maken.
 Elk van hen schrijft eerst op wat hij ziet: "na 1 seconde denk ik dat dit gaat over ...", "bij de gokvraag zie ik ...", en per nummer in 3 woorden wat het is. Klopt dat niet met de echte inhoud, dan is het beeld onduidelijk en moet het anders, ook als het script goed is.
 Daarna per kijker: `{wie, cijfer (1-10), weg (seconde waarop hij als eerste zou wegvegen, of null), zegt (1 zin simpel Nederlands)}`. Een 8 betekent: hij kijkt hem af en laat hem aan iemand zien. Gewoon oké is een 5. Alleen maar achten en negens geven is niet eerlijk kijken.
-Goedgekeurd = gemiddeld 8 of hoger, niemand onder de 7, en niemand veegt weg voor nummer 3. Anders: naar 6c. Bewaar het laatste oordeel eerlijk, ook als het slecht blijft. Feiten worden nooit minder juist om spannender te zijn. Botst hun mening met echte kijkcijfers, dan winnen de cijfers.
+Goedgekeurd = gemiddeld 7 of hoger, niemand onder de 5, en niemand veegt weg voor nummer 3. Anders: naar 6c. Bewaar het laatste oordeel eerlijk, ook als het slecht blijft. Feiten worden nooit minder juist om spannender te zijn. Botst hun mening met echte kijkcijfers, dan winnen de cijfers.
 
 ## 6c. Terugsturen tot het goed is
 Een 6 is geen eindstand maar een opdracht. Ook bij een voorbeeld voor de baas.
@@ -151,10 +151,9 @@ Een 6 is geen eindstand maar een opdracht. Ook bij een voorbeeld voor de baas.
    - weg in de eerste 5 seconden: `arena` (6a), nieuwe openingen
 2. Los de 2 of 3 grootste klachten echt op, maak nieuwe beelden en laat opnieuw kijken. Hooguit 2 rondes. Begin nooit opnieuw vanaf nul: alles wat goed was (feiten, tekst, tekeningen, geluid) blijft staan, je past alleen de zwakke stukken aan. Doe dit vóór het renderen, dan kost een ronde weinig.
    - Vervang in deze fase hooguit 1 item, want elk nieuw item kost onderzoek, feitencontrole en een nieuwe tekening. Zwakke items horen er in 5b al uit.
-3. **Eerlijk opnieuw kijken.** Kun je een agent starten, laat die dan het testpubliek spelen met alleen de beelden en de beschrijving van de vier kijkers. Vertel hem NIET het vorige cijfer, het doel of wat je hebt veranderd. Kan dat niet: noem per kijker eerst wat er nog mis is en geef dan pas het cijfer. Een cijfer mag alleen omhoog als je kunt aanwijzen welke klacht weg is. Een 8 geven om klaar te zijn is erger dan een eerlijke 6.
+3. **Eerlijk opnieuw kijken.** Kun je een agent starten, laat die dan het testpubliek spelen met alleen de beelden en de beschrijving van de vier kijkers. Vertel hem NIET het vorige cijfer, het doel of wat je hebt veranderd. Kan dat niet: noem per kijker eerst wat er nog mis is en geef dan pas het cijfer. Een cijfer mag alleen omhoog als je kunt aanwijzen welke klacht weg is. Een 7 geven om klaar te zijn is erger dan een eerlijke 6.
 4. Na de laatste ronde:
-   - 8 of hoger: door.
-   - 7 tot 8: door, met de zwakke punten in `rondes`.
+   - 7 of hoger: door, met wat nog zwak is in `rondes`.
    - onder de 7: niet klaarzetten en NIET met een nieuw onderwerp beginnen. Vandaag geen video in deze niche; schrijf in `proces.hinder` waarom, zodat de Updater ervan leert.
 5. Verander je na het laatste kijken nog iets groots, laat dan opnieuw kijken: het cijfer moet horen bij de video die je oplevert.
 6. Bewaar in `klaar/<id>` het veld `rondes`: `[{gemiddeld, klacht, kamer, gedaan}]`, 1 per ronde, korte zinnen in simpel Nederlands.
@@ -170,7 +169,7 @@ Een 6 is geen eindstand maar een opdracht. Ook bij een voorbeeld voor de baas.
   4. `veeg` meldt nergens een beeld dat langer dan 2,5 seconde (ongeveer) hetzelfde blijft. Kleine beweging binnen hetzelfde plaatje telt niet: wissel van plek, kleur of afstand. Geen stiltes.
   5. Er zit minstens één moment in dat een tiener doorstuurt of waar hij om lacht. Noem het.
   6. Alle feiten goed, alles leesbaar, niets staat voor iets anders.
-- Dan nog cijfers als een vreemde: hook 1-10, beeld 1-10. Onder de 8: terug naar de kamer die het kan oplossen (6c, samen hooguit 2 rondes). Daarna nog onder de 7, of een harde eis die niet lukt: NIET uploaden. Geen video is beter dan een slechte.
+- Dan nog cijfers als een vreemde: hook 1-10, beeld 1-10. Onder de 7: terug naar de kamer die het kan oplossen (6c, samen hooguit 2 rondes). Daarna nog onder de 7, of een harde eis die niet lukt: NIET uploaden. Geen video is beter dan een slechte.
 - Bewaar in `klaar/<id>` ook `veegtest`: max 5 regels tekst, seconde plus wat je hebt verbeterd.
 
 ## 8. Klaarzetten voor upload

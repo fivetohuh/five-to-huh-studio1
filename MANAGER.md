@@ -23,7 +23,7 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 **Is `soort` "video"** (de knop Maak video): er valt niets te verbeteren. Sla 2 tot en met 5 over en maak meteen de video volgens `WERKWIJZE.md`, met `live/maker-<niche>` bij elke stap, want de baas kijkt live mee.
 - `niche` leeg: kies de niche waar nu niet aan gewerkt wordt. Staat er na "over:" een onderwerp in `tekst`, neem dat; is het niet te maken of niet te bewijzen, kies het dichtstbijzijnde en zeg dat.
 - `online` waar: verder als stap 6.
-- Ook hier geldt 6c uit `WERKWIJZE.md`: haalt hij geen 8, dan gaat hij terug naar de kamers, tot 2 rondes, zonder opnieuw te beginnen. Lever nooit een voorbeeld onder de 7 op zonder die rondes. Zet in de opdracht `cijfer` (gemiddelde van het testpubliek, 1 decimaal) en `rondes`.
+- Ook hier geldt 6c uit `WERKWIJZE.md`: haalt hij geen 7, dan gaat hij terug naar de kamers, tot 2 rondes, zonder opnieuw te beginnen. Lever nooit een voorbeeld onder de 7 op zonder die rondes. Zet in de opdracht `cijfer` (gemiddelde van het testpubliek, 1 decimaal) en `rondes`.
 - `online` niet waar: het is een VOORBEELD. Zet niets in `klaar`, start geen upload. Doe dit:
   1. `./klaarzetten.sh <video> <meta> voorbeeld-<id van de opdracht>`. `video_url` = de regel `LINK` die hij geeft.
   2. Maak een kleine versie: `ffmpeg -i video.mp4 -vf scale=540:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k -movflags +faststart klein.mp4`. Upload die met de Artifact-tool: `url` = HUIS, `asset: true`, `file_path` = klein.mp4. `video_blob` = de `url` uit het antwoord. Lukt dit niet, laat het veld weg.
