@@ -118,7 +118,7 @@ with sync_playwright() as p:
         d=g.evaluate("""async()=>{const L=Studio.len(),z=L.at(-1)[1],o=document.createElement('canvas');o.width=8*270;o.height=2*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<16;i++){Studio.still(z+i*.19);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/einde.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('einde.jpg klaar')
     elif MODE=='opening':
-        d=g.evaluate("""async()=>{const L=Studio.len(),z=L[2][1],o=document.createElement('canvas');o.width=8*270;o.height=3*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<24;i++){Studio.still(z*(i+.02)/24);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
+        d=g.evaluate("""async()=>{const L=Studio.len(),z=L.find(l=>typeof l[0]==='number')[1],o=document.createElement('canvas');o.width=8*270;o.height=3*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<24;i++){Studio.still(z*(i+.02)/24);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/opening.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('opening.jpg klaar')
     else:
         g.click('#v3');g.wait_for_timeout(2000)

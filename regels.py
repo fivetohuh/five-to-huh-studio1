@@ -2,6 +2,12 @@
 import re,unicodedata
 def slug(n):
     n=unicodedata.normalize('NFD',n.lower());return re.sub(r'^the-','',re.sub(r'[^a-z0-9]+','-',n).strip('-'))[:60] or 'x'
+def gesproken(v):# de regels zoals ze klinken, in de volgorde van de video; zelfde opbouw als segments() in studio.html
+    q=v.get('gok') or {};N=['one','two','three','four','five'];o=['Huh?!',v.get('raad',''),q.get('mee') or f"I say {q.get('a','')}!",v['hook']] if q else [v.get('raad',''),v['hook']]
+    for k,i in enumerate(v['items']):
+        o.append(f'Number {N[4-k]}. '+i['zin']);f=i.get('fivo') or {}
+        if f.get('zegt'):o.append(re.sub(r'([.!?])\s*(one|two|three|four|five)[.!]*\s*$',r'\1',f['zegt'],flags=re.I)+(" That's a full " if k==4 else " That's a " if k%2 else ' I give it a ')+N[f['cijfer']-1]+'!')
+    return [x for x in o if x]+[v['slot'],'Huh? Like and subscribe!']
 def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
     e=[];T=lambda s:re.sub(r'[^a-z0-9 ]','',s.lower())
     if len(v['items'])!=5:e.append('niet precies 5 nummers')
@@ -27,7 +33,7 @@ def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
                 if not ok:e.append(f"{i['naam']}: tekst in beeld '{k}' heeft geen bron in \"kreten\"")
     if v.get('oud'):return e # video van voor Fivo, alleen om mee te testen
     if not v.get('feitencheck'):e.append('geen feitencheck ingevuld')
-    # opening: binnen een seconde duidelijk waar het over gaat, daarna een gok met twee antwoorden
+    # opening: snelle spoiler, gok met twee antwoorden, Fivo raadt mee, dan welke top 5 het is
     n=lambda s:len(s.split());stam=lambda s:{w.rstrip('s')[:5] for w in T(s).split() if len(w)>3 and w not in('most','that','with','these','from','this','have','ever')}
     over=re.split(r'top\s*(?:5|five)\s+',v['titel'],flags=re.I)[-1]
     if n(v['hook'])>10:e.append('hook langer dan 10 woorden')
@@ -42,16 +48,20 @@ def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
         for k in 'ab':
             if not 2<=len(q.get(k,''))<=12:e.append(f'gok.{k} moet 2 tot 12 tekens zijn')
             elif T(q[k]).split()[-1] not in T(v['raad']).split():e.append(f'Fivo noemt antwoord {k} niet in raad')
+        if q.get('mee'):# video's van voor 28 december hebben dit nog niet
+            z=T(q['mee']).split();k=[x for x in 'ab' if T(q.get(x,'')).split()[-1:] and T(q[x]).split()[-1] in z]
+            if len(z)>5 or len(k)!=1:e.append('gok.mee (Fivo raadt mee): hooguit 5 woorden, met precies een van de twee antwoorden erin')
+            if 'five' not in T(v['hook']).split():e.append('hook zegt niet welke top 5 het is: gebruik "five" en het onderwerp')
         if q.get('goed') in('a','b') and T(v['raad']).split()[-1:]==[]:e.append('raad is leeg')
         for w in words:
             if w in T(v['raad']).split() and w not in T((q.get('a') or '')+' '+(q.get('b') or '')).split():e.append(f'raad verraadt nummer 1: "{w}"')# als antwoord a of b mag de naam wel
     for i in v['items']:
         f=i.get('fivo') or {};c=f.get('cijfer');z=T(f.get('zegt','')).split()
         if c not in(1,2,3,4,5):e.append(i['naam']+': geen cijfer van Fivo (1-5)')
-        elif not v.get('oud') and z and z[-1] in('one','two','three','four','five'):e.append(i['naam']+': Fivo zegt zijn cijfer hardop, dat verwart met het aftellen')
+        elif not v.get('oud') and z and z[-1] in('one','two','three','four','five'):e.append(i['naam']+': zet het cijfer niet in zegt, de studio zegt het zelf achteraan ("I give it a four!")')
         elif len(z)>7:e.append(i['naam']+': reactie van Fivo langer dan 6 woorden')
         if not 2<=len(i.get('soort',''))<=24:e.append(i['naam']+': geen soort (wat is het, in simpele woorden, max 24 tekens)')
         if n(i['zin'])>14:e.append(i['naam']+': zin langer dan 14 woorden')
-    tot=n(' '.join([v['hook'],v.get('raad',''),v['slot']]+[i['zin']+' '+(i.get('fivo') or {}).get('zegt','') for i in v['items']]))
+    tot=n(' '.join([v['hook'],v.get('raad',''),q.get('mee') or '',v['slot']]+[i['zin']+' '+(i.get('fivo') or {}).get('zegt','') for i in v['items']]))
     if tot>98 and not v.get('lang'):e.append(f'script te lang: {tot} woorden, maximaal 98')
     return e

@@ -11,7 +11,7 @@ exit 3 = Gemini niet beschikbaar: doe die stap dan zelf, zoals WERKWIJZE.md besc
 import sys,os,re,json,time,html,threading,unicodedata,ipaddress,urllib.request as U,urllib.parse as Q,urllib.error,concurrent.futures as F
 import gemini as g,spoor
 from kijkers import reden
-from regels import check
+from regels import check,gesproken
 SLIM=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];LICHT=['gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.8-flash']# elk model heeft een eigen gratis daglimiet; SLIM alleen voor bedenken en de eerste versie
 S={'type':'STRING'};N={'type':'NUMBER'};I={'type':'INTEGER'};B={'type':'BOOLEAN'};LS=lambda x:{'type':'ARRAY','items':x}
 def O(**v):return {'type':'OBJECT','properties':v,'required':list(v)}
@@ -198,23 +198,24 @@ def feiten(m,nr):
         if i['status']!='bewezen' and mis:print('   niet te openen: '+'; '.join(mis)[:200])
     b=sum(i['status']=='bewezen' for i in uit);print(f"BEWEZEN: {b} van {len(uit)}"+('' if b>=7 else ' (7 nodig voor proef 1, minstens 5 voor de video)'))
 # ---------- 3. schrijven ----------
-GOK=O(kop=S,wat=S,a=S,b=S,goed={'type':'STRING','enum':['a','b']});OPEN=dict(hook=S,flits=LS(I),raad=S,gok=GOK,slot=S,slotTitel=LS(S))
+GOK=O(kop=S,wat=S,a=S,b=S,mee=S,goed={'type':'STRING','enum':['a','b']});OPEN=dict(hook=S,flits=LS(I),raad=S,gok=GOK,slot=S,slotTitel=LS(S))
 SCRIPT=O(titel=S,items=LS(O(naam=S,zin=S,soort=S,zegt_opties=LS(S),zegt=S,cijfer=I,tekenen=S)),A=O(soort=S,**OPEN),B=O(soort=S,**OPEN),C=O(soort=S,**OPEN))
 REGELS="""Rules for the script. English a 13-year-old with English as second language understands the first time they hear it: common words of 1 or 2 syllables, one thought per sentence, numbers written out as words, no two words that sound alike in one sentence.
 - titel: "<curious sentence>?! | Top 5 <topic of max 28 characters>", max 80 characters, never names or gives away number one.
 - items: exactly 5, FIRST number five, LAST number one. Number one is the strongest and keeps the promise of the opening.
   zin: starts with the name and a colon ("Wombat: it poops cubes."), max 14 words including the name, one thing to remember. Say who does what to whom. Say only what the proven fact says, nothing stronger: keep "can", "up to", "about".
   soort: what it is for someone who does not know the name, max 18 characters ("Bird from Australia").
-  zegt_opties: 3 different reactions by Fivo; zegt: the funniest of the three. Max 6 words. Funny or surprising for a 15-year-old, about THIS fact, no dad joke, no new fact, not his score out loud, never ends in a number.
+  zegt_opties: 3 different reactions by Fivo; zegt: the funniest of the three. Max 6 words. Funny or surprising for a 15-year-old, about THIS fact, no dad joke, no new fact, never ends in a number: the voice adds the score itself ("I give it a four!").
   cijfer: how "huh" it is, 1 to 5. Number one gets 5, at least one other item gets 1, 2 or 3.
   tekenen: what the cartoon shows, start to end, max 25 words.
-- A, B and C: three openings that fight each other. They must be truly different kinds. soort: choose three different ones from "meteen het onderwerp", "gekke bewering", "waarschuwing", "uitdaging", "jij erin", "tegendeel".
-  hook: the very first sentence, max 10 words, complete and natural, says at once what the video is about and uses a word from the topic in the title. Not "Top five". True: do not invent claims. One picture you can see in your head, with a strong verb, not a summary: "control how hosts behave" is boring, "walks a cockroach like a dog" is a picture.
+- A, B and C: three openings that fight each other. Order in the video: a one second flash of number one, raad, mee, hook, then number five. They must be truly different kinds. soort: choose three different ones from "meteen het onderwerp", "gekke bewering", "waarschuwing", "uitdaging", "jij erin", "tegendeel".
+  hook: comes after the guess and says which top five this is: max 9 words, with the word "five" and a word from the topic in the title ("Here are five towns that feel unreal!"). True: do not invent claims. One picture you can see in your head, with a strong verb, not a summary: "control how hosts behave" is boring, "walks a cockroach like a dog" is a picture.
   flits: three numbers of items (from 5, 4, 3, 2; never 1) shown during the hook; first the one everybody recognises at once.
   raad: the guess question about number one, max 12 words: say what you see, then two answers. Pattern: "Number one <does or made something you see>. <answer>, or <answer>?" It must be about number one of THIS script. Never name number one except as one of the two answers. Both answers really possible, the right one is supported by the fact, and every opening that asks the same question has the same right answer.
   gok: wat = what is on screen (3 to 20 characters), kop = line above it (max 15 characters, "#1 made this"), a and b = the two answers (2 to 12 characters each), literally spoken in raad, goed = "a" or "b". Vary which one is right.
+  mee: Fivo guesses along, max 5 words, names exactly one of the two answers literally ("I say crab!", "Easy, fish!"). He may be wrong. Vary it.
   slot: short question that people answer with one word, max 7 words. No "like" or "subscribe". slotTitel: exactly two lines of max 16 characters.
-- Hook + raad + slot + all zin + all zegt together: 80 to 94 words, for every opening.
+- Hook + raad + mee + slot + all zin + all zegt together: 76 to 90 words, for every opening.
 - Slang: at most ONE word from the list in the whole video, only in a zegt, only if it sounds natural. Usually none.
 """
 def bouw(r,f):
@@ -274,7 +275,7 @@ def afmaken(m,r,f,extra=()):
     v['films']=old.get('films') or {};v['kreten']=old.get('kreten') or {};schrijf_json(m+'/video.json',v)
     goed=[i for i in f['items'] if i['status'] in('bewezen','goed')];namen=[kaal(i['naam']) for i in r['items']]
     open(m+'/proef/items.txt','w').write('\n'.join(i['naam']+': '+i['feit'] for i in sorted(goed,key=lambda i:kaal(i['feit']))[:8])+'\n')
-    a=r['A'];open(m+'/proef/script.txt','w').write('\n'.join([a['hook'],a['raad']]+sum([[i['zin'],'Fivo: '+i['zegt']] for i in r['items']],[])+[a['slot']])+'\n')
+    a=r['A'];open(m+'/proef/script.txt','w').write('\n'.join(gesproken(v))+'\n')
     open(m+'/proef/tekenplan.txt','w').write('\n'.join(f"{5-n}. {i['naam']}: {i['tekenen']}" for n,i in enumerate(r['items']))+f"\nGokbeeld: {a['gok']['wat']} (het antwoord zelf nog niet laten zien)\n")
     print('TITEL',r['titel'])
     for k in 'ABC':print(f"{k} [{r[k]['soort']}] {r[k]['hook']} / {r[k]['raad']} (goed: {r[k]['gok'][r[k]['gok']['goed']]}) / {r[k]['slot']}")
@@ -317,7 +318,7 @@ def bewaar(m,gezien=''):
 def haal_script(m,doc):
     d=lees(doc);d=d.get('data',d);s=json.loads(d['script']);v=s['video'];v['films']={};v.setdefault('kreten',{})
     schrijf_json(m+'/video.json',v);schrijf_json(m+'/proef/feiten.json',s['feiten'])
-    regels=[v['hook'],v['raad']]+sum([[i['zin'],'Fivo: '+i['fivo']['zegt']] for i in v['items']],[])+[v['slot']];open(m+'/proef/script.txt','w').write('\n'.join(regels)+'\n')
+    regels=gesproken(v);open(m+'/proef/script.txt','w').write('\n'.join(regels)+'\n')
     open(m+'/proef/items.txt','w').write('\n'.join(i['naam']+': '+i['feit'] for i in s['feiten']['items'] if i['status'] in('bewezen','goed'))+'\n')
     print('TITEL',v['titel']);[print(5-n,i['zin'],'| Fivo:',i['fivo']['zegt'],'|',i['bron']) for n,i in enumerate(v['items'])]
     print('TESTKIJKER:','zag deze versie al' if s.get('gezien') else 'zag deze versie nog NIET, doe eerst proef 1');e=check(v,films=False);print('REGELS:','goed' if not e else ' | '.join(e))

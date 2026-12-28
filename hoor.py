@@ -11,9 +11,8 @@ try:
     H=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=C+'base.en-encoder.int8.onnx',decoder=C+'base.en-decoder.int8.onnx',tokens=C+'base.en-tokens.txt',num_threads=2)
 except Exception as e:print('LUISTERTEST NIET BESCHIKBAAR:',str(e)[:200]);sys.exit(3)
 N=dict(zip('1 2 3 4 5 6 7 8 9 10 12 15 20 30 40 50 60 70 80 90 100 1000'.split(),'one,two,three,four,five,six,seven,eight,nine,ten,twelve,fifteen,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety,one hundred,one thousand'.split(',')));W=lambda t:' '.join(N.get(x,x) for x in re.sub(r"[^a-z0-9 ]",' ',t.lower().replace("'",'').replace('’','')).split()).split()
-v=json.load(open(D+'/video.json'));T=['','One','Two','Three','Four','Five'];z=[v['hook'],v.get('raad','')]
-for k,i in enumerate(v['items']):z+=[(f'{T[5-k]}! ' if 0<k<4 else f'Number {T[5-k]}. ')+i['zin'],re.sub(r'([.!?])\s*(one|two|three|four|five)[.!]*\s*$',r'\1',(i.get('fivo') or {}).get('zegt',''),flags=re.I)]
-ref=W(' '.join(z+[v['slot'],'Huh like and subscribe']));namen={w for i in v['items'] for w in W(i['naam'])}
+v=json.load(open(D+'/video.json'));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from regels import gesproken
+ref=W(' '.join(gesproken(v)));namen={w for i in v['items'] for w in W(i['naam'])}
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',D+'/video.mp4','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32);a=0;uit=[]
 while a<len(x):
     e=min(len(x),a+144000)
