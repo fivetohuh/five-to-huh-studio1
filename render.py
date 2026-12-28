@@ -2,7 +2,9 @@
 """Maakt een video zonder scherm.  python3 render.py <map> check|sheet|plaat|kijk|kijk mp4|oordeel|opening|einde|mp4|veeg|kaft
 <map>/video.json = {titel,hookTitel[2],hook,items[5]{naam,zin,bron},slot,slotTitel[2],films{slug:film}}"""
 import http.server,threading,functools,re,json,base64,sys,os,subprocess,unicodedata
-from playwright.sync_api import sync_playwright
+try:from playwright.sync_api import sync_playwright
+except ImportError:# niet elke omgeving heeft de python-versie; installeren duurt een paar seconden
+    subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright'],check=True);from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.abspath(__file__));D=os.path.abspath(sys.argv[1]);MODE=sys.argv[2]
 v=json.load(open(D+'/video.json'));state=json.load(open(R+'/huis.json'))
 def slug(n):
@@ -135,8 +137,16 @@ def cdn(r):
     if not os.path.exists(f):print('ONTBREEKT',f)
     r.fulfill(path=f,content_type='text/javascript',headers={'access-control-allow-origin':'*'})
 B64="let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)"
+def browser(p):# past de versie van playwright niet bij de browser op deze computer, neem dan de browser die er wel staat
+    import glob
+    A=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'];fout=None
+    for x in[None]+sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome'))+[os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome']:
+        if x and not os.path.exists(x):continue
+        try:return p.chromium.launch(args=A,**({'executable_path':x} if x else {}))
+        except Exception as e:fout=e
+    raise fout
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1300,'height':1000});bad=[]
+    b=browser(p);g=b.new_page(viewport={'width':1300,'height':1000});bad=[]
     g.on('pageerror',lambda e:bad.append(str(e)));g.route('https://cdn.jsdelivr.net/**',cdn);base=f'http://127.0.0.1:{srv.server_port}/'
     g.route(base+'h.html',lambda r:r.fulfill(body=html,content_type='text/html'));g.goto(base+'h.html');g.wait_for_timeout(9000)
     if not g.is_enabled('#v3'):sys.exit('Een film is ongeldig of ontbreekt. '+g.inner_text('#vs')+str(bad))
