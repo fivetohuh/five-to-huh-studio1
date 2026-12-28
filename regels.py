@@ -1,12 +1,17 @@
 """De harde regels voor video.json. render.py en schrijver.py gebruiken allebei dit bestand, dus een regel verander je maar op 1 plek."""
-import re,unicodedata
+import re,unicodedata,zlib
 def slug(n):
     n=unicodedata.normalize('NFD',n.lower());return re.sub(r'^the-','',re.sub(r'[^a-z0-9]+','-',n).strip('-'))[:60] or 'x'
+ABO=['Do you like these videos? Then subscribe!','Enjoying this? Subscribe for more!','Into weird stuff like this? Subscribe!','Want more like this? Just subscribe!','Want more weird stuff? Subscribe!','If you like this, subscribe!']
+def abonneer(v):# wat Fivo na nummer 3 zegt: de eigen zin van de video, anders een vaste zin die per titel wisselt
+    if v.get('oud') or not any((i.get('fivo') or {}).get('zegt') for i in v['items']):return ''
+    return v.get('abonneer') or ABO[zlib.crc32(v['titel'].encode())%len(ABO)]
 def gesproken(v):# de regels zoals ze klinken, in de volgorde van de video; zelfde opbouw als segments() in studio.html
     q=v.get('gok') or {};N=['one','two','three','four','five'];o=['Huh?!',v.get('raad',''),q.get('mee') or f"I say {q.get('a','')}!",v['hook']] if q else [v.get('raad',''),v['hook']]
     for k,i in enumerate(v['items']):
         o.append(f'Number {N[4-k]}. '+i['zin']);f=i.get('fivo') or {}
         if f.get('zegt'):o.append(re.sub(r'([.!?])\s*(one|two|three|four|five)[.!]*\s*$',r'\1',f['zegt'],flags=re.I)+(" That's a full " if k==4 else " That's a " if k%2 else ' I give it a ')+N[f['cijfer']-1]+'!')
+        if k==2:o.append(abonneer(v))
     return [x for x in o if x]+[v['slot'],'Huh? Like and subscribe!']
 def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
     e=[];T=lambda s:re.sub(r'[^a-z0-9 ]','',s.lower())
@@ -55,6 +60,8 @@ def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
         if q.get('goed') in('a','b') and T(v['raad']).split()[-1:]==[]:e.append('raad is leeg')
         for w in words:
             if w in T(v['raad']).split() and w not in T((q.get('a') or '')+' '+(q.get('b') or '')).split():e.append(f'raad verraadt nummer 1: "{w}"')# als antwoord a of b mag de naam wel
+    a=abonneer(v)
+    if a and (n(a)>8 or 'subscribe' not in T(a).split()):e.append('abonneer: hooguit 8 woorden, met het woord "subscribe"')
     for i in v['items']:
         f=i.get('fivo') or {};c=f.get('cijfer');z=T(f.get('zegt','')).split()
         if c not in(1,2,3,4,5):e.append(i['naam']+': geen cijfer van Fivo (1-5)')

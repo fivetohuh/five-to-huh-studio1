@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|plaat|kijk|kijk mp4|oordeel|opening|einde|mp4|veeg|kaft
+"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|plaat|kijk|kijk mp4|oordeel|opening|abo|einde|mp4|veeg|kaft
 <map>/video.json = {titel,hookTitel[2],hook,items[5]{naam,zin,bron},slot,slotTitel[2],films{slug:film}}"""
 import http.server,threading,functools,re,json,base64,sys,os,subprocess,unicodedata
 try:from playwright.sync_api import sync_playwright
 except ImportError:# niet elke omgeving heeft de python-versie; installeren duurt een paar seconden
     subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright'],check=True);from playwright.sync_api import sync_playwright
-from regels import slug,check
+from regels import slug,check,abonneer
 R=os.path.dirname(os.path.abspath(__file__));D=os.path.abspath(sys.argv[1]);MODE=sys.argv[2]
 v=json.load(open(D+'/video.json'));state=json.load(open(R+'/huis.json'))
 def veeg():# meet de gemaakte video zoals een kijker die snel wegveegt
@@ -75,7 +75,7 @@ H=type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R+'/site'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 src=open(R+'/studio.html').read();src=re.sub(r'<script src="https://cdnjs[^>]*></script>',lambda m:'<script>'+open(R+'/npm/three.min.js').read()+'</script>',src)
 esc=lambda o:json.dumps(o).replace('</','<\\/')
-p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','flits','raad','gok','items','slot','slotTitel','niche')};p0.update(id='nu',ok=True,keuring='')
+p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','flits','raad','gok','items','slot','slotTitel','niche')};p0.update(id='nu',ok=True,keuring='',abonneer=abonneer(v))
 db={'huis/state':state,'videos/nu':p0};db.update({'films/'+k:{'naam':k,'json':json.dumps(f)} for k,f in v['films'].items()})
 stub='<script>window.DB=%s;window.claude={use:async n=>n==="db"?{doc:p=>({get:async()=>({exists:!!DB[p],data:()=>DB[p]}),set:async()=>{}}),collection:c=>({limit:()=>({get:async()=>({docs:Object.keys(DB).filter(k=>k.startsWith(c+"/")).map(k=>({id:k.split("/")[1],data:()=>DB[k]}))})})})}:null}</script>'%esc(db)
 html='<!doctype html><meta charset=utf8><style>@font-face{font-family:Poppins;font-weight:900;src:url(pop.woff2)}</style><body style="margin:0">'+stub+src
@@ -114,6 +114,10 @@ with sync_playwright() as p:
             d=g.evaluate("""async([a,z,i])=>{const o=document.createElement('canvas');o.width=1620;o.height=500;const x=o.getContext('2d');if(!i)await new Promise(r=>setTimeout(r,2500));[.3,.6,.9].forEach((q,k)=>{Studio.still(a+(z-a)*q);x.drawImage(document.getElementById('vc'),0,380,1080,1000,k*540,0,540,500)});return o.toDataURL('image/jpeg',.86)}""",[a,z,i])
             open(f'{D}/kijk/plaat{i+1}.jpg','wb').write(base64.b64decode(d.split(',')[1]))
         print('kijk/plaat1.jpg tot plaat5.jpg klaar (plaat1 = nummer 5)')
+    elif MODE=='abo':# Fivo vraagt na nummer 3 om te abonneren: net ervoor tot net erna
+        d=g.evaluate("""async()=>{const L=Studio.len(),i=L.findIndex(l=>l[0]==='abo');if(i<0)return'';const a=L[i][1]-.5,z=L[i+1][1]+.6,o=document.createElement('canvas');o.width=8*270;o.height=2*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let k=0;k<16;k++){Studio.still(a+(z-a)*k/15);x.drawImage(document.getElementById('vc'),k%8*270,Math.floor(k/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
+        if d:open(D+'/abo.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('abo.jpg klaar')
+        else:print('Deze video heeft geen abonneerzin')
     elif MODE=='einde':
         d=g.evaluate("""async()=>{const L=Studio.len(),z=L.at(-1)[1],o=document.createElement('canvas');o.width=8*270;o.height=2*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<16;i++){Studio.still(z+i*.19);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/einde.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('einde.jpg klaar')
