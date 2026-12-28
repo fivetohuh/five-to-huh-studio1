@@ -7,16 +7,16 @@ import json,os,sys,time,spoor,urllib.request as U,urllib.error
 B=os.environ.get('GEMINI_BASE','https://generativelanguage.googleapis.com')
 MODEL=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite']# van slim naar licht; elk heeft een eigen gratis daglimiet
 def weg(t):print('GEMINI NIET BESCHIKBAAR:',t);sys.exit(3)
-def ga(url,data=None,kop={},methode=None,wat='Vraag aan Gemini'):# elke echte vraag komt in het spoor: model, tijd, tokens, gelukt of niet
-    if ':generateContent' not in url:return _ga(url,data,kop,methode)
+def ga(url,data=None,kop={},methode=None,wat='Vraag aan Gemini',tijd=300):# elke echte vraag komt in het spoor: model, tijd, tokens, gelukt of niet
+    if ':generateContent' not in url:return _ga(url,data,kop,methode,tijd)
     m=url.split('/models/')[1].split(':')[0];t=time.time()
-    try:h,j=_ga(url,data,kop,methode)
-    except Exception as e:spoor.log('Gemini',wat,'geen antwoord: '+(str(e.code) if isinstance(e,urllib.error.HTTPError) else str(e)[:120]),ok=False,model=m,sec=round(time.time()-t,1));raise
+    try:h,j=_ga(url,data,kop,methode,tijd)
+    except Exception as e:spoor.log('Gemini',wat,('Te druk bij Google (503)' if e.code==503 else 'Gratis limiet bereikt (429)' if e.code==429 else 'Fout '+str(e.code)) if isinstance(e,urllib.error.HTTPError) else 'Duurde te lang' if 'timed out' in str(e) else str(e)[:120],ok=False,model=m,sec=round(time.time()-t,1));raise
     u=j.get('usageMetadata') or {};spoor.log('Gemini',wat,'',ok=bool(j.get('candidates')),model=m,sec=round(time.time()-t,1),**{'in':u.get('promptTokenCount',0),'uit':u.get('candidatesTokenCount',0)+u.get('thoughtsTokenCount',0)});return h,j
-def _ga(url,data=None,kop={},methode=None):
+def _ga(url,data=None,kop={},methode=None,tijd=300):
     k=dict(kop);s=(os.environ.get('GEMINI_API_KEY') or '').strip()
     if s:k['x-goog-api-key']=s
-    with U.urlopen(U.Request(url,data=data,headers=k,method=methode),timeout=300) as r:return r.headers,json.loads(r.read() or '{}')
+    with U.urlopen(U.Request(url,data=data,headers=k,method=methode),timeout=tijd) as r:return r.headers,json.loads(r.read() or '{}')
 def fout(e):
     try:return f"{e.code} {json.loads(e.read().decode(errors='replace'))['error']['message'][:300]}"
     except Exception:return str(getattr(e,'code',e))
