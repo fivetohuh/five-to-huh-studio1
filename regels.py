@@ -3,11 +3,12 @@ import re,unicodedata,zlib
 def slug(n):
     n=unicodedata.normalize('NFD',n.lower());return re.sub(r'^the-','',re.sub(r'[^a-z0-9]+','-',n).strip('-'))[:60] or 'x'
 ABO=['Do you like these videos? Then subscribe!','Enjoying this? Subscribe for more!','Into weird stuff like this? Subscribe!','Want more like this? Just subscribe!','Want more weird stuff? Subscribe!','If you like this, subscribe!']
+SCHRIK=['What?!','No way!','Wait, what?!']# het allereerste woord, hard geroepen; alle drie goed verstaanbaar met deze stem ("Huh?!" klonk als "Hi")
 def abonneer(v):# wat Fivo na nummer 3 zegt: de eigen zin van de video, anders een vaste zin die per titel wisselt
     if v.get('oud') or not any((i.get('fivo') or {}).get('zegt') for i in v['items']):return ''
     return v.get('abonneer') or ABO[zlib.crc32(v['titel'].encode())%len(ABO)]
 def gesproken(v):# de regels zoals ze klinken, in de volgorde van de video; zelfde opbouw als segments() in studio.html
-    q=v.get('gok') or {};N=['one','two','three','four','five'];o=['Huh?!',v.get('raad',''),q.get('mee') or f"I say {q.get('a','')}!",v['hook']] if q else [v.get('raad',''),v['hook']]
+    q=v.get('gok') or {};N=['one','two','three','four','five'];o=[v.get('schrik') or SCHRIK[0],v.get('raad',''),q.get('mee') or f"I say {q.get('a','')}!",v['hook']] if q else [v.get('raad',''),v['hook']]
     for k,i in enumerate(v['items']):
         o.append(f'Number {N[4-k]}. '+i['zin']);f=i.get('fivo') or {}
         if f.get('zegt'):o.append(re.sub(r'([.!?])\s*(one|two|three|four|five)[.!]*\s*$',r'\1',f['zegt'],flags=re.I)+(" That's a full " if k==4 else " That's a " if k%2 else ' I give it a ')+N[f['cijfer']-1]+'!')
@@ -36,6 +37,7 @@ def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
             if k:
                 ok=v.get('kreten',{}).get(k)
                 if not ok:e.append(f"{i['naam']}: tekst in beeld '{k}' heeft geen bron in \"kreten\"")
+    if v.get('schrik') and v['schrik'] not in SCHRIK:e.append('schrik: kies uit '+', '.join(SCHRIK))
     if v.get('oud'):return e # video van voor Fivo, alleen om mee te testen
     if not v.get('feitencheck'):e.append('geen feitencheck ingevuld')
     # opening: snelle spoiler, gok met twee antwoorden, Fivo raadt mee, dan welke top 5 het is

@@ -75,7 +75,7 @@ H=type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R+'/site'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 src=open(R+'/studio.html').read();src=re.sub(r'<script src="https://cdnjs[^>]*></script>',lambda m:'<script>'+open(R+'/npm/three.min.js').read()+'</script>',src)
 esc=lambda o:json.dumps(o).replace('</','<\\/')
-p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','flits','raad','gok','items','slot','slotTitel','niche')};p0.update(id='nu',ok=True,keuring='',abonneer=abonneer(v))
+p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','flits','schrik','raad','gok','items','slot','slotTitel','niche')};p0.update(id='nu',ok=True,keuring='',abonneer=abonneer(v))
 db={'huis/state':state,'videos/nu':p0};db.update({'films/'+k:{'naam':k,'json':json.dumps(f)} for k,f in v['films'].items()})
 stub='<script>window.DB=%s;window.claude={use:async n=>n==="db"?{doc:p=>({get:async()=>({exists:!!DB[p],data:()=>DB[p]}),set:async()=>{}}),collection:c=>({limit:()=>({get:async()=>({docs:Object.keys(DB).filter(k=>k.startsWith(c+"/")).map(k=>({id:k.split("/")[1],data:()=>DB[k]}))})})})}:null}</script>'%esc(db)
 html='<!doctype html><meta charset=utf8><style>@font-face{font-family:Poppins;font-weight:900;src:url(pop.woff2)}</style><body style="margin:0">'+stub+src
