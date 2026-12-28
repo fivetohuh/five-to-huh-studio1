@@ -20,6 +20,14 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 - Is er toestemming nodig of wordt iets geweigerd: ga er niet omheen en zeg wat er nodig was.
 - Niet gelukt is een goed antwoord. Zeg nooit dat iets beter is als je dat niet zelf hebt gezien.
 
+## Dagtelling: de 5 per dag
+De grens van 5 per dag (Europe/Amsterdam) geldt alleen voor video's die het huis uit zichzelf maakt en post.
+- **Automatisch, telt mee:** een document in `logboek` met `youtube_id` en `dag` = vandaag, zonder veld `opdracht` of met `opdracht` gelijk aan `opdracht` in `huis/doel`.
+- **Van de baas zelf, telt niet mee:** elke andere `opdracht`. Dat zijn de knoppen Maak video, Zet online, Toch online en Verbeter eerst, en een opdracht waarbij hij om een video vraagt.
+- Een opdracht van de baas weiger je dus nooit om het aantal van vandaag, en je schuift hem daarvoor ook niet door naar morgen. Hij houdt automatische video's ook niet tegen.
+- YouTube heeft zelf ook een grens per 24 uur, en die kan niemand hier verzetten. Weigert YouTube een upload daarom, dan blijft de video klaarstaan voor een volgende ronde. Zeg dat dan eerlijk.
+- Keuring, feitencontrole en "geen spam" blijven gewoon gelden.
+
 ## A. Een opdracht uitvoeren
 **1. Aannemen.** Zet `status:"bezig"`, `bezig_op` (ISO) en `stap`. Werk `stap` hooguit 4 keer bij, in gewoon Nederlands ("Vergelijkt oud en nieuw").
 
@@ -43,7 +51,7 @@ Opdrachten met `van:"maker"` zijn video's onder de 6 die op het oordeel van de b
 **Kijk altijd door de ogen van de doelgroep** ("Voor wie maak je dit" in `WERKWIJZE.md`): tieners van 13 tot 17, niet jouw eigen smaak. Bij elke opdracht over een video hoort de veegtest: `render.py <map> veeg`, een lijst met seconden waarop hij wegveegt en waarom, de grootste oplossen, opnieuw meten. Tempo is maar de helft: controleer altijd ook of je snapt WAAR je naar kijkt.
 
 **2. Begrijpen.** Lees `huis/state`, `huis/experiment`, `logboek`, `klaar`, `cijfers`. Gaat het over één video (`video.id`), lees dan `videos/<id>` en de films, bouw `video.json` na en bekijk hem met `render.py`. Schrijf voor jezelf 2 of 3 toetsbare punten op: "beter betekent dat je in beeld ... ziet". Vraagt hij om het zwakste punt: kies op basis van cijfers en wat je zelf ziet, en leg de keuze uit.
-Is de opdracht onverstandig (misleidend, andermans clips, spam, meer dan 5 uploads per dag), voer dan de verstandige variant uit of zet hem op `mislukt` met de reden.
+Is de opdracht onverstandig (misleidend, andermans clips, spam, of meer dan 5 AUTOMATISCHE video's per dag), voer dan de verstandige variant uit of zet hem op `mislukt` met de reden.
 
 **3. Kiezen waar het moet veranderen.** Neem de laagste laag die het echt oplost:
 - recept, checklist of afspraak in `huis/state` (velden `k`, `c`, `a`; wijzig alleen wat nodig is);
@@ -59,7 +67,7 @@ Verandert de opdracht hoe alle video's eruitzien of klinken, dan is de lopende t
 
 **6. Video maken (alleen als `maak` waar is).** Volg `WERKWIJZE.md` als Maker, met de verbetering erin.
 - Niche: `niche` uit de opdracht. Leeg: de niche van `video`, anders de niche met de beste cijfers waar niets klaarstaat.
-- Staat er in die niche nog een video te wachten op upload: kies een andere niche. Zijn alle drie bezet, of zijn er vandaag al 5 video's online: maak geen video en meld dat in `resultaat`.
+- Staat er in die niche nog een video te wachten op upload: kies een andere niche. Zijn alle drie bezet: maak geen video en meld dat in `resultaat`. Hoeveel er vandaag al online staan maakt voor een opdracht van de baas niet uit (zie Dagtelling); alleen voor deel C geldt de 5.
 - De regel "één per niche per dag" geldt hier niet. Zet `opdracht: <id van de opdracht>` in `klaar/<id>`.
 - Start daarna de upload met `fire_trigger` van Claude Code Remote en het id uit `huis/taken`, veld `upload`, plek van de niche. Lukt starten niet: geen probleem, de vaste uploadronde pakt hem op.
 
@@ -122,7 +130,7 @@ Klein en snel. Je maakt hier geen video.
 
 ## C. Extra video's voor het dagdoel
 `huis/doel` = `{per_dag, opdracht}` is door de eigenaar gekozen. Bestaat het niet, of is `per_dag` 3 of lager: sla dit over. Verander `per_dag` nooit zelf; boven de 5 geldt 5.
-1. Tel voor vandaag (Europe/Amsterdam): `logboek` met `youtube_id` en `dag` = vandaag, plus `klaar` zonder `logboek/<id>`, plus de vaste Makersrondes die vandaag nog moeten beginnen (08:51 niche 0, 12:51 niche 1, 16:33 niche 2; een ronde telt niet mee als er vandaag al een video van die niche zonder veld `opdracht` is). `nodig` = `per_dag` min die som, hooguit 2.
+1. Tel voor vandaag alleen de automatische video's (zie Dagtelling): die online staan, plus die in `klaar` zonder `logboek/<id>`, plus de vaste Makersrondes die vandaag nog moeten beginnen (08:51 niche 0, 12:51 niche 1, 16:33 niche 2; een ronde telt niet mee als er vandaag al een video van die niche zonder veld `opdracht` is, online of in `klaar`). `nodig` = `per_dag` min die som, hooguit 2.
 2. `nodig` 0 of minder: klaar, niets maken. Anders: maak ze één voor één volgens stap A6, dus met alle controles en 6c. Kies niche 1 of 2 (niche 0 is van de ronde van 08:51), elke video een andere, en nooit een niche waar iets op upload wacht. Zet `opdracht` uit `huis/doel` in `klaar/<id>`, dan gaat de vaste ronde van die niche gewoon door.
 3. Tel opnieuw voor je aan de tweede begint. Mislukte de eerste, staat hij nog niet online of is de limiet bijna op: stop. Minder video's is beter dan een zwakke. Een video onder de grens gaat naar de baas (8c) en wordt niet vervangen.
 4. Zet in `logboek/dag-<dag>` bij `gedaan` hoeveel extra video's er kwamen en waarom het er eventueel minder waren.

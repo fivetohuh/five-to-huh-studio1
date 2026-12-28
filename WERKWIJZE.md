@@ -60,7 +60,7 @@ Maakt de video en zet hem klaar. Heeft geen codes van YouTube, dus `youtube.py` 
 Lees `UPLOADER.md`, dat is genoeg.
 
 ### Opdracht van de knop
-Noemt je startbericht een opdracht uit `opdrachten`? Dan drukte de baas op Maak video. Die opdracht gaat voor de gewone ronde: de tijd bepaalt de niche niet, en van de tellingen in stap 1 geldt alleen "al 5 online vandaag", en alleen als `online` waar is.
+Noemt je startbericht een opdracht uit `opdrachten`? Dan drukte de baas op Maak video. Die opdracht gaat voor de gewone ronde: de tijd bepaalt de niche niet, en de tellingen in stap 1 gelden niet: hij mag altijd een video laten maken en online zetten, ook als er vandaag al 5 online staan.
 1. Lees `opdrachten/<id>`. Status niet `wacht`: stop. Anders `status:"bezig"`, `bezig_op`, `stap` (met `if_version`). `niche` leeg: neem de niche waar `live/maker-<n>` niet mee bezig is en waar het langst geen video over kwam. Zet de gekozen `niche` in de opdracht.
 2. Staat er na "over:" een onderwerp in `tekst`: geef het mee, `python3 schrijver.py ideeen <map> huisdata <NICHE> "<onderwerp>"`.
 3. **`soort` "proef"**: alleen testen of bedenken, schrijven en nakijken werkt. Doe 0b helemaal, met proef 1 en `herstel`, en stop dan. Teken niets, render niets, zet niets klaar, push niets. Duurt hooguit 15 minuten.
@@ -91,7 +91,7 @@ Geef elk van deze scripts een tijdslimiet van 10 minuten. De regels in stap 3, 4
 - `dag` = de datum (Europe/Amsterdam) waarop deze ronde begon.
 - `<id>` = tijd in milliseconden in base36, zodat video's op volgorde staan: `node -p "Date.now().toString(36)"`.
 - Lees ook de verzameling `klaar`. Een document daarin zonder `logboek/<id>` met dezelfde id is een video die nog op upload wacht. Wacht er al een video van jouw niche: stop, maak niets, en meld dat in één zin.
-- Tel de documenten van `logboek` met `youtube_id` en `dag` = vandaag. Zijn het er al 5, of is er al een van jouw niche zonder veld `opdracht`: stop, maak niets, en meld dat in één zin. (Werk je aan een opdracht van de Manager, dan geldt alleen de 5.)
+- Tel de automatische video's van vandaag: documenten in `logboek` met `youtube_id` en `dag` = vandaag, zonder veld `opdracht` of met `opdracht` gelijk aan `opdracht` in `huis/doel`. Video's die de baas zelf liet maken of online zette tellen niet mee. Zijn het er al 5, of is er al een van jouw niche zonder veld `opdracht`: stop, maak niets, en meld dat in één zin. (Extra video voor het dagdoel, `MANAGER.md` C: dan geldt alleen de 5. Opdracht van de baas: geen van beide geldt.)
 - Lees `huis/experiment`: de lopende test. Doe wat er bij `wat` staat en noteer `naam` straks als `experiment`.
 - Haal met Windsor `get_data` (connector youtube, alleen het kanaal Five to huh?!) per video op: video, video_title, privacy_status, published_at, video_view_count, video_like_count, en ook engaged_views, average_view_percentage, shares, subscribers_gained. Ruime periode, vanaf 2026-12-25. Lukt Windsor niet, ga dan door zonder deze cijfers.
 

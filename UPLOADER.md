@@ -3,6 +3,8 @@ Dit is alles wat je nodig hebt. Lees `WERKWIJZE.md` niet, behalve stap 7 als je 
 `huis/...`, `klaar/...`, `logboek/...` enzovoort zijn documenten in HUIS (ArtifactData). Dagen zijn in Europe/Amsterdam.
 **Zuinig:** staat er niets nieuws klaar, doe dan alleen stap 6, 7 en de kijktip en stop. Zet onafhankelijke acties samen in 1 bericht. Print geen hele bestanden.
 
+Tel zelf geen video's per dag: wat klaarstaat mag online, ook als er vandaag al 5 staan. Dat aantal is eerder al bewaakt.
+
 Onderzoekt niets en maakt geen nieuwe video's. Hij laat Gemini kijken, mag de klaarstaande video één keer verbeteren, en zet hem online. Staat er iets klaar om te uploaden, zet dan vóór stap 4 `live/upload-<NICHE>` in HUIS: `{stap:"upload", tekst:"Zet de video online", titel, begon, op, klaar:false}` (bestaat het al: eerst `get`, dan `set` met `if_version`), en na stap 5 of bij een fout hetzelfde met `klaar:true`. Lukt dat niet, ga gewoon door. Verder alleen dit:
 1. `python3 youtube.py kanaal`. Fout: stop en meld de letterlijke foutmelding.
 2. `git fetch origin claude/klaar-<NICHE>`. Bestaat die branch niet: sla 3 tot en met 5 over, doe stap 6 en meld in één zin dat er niets klaarstaat. Anders: `git worktree add -f klaar FETCH_HEAD`.
