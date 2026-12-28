@@ -3,6 +3,8 @@
   python3 schrijver.py ideeen <map> <huismap> <niche> [onderwerp]   8 onderwerpen met items en cijfers -> <map>/prive/ideeen.json
   python3 schrijver.py feiten <map> <nr>                opent bronpagina's van onderwerp <nr>, zoekt per feit een letterlijk citaat -> <map>/proef/feiten.json
   python3 schrijver.py schrijf <map>                    schrijft, controleert en herstelt het script -> <map>/video.json, proef/items.txt, proef/script.txt, proef/tekenplan.txt
+  python3 schrijver.py bewaar <map> [gezien]              script en feiten in 1 bestand: <map>/script-doc.json (gezien = de testkijker zag precies deze versie)
+  python3 schrijver.py haal <map> <opdracht.json>       zet zo'n bewaard script weer klaar in <map>, om er een video van te maken
   python3 schrijver.py herstel <map> ["klacht"]         verwerkt proef/idee.json (testpubliek) en je eigen klacht in het bestaande script
 <huismap> = map met documenten uit HUIS (huis, vraag, videos, logboek, klaar, cijfers), los of als lijst; de vorm maakt niet uit.
 exit 3 = Gemini niet beschikbaar: doe die stap dan zelf, zoals WERKWIJZE.md beschrijft."""
@@ -100,7 +102,7 @@ Trends: {json.dumps(tr,ensure_ascii=False)}
 </data>""",IDEE,SLIM,1.0,'Bedenkt 8 onderwerpen')
     goed=[]
     for o in r['onderwerpen']:
-        o['items']=[i for i in o['items'] if kaal(i['naam']) not in x['namen']][:8]# dubbel haalt het script eruit, dat laten we niet aan Gemini over
+        o['items']=[i for i in o['items'] if not any(n==kaal(i['naam']) or len(n)>5 and re.search(rf'\b{n}\b',kaal(i['naam'])) for n in x['namen'])][:8]# dubbel haalt het script eruit, dat laten we niet aan Gemini over
         if o['voorbeeld'] and kaal(o['voorbeeld']) not in {kaal(q['titel']) for q in lijst}:o['voorbeeld']='';o['waarom']+=' (voorbeeld klopte niet, dus weggehaald)'
         o['totaal']=sum(min(10,max(1,o[k])) for k in('vraag','nieuwsgierig','zien','bewijs','nieuw'))
         if len(o['items'])>=6:goed.append(o)
@@ -307,7 +309,19 @@ def herstel(m,eigen=''):
         if a['naam']==b['naam']:a.update(zin=b['zin'],soort=b['soort'],zegt=b['fivo']['zegt'],cijfer=b['fivo']['cijfer'])
     if v.get('films'):k.append({'van':'de Maker','probleem':'The drawings are finished: keep the same 5 items in the same order.'})
     afmaken(m,r,f,k)
+def bewaar(m,gezien=''):
+    v=lees(m+'/video.json');v={k:x for k,x in v.items() if k!='films'};f=lees(m+'/proef/feiten.json')
+    e=check({**v,'films':{}},films=False)
+    if e:print('LET OP, nog niet volgens de regels: '+' | '.join(e))
+    schrijf_json(m+'/script-doc.json',{'script':json.dumps({'video':v,'feiten':f,'gezien':gezien=='gezien'},ensure_ascii=False)});print('BEWAARD in script-doc.json')
+def haal_script(m,doc):
+    d=lees(doc);d=d.get('data',d);s=json.loads(d['script']);v=s['video'];v['films']={};v.setdefault('kreten',{})
+    schrijf_json(m+'/video.json',v);schrijf_json(m+'/proef/feiten.json',s['feiten'])
+    regels=[v['hook'],v['raad']]+sum([[i['zin'],'Fivo: '+i['fivo']['zegt']] for i in v['items']],[])+[v['slot']];open(m+'/proef/script.txt','w').write('\n'.join(regels)+'\n')
+    open(m+'/proef/items.txt','w').write('\n'.join(i['naam']+': '+i['feit'] for i in s['feiten']['items'] if i['status'] in('bewezen','goed'))+'\n')
+    print('TITEL',v['titel']);[print(5-n,i['zin'],'| Fivo:',i['fivo']['zegt'],'|',i['bron']) for n,i in enumerate(v['items'])]
+    print('TESTKIJKER:','zag deze versie al' if s.get('gezien') else 'zag deze versie nog NIET, doe eerst proef 1');e=check(v,films=False);print('REGELS:','goed' if not e else ' | '.join(e))
 if __name__=='__main__':
-    a=sys.argv[1:];w={'ideeen':(ideeen,4,5),'feiten':(feiten,3,3),'schrijf':(schrijf,2,2),'herstel':(herstel,2,3)}
+    a=sys.argv[1:];w={'ideeen':(ideeen,4,5),'feiten':(feiten,3,3),'schrijf':(schrijf,2,2),'herstel':(herstel,2,3),'bewaar':(bewaar,2,3),'haal':(haal_script,3,3)}
     if not a or a[0] not in w or not w[a[0]][1]<=len(a)<=w[a[0]][2]:sys.exit(__doc__)
-    with spoor.meeschrijven({'ideeen':'De beste onderwerpen','feiten':'Feiten met citaat van de bron','schrijf':'Het script','herstel':'Het verbeterde script'}[a[0]]):w[a[0]][0](a[1].rstrip('/'),*a[2:])
+    with spoor.meeschrijven({'ideeen':'De beste onderwerpen','feiten':'Feiten met citaat van de bron','schrijf':'Het script','herstel':'Het verbeterde script','bewaar':'Script bewaard','haal':'Bewaard script opgehaald'}[a[0]]):w[a[0]][0](a[1].rstrip('/'),*a[2:])

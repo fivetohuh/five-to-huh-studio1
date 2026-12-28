@@ -11,7 +11,13 @@ def ga(url,data=None,kop={},methode=None,wat='Vraag aan Gemini',tijd=300):# elke
     if ':generateContent' not in url:return _ga(url,data,kop,methode,tijd)
     m=url.split('/models/')[1].split(':')[0];t=time.time()
     try:h,j=_ga(url,data,kop,methode,tijd)
-    except Exception as e:spoor.log('Gemini',wat,('Te druk bij Google (503)' if e.code==503 else 'Gratis limiet bereikt (429)' if e.code==429 else 'Fout '+str(e.code)) if isinstance(e,urllib.error.HTTPError) else 'Duurde te lang' if 'timed out' in str(e) else str(e)[:120],ok=False,model=m,sec=round(time.time()-t,1));raise
+    except Exception as e:
+        t2=''
+        if isinstance(e,urllib.error.HTTPError):
+            try:b=e.read()
+            except Exception:b=b''
+            e.read=lambda *a:b;t2=b.decode(errors='replace')# bewaren, zodat fout() hem ook nog kan lezen
+        spoor.log('Gemini',wat,('Te druk bij Google (503)' if e.code==503 else ('Gratis' if 'free' in t2.lower() else 'Gemini')+'-limiet bereikt (429)' if e.code==429 else 'Fout '+str(e.code)) if isinstance(e,urllib.error.HTTPError) else 'Duurde te lang' if 'timed out' in str(e) else str(e)[:120],ok=False,model=m,sec=round(time.time()-t,1));raise
     u=j.get('usageMetadata') or {};spoor.log('Gemini',wat,'',ok=bool(j.get('candidates')),model=m,sec=round(time.time()-t,1),**{'in':u.get('promptTokenCount',0),'uit':u.get('candidatesTokenCount',0)+u.get('thoughtsTokenCount',0)});return h,j
 def _ga(url,data=None,kop={},methode=None,tijd=300):
     k=dict(kop);s=(os.environ.get('GEMINI_API_KEY') or '').strip()
