@@ -3,11 +3,17 @@
   python3 gemini.py video.mp4 gemini.json     schrijft zijn oordeel; exit 3 = niet beschikbaar (dan gewoon doorgaan)
   python3 gemini.py link <youtube-url> tip.json   bekijkt een openbare YouTube-video en haalt er bruikbare lessen uit
 De sleutel staat NIET hier: de beveiligde proxy van Claude voegt hem toe (netwerkgeheim voor generativelanguage.googleapis.com)."""
-import json,os,sys,time,urllib.request as U,urllib.error
+import json,os,sys,time,spoor,urllib.request as U,urllib.error
 B=os.environ.get('GEMINI_BASE','https://generativelanguage.googleapis.com')
 MODEL=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite']# van slim naar licht; elk heeft een eigen gratis daglimiet
 def weg(t):print('GEMINI NIET BESCHIKBAAR:',t);sys.exit(3)
-def ga(url,data=None,kop={},methode=None):
+def ga(url,data=None,kop={},methode=None,wat='Vraag aan Gemini'):# elke echte vraag komt in het spoor: model, tijd, tokens, gelukt of niet
+    if ':generateContent' not in url:return _ga(url,data,kop,methode)
+    m=url.split('/models/')[1].split(':')[0];t=time.time()
+    try:h,j=_ga(url,data,kop,methode)
+    except Exception as e:spoor.log('Gemini',wat,'geen antwoord: '+(str(e.code) if isinstance(e,urllib.error.HTTPError) else str(e)[:120]),ok=False,model=m,sec=round(time.time()-t,1));raise
+    u=j.get('usageMetadata') or {};spoor.log('Gemini',wat,'',ok=bool(j.get('candidates')),model=m,sec=round(time.time()-t,1),**{'in':u.get('promptTokenCount',0),'uit':u.get('candidatesTokenCount',0)+u.get('thoughtsTokenCount',0)});return h,j
+def _ga(url,data=None,kop={},methode=None):
     k=dict(kop);s=(os.environ.get('GEMINI_API_KEY') or '').strip()
     if s:k['x-goog-api-key']=s
     with U.urlopen(U.Request(url,data=data,headers=k,method=methode),timeout=300) as r:return r.headers,json.loads(r.read() or '{}')
@@ -43,7 +49,7 @@ def link(url,uit):
     laatst=''
     for mod in MODEL:
         try:
-            _,j=ga(f'{B}/v1beta/models/{mod}:generateContent',json.dumps({'contents':[{'parts':[{'file_data':{'file_uri':'https://www.youtube.com/watch?v='+m[1]}},{'text':TIP}]}],'generationConfig':{'mediaResolution':'MEDIA_RESOLUTION_LOW','responseMimeType':'application/json','responseSchema':TS}}).encode(),{'Content-Type':'application/json'})
+            _,j=ga(f'{B}/v1beta/models/{mod}:generateContent',json.dumps({'contents':[{'parts':[{'file_data':{'file_uri':'https://www.youtube.com/watch?v='+m[1]}},{'text':TIP}]}],'generationConfig':{'mediaResolution':'MEDIA_RESOLUTION_LOW','responseMimeType':'application/json','responseSchema':TS}}).encode(),{'Content-Type':'application/json'},wat='Kijktip bekijken')
             r=json.loads(''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought')));k=lambda x,n:str(x or '')[:n]
             o={'model':mod,'titel':k(r.get('titel'),150),'kanaal':k(r.get('kanaal'),80),'samenvatting':k(r['samenvatting'],1200),'lessen':[{'s':round(float(x['s'])),**{q:k(x[q],400) for q in('les','bewijs','voor_ons')}} for x in r['lessen'][:8]],'twijfel':k(r['twijfel'],800)}
             json.dump(o,open(uit,'w'),ensure_ascii=False,indent=1);print(json.dumps(o,ensure_ascii=False,indent=1));return
@@ -67,7 +73,7 @@ def main(f,uit):
             deel={'file_data':{'mime_type':'video/mp4','file_uri':b['uri']}}
             if fps:deel['video_metadata']={'fps':fps}
             try:
-                _,j=ga(f'{B}/v1beta/models/{m}:generateContent',json.dumps({'contents':[{'parts':[deel,{'text':VRAAG}]}],'generationConfig':{'responseMimeType':'application/json','responseSchema':SCHEMA}}).encode(),{'Content-Type':'application/json'})
+                _,j=ga(f'{B}/v1beta/models/{m}:generateContent',json.dumps({'contents':[{'parts':[deel,{'text':VRAAG}]}],'generationConfig':{'responseMimeType':'application/json','responseSchema':SCHEMA}}).encode(),{'Content-Type':'application/json'},wat='Kijkt en luistert naar de echte video')
                 r=json.loads(''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought')));break
             except urllib.error.HTTPError as e:
                 laatst=f'{m}: {fout(e)}'
@@ -83,4 +89,5 @@ def main(f,uit):
 if __name__=='__main__':
     if len(sys.argv)==4 and sys.argv[1]=='link':link(*sys.argv[2:])
     elif len(sys.argv)!=3:sys.exit(__doc__)
-    else:main(*sys.argv[1:])
+    else:
+        with spoor.meeschrijven('Oordeel over de echte video'):main(*sys.argv[1:])

@@ -32,11 +32,16 @@ Een tiener van 13 tot 17 die 's avonds laat scrolt, Engels leest als tweede of e
 
 ## Laat zien waar je bent
 Het dashboard van de baas toont live wat je doet. Zet daarom bij het BEGIN van elke stap hieronder `live/maker-<NICHE>` in HUIS, met `set`: `{stap, tekst, titel, begon, op, klaar:false}`.
-- `stap` is precies een van: `onderzoek` (stap 1 tot en met 3), `schrijven` (4), `feiten` (5), `animeren` (6), `arena` (6a), `publiek` (6b), `maken` (7, renderen), `keuren` (7, nakijken).
+- `stap` is precies een van: `onderzoek` (stap 1 tot en met 3), `feiten` (5), `schrijven` (4 en 5b), `animeren` (6), `arena` (6a), `publiek` (6b), `maken` (7, renderen), `keuren` (7, nakijken).
 - `tekst`: wat je nu doet, max 8 woorden gewoon Nederlands ("Tekent nummer 3, de octopus"). `titel` zodra je hem weet. `begon` = start van de ronde, `op` = nu, beide met `date -u +%Y-%m-%dT%H:%M:%SZ`.
 - Bestaat het document al, geef dan `if_version` mee (uit een `get` aan het begin, daarna uit het antwoord op je vorige `set`). Bij animeren en maken mag je het tussendoor één keer bijwerken.
 - Klaar, gestopt of mislukt: zet als allerlaatste `klaar:true`.
 - Meld alleen wat echt zo is. Lukt het melden niet, ga dan gewoon door met je werk.
+
+**Meekijken.** De baas kan onder Video's, Kijk mee, zien wat er achter de schermen gebeurt. De scripts houden zelf bij wat Gemini deed, hoe lang dat duurde en of het lukte.
+- Aan het begin: `python3 spoor.py begin <NICHE> <id> <ronde|voorbeeld|proef>`.
+- Na elk script van Gemini, en na elke eigen beslissing (onderwerp gekozen, feiten goedgekeurd of geschrapt, tekeningen klaar, video gerenderd): eerst `python3 spoor.py stap "<wat jij deed>" "<uitkomst en waarom, max 3 zinnen>"`, dan `spoor.json` met `file_path` in `live/spoor-<NICHE>`. Doe dat in dezelfde `batch` als `live/maker-<NICHE>`, dan kost het geen extra bericht. Print `spoor.json` nooit.
+- Alleen echte dingen. Gemini-regels schrijf je nooit zelf. Geen sleutels of kanaalcijfers. Aan het eind, ook na een fout, zet je hem nog één keer neer.
 
 ## Opslaan in het huis: één keer, alleen nieuw
 Al het andere sla je pas aan het eind op:
@@ -53,6 +58,16 @@ Maakt de video en zet hem klaar. Heeft geen codes van YouTube, dus `youtube.py` 
 
 ### Uploader
 Lees `UPLOADER.md`, dat is genoeg.
+
+### Opdracht van de knop
+Noemt je startbericht een opdracht uit `opdrachten`? Dan drukte de baas op Maak video. Die opdracht gaat voor de gewone ronde: de tijd bepaalt de niche niet, en van de tellingen in stap 1 geldt alleen "al 5 online vandaag", en alleen als `online` waar is.
+1. Lees `opdrachten/<id>`. Status niet `wacht`: stop. Anders `status:"bezig"`, `bezig_op`, `stap` (met `if_version`). `niche` leeg: neem de niche waar `live/maker-<n>` niet mee bezig is en waar het langst geen video over kwam. Zet de gekozen `niche` in de opdracht.
+2. Staat er na "over:" een onderwerp in `tekst`: geef het mee, `python3 schrijver.py ideeen <map> huisdata <NICHE> "<onderwerp>"`.
+3. **`soort` "proef"**: alleen testen of bedenken, schrijven en nakijken werkt. Doe 0b helemaal, met proef 1 en `herstel`, en stop dan. Teken niets, render niets, zet niets klaar, push niets. Duurt hooguit 15 minuten.
+   Rond af: opdracht op `status:"klaar"`, `klaar_op`, `titel`, `resultaat` = in 2 of 3 zinnen simpel Nederlands: werkte Gemini bij elke stap, wat moest jij overnemen, en is het script goed genoeg om te tekenen? Eerlijk en kritisch. Lukte het niet: `mislukt` met de letterlijke reden.
+4. **`soort` "video", `online` niet waar**: maak de hele video en lever hem op als VOORBEELD, precies zoals in `MANAGER.md` A1 onder "`online` niet waar" staat. Niets in `klaar`, geen upload. Ook onder de 6 lever je hem zo op, in deze opdracht.
+5. **`soort` "video", `online` waar**: gewoon tot en met 8b, met `opdracht: <id>` in `klaar/<id>`. Wacht in die niche al een video op upload, kies dan een andere niche. Opdracht daarna op `klaar` met `video_id` en `resultaat`: "Gaat online bij de eerstvolgende uploadronde." Onder de 6: volg 8c, en zeg dat in `resultaat`.
+6. Live melden en meekijken geldt ook hier. Loopt het vast: opdracht op `mislukt` met de reden, en `klaar:true` in `live/maker-<NICHE>`.
 
 ## 0b. Gemini bedenkt, schrijft en kijkt na
 Bedenken, schrijven en nakijken doet Gemini met `schrijver.py`. Dat kost geen Claude-limiet. Jij kiest, controleert de feiten en tekent. Volgorde, met de tijd uit `date` bij elke stap in `live/maker-<NICHE>`:

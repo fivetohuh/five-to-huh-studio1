@@ -22,7 +22,9 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 ## A. Een opdracht uitvoeren
 **1. Aannemen.** Zet `status:"bezig"`, `bezig_op` (ISO) en `stap`. Werk `stap` hooguit 4 keer bij, in gewoon Nederlands ("Vergelijkt oud en nieuw").
 
-**Is `soort` "video"** (de knop Maak video): er valt niets te verbeteren. Sla 2 tot en met 5 over en maak meteen de video volgens `WERKWIJZE.md`, met `live/maker-<niche>` bij elke stap, want de baas kijkt live mee.
+**Is `soort` "proef"**: die is voor de Maker met Gemini, niet voor jou. Staat hij langer dan 3 uur op `wacht` of `bezig`: zet hem op `mislukt` met "De Maker is niet begonnen of gestopt, probeer het opnieuw." Verder niets.
+
+**Is `soort` "video"** (de knop Maak video): die gaat normaal meteen naar de Maker met Gemini. Staat hij hier nog op `wacht`, dan lukte dat starten niet en doe jij hem. Er valt niets te verbeteren. Sla 2 tot en met 5 over en maak meteen de video volgens `WERKWIJZE.md`, met `live/maker-<niche>` bij elke stap, want de baas kijkt live mee.
 - `niche` leeg: kies de niche waar nu niet aan gewerkt wordt. Staat er na "over:" een onderwerp in `tekst`, neem dat; is het niet te maken of niet te bewijzen, kies het dichtstbijzijnde en zeg dat.
 - `online` waar: verder als stap 6.
 - Ook hier geldt 6c uit `WERKWIJZE.md`: haalt hij geen 6, dan gaat hij terug naar de kamers, tot 2 rondes, zonder opnieuw te beginnen. Lever nooit een voorbeeld onder de 6 op zonder die rondes. Zet in de opdracht `cijfer` (gemiddelde van het testpubliek, 1 decimaal) en `rondes`.
