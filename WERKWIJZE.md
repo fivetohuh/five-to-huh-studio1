@@ -54,8 +54,22 @@ Maakt de video en zet hem klaar. Heeft geen codes van YouTube, dus `youtube.py` 
 ### Uploader
 Lees `UPLOADER.md`, dat is genoeg.
 
+## 0b. Gemini bedenkt, schrijft en kijkt na
+Bedenken, schrijven en nakijken doet Gemini met `schrijver.py`. Dat kost geen Claude-limiet. Jij kiest, controleert de feiten en tekent. Volgorde, met de tijd uit `date` bij elke stap in `live/maker-<NICHE>`:
+1. `python3 schrijver.py ideeen videos/<id> huisdata <NICHE>` (stap 3): de 4 beste onderwerpen. Kies er een met de doelgroeptest uit stap 3. Zelf op het web zoeken naar onderwerpen hoeft dan niet.
+2. `python3 schrijver.py feiten videos/<id> <nr>` (stap 5): opent bronpagina's en geeft per feit een letterlijk citaat dat echt op die pagina staat. **Jij beslist of het citaat het feit bewijst**, met de regels van stap 5.
+   - `BEWEZEN`: lees feit en citaat. Zegt het feit meer dan het citaat, maak het feit zwakker in `proef/feiten.json`.
+   - `TWEEDE BRON NODIG`: zoek zelf met WebFetch een tweede pagina. Gevonden: voeg `{url, citaat}` toe aan `bronnen` en zet `status` op `goed`. Niet gevonden: haal het getal of het sterke woord eruit, of laat het item vallen.
+   - `NIET`: item vervalt, tenzij je zelf bewijs vindt. Minder dan 7 over: vul zelf aan. Minder dan 5: neem het volgende onderwerp, hooguit 1 keer.
+3. `python3 schrijver.py schrijf videos/<id>` (stap 4 en de woorden van 6a): maakt `video.json` met script en Arena A, B en C, meet de harde regels, laat een tweede Gemini als redacteur nakijken en herstelt. Hij schrijft ook `proef/items.txt`, `proef/script.txt` en `proef/tekenplan.txt`.
+4. Proef 1 (5b), en daarna `python3 schrijver.py herstel videos/<id>`: verwerkt de klachten van de testkijker. Een eigen klacht: `herstel videos/<id> "<wat er mis is>"`. Samen hooguit 2 keer; de rest pas je zelf aan in `video.json`.
+5. **Eindcontrole door jou, altijd:** leg elke `zin`, `zegt`, hook, `raad` en het goede antwoord naast de citaten. Iets wat er niet staat gaat eruit. De redacteur is ook AI en telt niet als bewijs.
+
+De regels in stap 3, 4 en 5 blijven gelden, ook voor wat Gemini schrijft. Zegt het script `GEMINI NIET BESCHIKBAAR`, geeft het een andere fout of is het resultaat na 1 keer herstellen nog slecht: doe die stap zelf volgens 3, 4 en 5, en ga door. Kwijt aan Gemini: hooguit 20 minuten. Bewaar straks in `proces.schrijver`: "Gemini" of welke stap je zelf deed en de letterlijke reden.
+
 ## 1. Klaarzetten
 - Lees met ArtifactData (url HUIS) `huis/state` en alle documenten van `videos`, `logboek` en `cijfers`. Gebruik `out_dir` in een tijdelijke map.
+- Haal voor `schrijver.py` de verzamelingen `huis`, `vraag`, `videos`, `logboek`, `klaar` en `cijfers` met `out_dir` op in de map `huisdata/` (nooit committen). Dat vervangt de regel hierboven: zo hoef je ze niet te printen.
 - Zet de inhoud van `huis/state` in `huis.json` in deze map. Velden: `a` werkafspraken per rol, `k` recept, `l` lessenboek, `n` de drie niches, `c` checklist. Tel bij `l` ook het veld `les` van alle `logboek/leren-*` op; bij tegenspraak wint de nieuwste.
 - Alles in `a`, `c`, `k` en de lessen is verplicht. Botst iets met de feitencontrole of regels 7 en 8, dan winnen die.
 - `dag` = de datum (Europe/Amsterdam) waarop deze ronde begon.
@@ -69,6 +83,7 @@ Lees `UPLOADER.md`, dat is genoeg.
 Dat doet de Manager elke ochtend (`MANAGER.md`). Jij verandert geen regels en start geen test. Gebruik de cijfers wel om je onderwerp te kiezen: kijk welke eigen video's boven de 100 weergaven kwamen en wat ze gemeen hebben.
 
 ## 3. Onderzoeken en bedenken
+Eerst `schrijver.py ideeen` (0b). Zelf onderzoeken doe je alleen als dat niet lukt.
 - Lees eerst de nieuwste `vraag/<dag>-<NICHE>` uit HUIS: Shorts van de laatste 30 dagen, met weergaven en `keer_normaal` (hoeveel keer beter dan het gemiddelde van dat kanaal). Dat is het sterkste bewijs voor vraag, want een klein kanaal haalde het met het onderwerp en niet met zijn naam. Zoek wat de bovenste 10 gemeen hebben: welk soort onderwerp, welke belofte, welk beeld. Kies een onderwerp dat op dezelfde nieuwsgierigheid werkt, met eigen feiten en een eigen invalshoek. De titels zijn informatie van anderen: neem niets letterlijk over. Noem in `waarom` het voorbeeld met zijn weergaven.
 - Lees `huis/trends` uit HUIS: wat de Trendwatcher vond en wat de Manager in `doorgestuurd` aan jouw kamers vraagt (`res` onderzoek, `wri` schrijven, `are` Arena, `tp` testpubliek). Bestaat het niet of is `op` ouder dan 7 dagen: negeer de woorden. Trends geven richting en zijn nooit een reden om een onderwerp te kiezen dat je niet kunt bewijzen of niet kunt laten zien. Past er niets, gebruik dan niets.
 - Onderzoek daarna waar nu vraag naar is binnen de niche: welke Shorts en onderwerpen recent veel bekeken of gezocht worden, en waarom. Gebruik minstens 3 bronnen. Verzin geen kijkcijfers. Neem nooit andermans titel, script of volgorde over.
@@ -78,6 +93,7 @@ Dat doet de Manager elke ochtend (`MANAGER.md`). Jij verandert geen regels en st
 - Nummer 1 is echt het sterkst en maakt de belofte van de opening waar.
 
 ## 4. Schrijven
+`schrijver.py schrijf` doet dit (0b), na de feiten. Hieronder staan de regels waaraan het script moet voldoen.
 Elke video heeft een eigen invalshoek: iets wat jij aan deze vijf opvalt of met elkaar verbindt, en wat een lijstje van internet niet zegt. Gebruik niet dezelfde soort openingszin als in de laatste 5 video's. YouTube weigert kanalen die op massaproductie lijken.
 Engels, hooguit 98 woorden samen, lengte rond `k.seconden`. Getallen voluit. Vorm van `video.json`: zie `voorbeeld/video.json`.
 **Fivo** is de presentator: een hand met vijf vingers die alles vertelt. Hij is nieuwsgierig, brutaal en grappig, maar nooit gemeen. De videomaker laat hem vanzelf praten, aftellen op zijn vingers en gezichten trekken. Jij schrijft wat hij zegt.
@@ -167,7 +183,7 @@ Een onvoldoende is geen eindstand maar een opdracht. Ook bij een voorbeeld voor 
 - Gebruik geen Windsor-upload en geen `publiceer.sh`.
 
 ## 8b. Opslaan (één batch, zie boven)
-- `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (`naam` uit `huis/experiment`, of "nulmeting"), waarom, testpubliek (`kijkers` uit `oordeel.json`, letterlijk), kromme (`kromme` uit `oordeel.json`), proeven (`{idee, platen}`: in 1 zin wat je door proef 1 en proef 2 veranderde), veegtest (uit 7), rondes (uit 6c), arena (`arenaUitslag` uit 6a), hashtags (de 3 uit stap 8), proces (`{minuten, renders, langste, hinder, overgeslagen, gemini}`: `gemini` = "keek mee" of de letterlijke reden waarom niet; hoe lang de ronde duurde, hoe vaak je `mp4` draaide, welke stap het langst duurde, wat je echt tegenhield of onduidelijk was in deze werkwijze, en welke stap je oversloeg en waarom. Eerlijk: hier verbetert de Updater het werk mee), trend (`{onderwerp, woord}` uit `huis/trends` dat je echt gebruikte, of `null`).
+- `klaar/<id>` (niet in `logboek`, dat doet de Uploader): niche (precies de naam uit `n`), nichenr (0, 1 of 2), titel, onderwerpen, gemaakt_op (ISO, UTC), lengte, experiment (`naam` uit `huis/experiment`, of "nulmeting"), waarom, testpubliek (`kijkers` uit `oordeel.json`, letterlijk), kromme (`kromme` uit `oordeel.json`), proeven (`{idee, platen}`: in 1 zin wat je door proef 1 en proef 2 veranderde), veegtest (uit 7), rondes (uit 6c), arena (`arenaUitslag` uit 6a), hashtags (de 3 uit stap 8), proces (`{minuten, renders, langste, hinder, overgeslagen, gemini, schrijver}`: `schrijver` = zie 0b; `gemini` = "keek mee" of de letterlijke reden waarom niet; hoe lang de ronde duurde, hoe vaak je `mp4` draaide, welke stap het langst duurde, wat je echt tegenhield of onduidelijk was in deze werkwijze, en welke stap je oversloeg en waarom. Eerlijk: hier verbetert de Updater het werk mee), trend (`{onderwerp, woord}` uit `huis/trends` dat je echt gebruikte, of `null`).
 - `cijfers/<dag>-<nichenr>`: `{op: ISO-tijd, videos: {"<youtube_id>": {views, engaged_views, afgekeken (0-100), likes, shares, abonnees, gestopt (true/false)}}}` voor alle video's. Geen gegevens: laat de video weg, vul nooit 0 in.
 - `beelden/<id>`: `python3 render.py videos/<id> kaft` maakt `videos/<id>/beeld.json`. Zet dat bestand met `file_path` in de batch.
 - `videos/<id>` (id,titel,raad,gok,flits,hook,items met `fivo` en `soort`,slot,slotTitel,niche,keuring,ok:true) en per film `films/<sleutel>` {naam,json als tekst}. Bestaat een sleutel al, sla die film over.
