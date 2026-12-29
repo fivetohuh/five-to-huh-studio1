@@ -32,8 +32,9 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 - Niet gelukt is een goed antwoord. Zeg nooit dat iets beter is als je dat niet zelf hebt gezien.
 
 ## Dagtelling: de 5 per dag
-De grens van 5 per dag (Europe/Amsterdam) geldt alleen voor video's die het huis uit zichzelf maakt en post.
-- **Automatisch, telt mee:** een document in `logboek` met `youtube_id` en `dag` = vandaag, zonder veld `opdracht` of met `opdracht` gelijk aan `opdracht` in `huis/doel`.
+De grens van 5 per dag (Europe/Amsterdam) geldt alleen voor top 5 video's die het huis uit zichzelf maakt en post. `youtube.py` bewaakt hem bij het uploaden.
+- **Automatisch, telt mee:** een document in `logboek` met `youtube_id` en `dag` = vandaag, zonder veld `opdracht` of met `opdracht` gelijk aan `opdracht` in `huis/doel`, en zonder veld `vorm` (of met `vorm` = `top5`).
+- **Andere soort video, telt niet mee:** alles wat geen top 5 is. Zet dan in `klaar/<id>` het veld `vorm` met de naam van die soort, bijvoorbeeld `finale`. Een gewone top 5 krijgt nooit een andere `vorm`. Zelf een nieuwe soort beginnen mag alleen na een ja van de baas.
 - **Van de baas zelf, telt niet mee:** elke andere `opdracht`. Dat zijn de knoppen Maak video, Zet online, Toch online en Verbeter eerst, en een opdracht waarbij hij om een video vraagt.
 - Een opdracht van de baas weiger je dus nooit om het aantal van vandaag, en je schuift hem daarvoor ook niet door naar morgen. Hij houdt automatische video's ook niet tegen.
 - YouTube heeft zelf ook een grens per 24 uur, en die kan niemand hier verzetten. Weigert YouTube een upload daarom, dan blijft de video klaarstaan voor een volgende ronde. Zeg dat dan eerlijk.
@@ -62,7 +63,7 @@ Opdrachten met `van:"maker"` zijn video's onder de 6 die op het oordeel van de b
 **Kijk altijd door de ogen van de doelgroep** ("Voor wie maak je dit" in `WERKWIJZE.md`): tieners van 13 tot 17, niet jouw eigen smaak. Bij elke opdracht over een video hoort de veegtest: `render.py <map> veeg`, een lijst met seconden waarop hij wegveegt en waarom, de grootste oplossen, opnieuw meten. Tempo is maar de helft: controleer altijd ook of je snapt WAAR je naar kijkt.
 
 **2. Begrijpen.** Lees `huis/state`, `huis/experiment`, `logboek`, `klaar`, `cijfers`. Gaat het over één video (`video.id`), lees dan `videos/<id>` en de films, bouw `video.json` na en bekijk hem met `render.py`. Schrijf voor jezelf 2 of 3 toetsbare punten op: "beter betekent dat je in beeld ... ziet". Vraagt hij om het zwakste punt: kies op basis van cijfers en wat je zelf ziet, en leg de keuze uit.
-Is de opdracht onverstandig (misleidend, andermans clips, spam, of meer dan 5 AUTOMATISCHE video's per dag), voer dan de verstandige variant uit of zet hem op `mislukt` met de reden.
+Is de opdracht onverstandig (misleidend, andermans clips, spam, of meer dan 5 AUTOMATISCHE top 5 video's per dag), voer dan de verstandige variant uit of zet hem op `mislukt` met de reden.
 
 **3. Kiezen waar het moet veranderen.** Neem de laagste laag die het echt oplost:
 - recept, checklist of afspraak in `huis/state` (velden `k`, `c`, `a`; wijzig alleen wat nodig is);

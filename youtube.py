@@ -4,8 +4,10 @@
   python3 youtube.py lijst                       laatste 50 uploads met status en cijfers
   python3 youtube.py cijfers                     cijfers.json met weergaven, likes en abonnees
   python3 youtube.py vraag "zoekwoord" ...       vraag.json: Shorts die nu opvallend goed lopen, en geteld welke woorden kijkers daar gebruiken
-  python3 youtube.py upload video.mp4 meta.json  upload; meteen openbaar, of met publiceer_op eerst prive
+  python3 youtube.py upload video.mp4 meta.json [telling.json]  upload; meteen openbaar, of met publiceer_op eerst prive
+  python3 youtube.py mag telling.json            mag deze video er vandaag nog bij? uploadt niets
 meta.json = {titel, omschrijving, tags[], categorie, publiceer_op (ISO, UTC, mag weg)}
+telling.json = {doel, deze:{opdracht,vorm}, vandaag:[{youtube_id,opdracht,vorm}]}, zie UPLOADER.md stap 4. Zonder dit bestand telt elke upload mee.
 Het refresh token staat NIET hier: de beveiligde proxy van Claude voegt het toe aan het tokenverzoek."""
 import json,os,re,sys,datetime as D,urllib.request as U,urllib.parse as P,urllib.error
 KANAAL='UCPM2JiZ0HLd5x4fxiS4dg-Q';API='https://www.googleapis.com/'
@@ -84,7 +86,22 @@ def taal(k,shorts):
                 if f' {w} ' in t:st[w]+=1
             for w in {w for w in t.split() if len(w)>2 and w not in GEWOON and not w.isdigit()}:los[w]+=1;bij.setdefault(w,set()).add(x['url'])
     return {'reacties':n,'videos':nv,'straattaal':dict(st.most_common(25)),'woorden':{w:q for w,q in los.most_common(400) if len(bij[w])>=3 and q>=4 and w not in STRAAT} if n else {},**({'fout':fout} if fout and not nv else {})}
-def upload(k,f,m):
+GRENS=5
+def automatisch(v,doel):
+    """Alleen een top 5 die het huis uit zichzelf maakte telt mee. Niet: een video van de baas zelf, of een andere vorm dan de top 5."""
+    o,vorm=v.get('opdracht'),(v.get('vorm') or 'top5').lower().replace(' ','')
+    return vorm=='top5' and (not o or o==doel)
+def dag_nl(t=None):
+    from zoneinfo import ZoneInfo
+    return (D.datetime.fromisoformat(t.replace('Z','+00:00')) if t else D.datetime.now(D.timezone.utc)).astimezone(ZoneInfo('Europe/Amsterdam')).date()
+def mag(oud,telling=None):
+    """Reden om vandaag niet te uploaden, of None. Een upload die niet in de telling staat, telt gewoon mee."""
+    t=telling or {};doel=t.get('doel')
+    if not automatisch(t.get('deze') or {},doel):return None
+    extra={v['youtube_id'] for v in t.get('vandaag') or [] if v.get('youtube_id') and not automatisch(v,doel)}
+    n=sum(dag_nl(x['geupload'])==dag_nl() and x['id'] not in extra for x in oud)
+    return f"FOUT: vandaag al genoeg uploads ({n} automatische top 5 video's, grens {GRENS})" if n>=GRENS else None
+def upload(k,f,m,telling=None):
     kanaal(k)
     m['omschrijving']=zet_hashtags(m['omschrijving'],m['categorie'])
     if '#' in m['titel']:sys.exit('FOUT: geen hashtags in de titel')
@@ -92,8 +109,8 @@ def upload(k,f,m):
     op=m.get('publiceer_op')
     if op and D.datetime.fromisoformat(op.replace('Z','+00:00'))<D.datetime.now(D.timezone.utc)+D.timedelta(minutes=5):sys.exit('FOUT: publicatietijd ligt niet in de toekomst')
     oud=lijst(k)
-    dag=D.datetime.now(D.timezone.utc).strftime('%Y-%m-%d');grens=5
-    if sum(x['geupload'][:10]==dag for x in oud)>=grens:sys.exit('FOUT: vandaag al genoeg uploads')
+    nee=mag(oud,telling)
+    if nee:sys.exit(nee)
     if any(x['titel']==m['titel'] for x in oud):sys.exit('FOUT: deze titel staat al op het kanaal')
     b=json.dumps({'snippet':{'title':m['titel'],'description':m['omschrijving'],'tags':m.get('tags',[]),'categoryId':str(m['categorie']),'defaultLanguage':'en'},'status':{'selfDeclaredMadeForKids':False,**({'privacyStatus':'private','publishAt':op} if op else {'privacyStatus':'public'})}}).encode()
     h,_=ga(API+'upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',b,{**k,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(os.path.getsize(f))},'POST')
@@ -112,4 +129,5 @@ if __name__=='__main__':
         json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'kanaal':{} if c.get('hiddenSubscriberCount') else {'abonnees':n(c.get('subscriberCount'))},'videos':v},open('cijfers.json','w'));print('cijfers.json',len(v),'video\'s')
     elif a[0]=='vraag':
         u=vraag(k,a[1:]);hs=hashtags(u);w=taal(k,u);w['woorden']=dict(list(w['woorden'].items())[:40]);json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'zoek':a[1:4],'shorts':u,'taal':w,'hashtags':hs},open('vraag.json','w'),ensure_ascii=False);print('vraag.json',len(u),'shorts,',w['reacties'],'reacties geteld',w.get('fout',''))
-    elif a[0]=='upload':print(json.dumps(upload(k,a[1],json.load(open(a[2])))))
+    elif a[0]=='upload':print(json.dumps(upload(k,a[1],json.load(open(a[2])),json.load(open(a[3])) if len(a)>3 else None)))
+    elif a[0]=='mag':print(mag(lijst(k),json.load(open(a[1])) if len(a)>1 else None) or 'JA: deze video mag erbij')
