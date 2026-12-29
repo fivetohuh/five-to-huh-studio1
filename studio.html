@@ -707,8 +707,8 @@ T.filter(s=>s.n==="abo").forEach(s=>{const x=s.a+woordTijd(s,"subscribe");boom(x
 T.filter(s=>s.n==="hook").forEach(s=>{const w=best(T,4)?hookKnip(T,s):s.d;for(let x=0;x<w-.2;x+=.85)boom(s.a+x+.02,x?.2:.34);if(w<s.d){const N=FLITS(T).length;for(let k=0;k<N;k++){const x=s.a+w+k*(s.d-w)/N;whoosh(x,.15);boom(x+.03,.2)}}})}
 /* stille voorvertoning op het scherm */
 /* rust na elke zin, in seconden */
-const ADEM=.13;/* na het cijfer van Fivo .3, anders zie je de uitslag niet */
-const rustNa=s=>s.rust??(s.n==="oordeel"?.3:ADEM);let playing=0;const guess=p=>{let at=0;return segments(p).map(s=>{const v=.35+s.text.length*.058/store.k.tempo,d=Math.max(s.min||0,v+rustNa(s)),o={...s,a:at,d,v};at+=d;return o})};
+const ADEM=.13,rustNa=s=>s.rust??(s.n==="oordeel"?.3:ADEM);/* na het cijfer van Fivo .3, anders zie je de uitslag niet */
+let playing=0;const guess=p=>{let at=0;return segments(p).map(s=>{const v=.35+s.text.length*.058/store.k.tempo,d=Math.max(s.min||0,v+rustNa(s)),o={...s,a:at,d,v};at+=d;return o})};
 async function play(only){const id=++playing,p=P;$("vv").pause?.();$("vv").hidden=true;$("vc").hidden=false;await prepare(p);if(id!==playing)return;const T=guess(p),s=only==null?null:T[only+1],a=s?s.a:0,z=s?s.a+s.d:T.at(-1).a+T.at(-1).d,t0=performance.now(),cx=$("vc").getContext("2d");
 const step=()=>{if(id!==playing||busy)return;const now=a+(performance.now()-t0)/1000;if(now>=z-.02){poster();sync();return}frame(cx,p,T,now);requestAnimationFrame(step)};step()}
 /* zes momenten naast elkaar, zodat de AI zijn eigen animatie kan nakijken */
