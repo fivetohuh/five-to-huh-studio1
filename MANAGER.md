@@ -103,7 +103,7 @@ Klein en snel. Je maakt hier geen video.
 - Staat elke video van gisteren online? Een `klaar` zonder `logboek/<id>` die langer dan 3 uur wacht: start de upload van die niche één keer. Was de reden een YouTube-limiet van 24 uur, wacht dan tot die voorbij is.
 - Fouten in `logboek` (`soort:"fout"`) die zijn opgelost: zet `soort` op `opgelost`. Komt dezelfde fout twee dagen terug: zoek de oorzaak in `WERKWIJZE.md` of de scripts en herstel die (zie A4 en A5 voor testen en vastleggen).
 
-**2. Meten.** Haal met Windsor (connector youtube) per video op: views, likes, engaged_views, average_view_percentage, shares, subscribers_gained, en van het kanaal subscriber_count. Vanaf 2026-12-25. Bewaar `cijfers/<dag>-m` = `{op, kanaal:{abonnees}, videos:{"<youtube_id>":{views, engaged_views, afgekeken, likes, shares, abonnees}}}`. Vul nooit 0 in voor iets wat ontbreekt. Doet Windsor het niet: gebruik de nieuwste `cijfers`.
+**2. Meten.** Haal met Windsor (connector youtube) per video op: views, likes, engaged_views, average_view_percentage, shares, subscribers_gained, en van het kanaal subscriber_count. Vanaf 2026-12-25. Bewaar `cijfers/<dag>-m` = `{op, kanaal:{abonnees}, videos:{"<youtube_id>":{views, engaged_views, afgekeken, likes, shares, abonnees}}}`. Vul nooit 0 in voor iets wat ontbreekt. Doet Windsor het niet: gebruik de nieuwste `cijfers`. De Uploader bewaart daar zelf ook `blijft`, `afgekeken`, `shares`, `abonnees` en `analyse` = `{views, engaged_views}` uit YouTube Analytics, of `analyse_fout` met de reden waarom niet. Die cijfers lopen 2 tot 3 dagen achter op `views`: deel dus nooit `engaged_views` uit `analyse` door de gewone `views`.
 
 **2b. Trends (de Trendwatcher).** Zet `live/manager` op `stap:"trends"` en werk `huis/trends` bij, vóór je verder gaat: de eerste maker begint om 08:51.
 - **Elke dag, licht:** lees de nieuwste `vraag/<dag>-0`, `-1` en `-2`. Welke onderwerpen en vormen komen bij meerdere uitschieters terug? Let op: de vraagmeter zoekt met vaste woorden, dus "won't believe" en "top 5" in titels zijn geen trend maar onze eigen zoekopdracht. Lees `taal`: geteld in echte reacties. Dat is beter bewijs voor woorden dan een lijstje op internet. Een woord dat daar vaak staat, wordt gebruikt.
@@ -119,7 +119,7 @@ Klein en snel. Je maakt hier geen video.
 
 **3. Leren.** In `huis/experiment` staat de lopende test: `{naam, wat, start, doel, vorige}`. Eén test tegelijk, één verandering per test.
 - Vergelijk nooit op totaal aantal weergaven. Dat hangt vooral af van aan wie YouTube een video laat zien: met 9 tegen 9 video's mis je zelfs een verdubbeling meestal. Kijk naar wat kijkers DOEN zodra ze hem zien:
-  - **blijft hangen** = engaged_views / views (hoeveel mensen niet meteen doorvegen). Zegt iets over de opening.
+  - **blijft hangen** = engaged_views / views, altijd uit dezelfde bron en periode (bij `analyse`: tel beide op uit `analyse`) (hoeveel mensen niet meteen doorvegen). Zegt iets over de opening.
   - **bekeken** = average_view_percentage. Zegt iets over tempo, lengte en slot.
 - Tel per groep alle weergaven van alle video's bij elkaar op (test tegen de video's ervoor). Oordeel pas als beide groepen minstens 1.500 weergaven hebben, verdeeld over minstens 4 video's met elk 100 of meer. Nog niet zover: wacht, en zeg hoeveel er nog ontbreekt.
 - Beter = minstens 5 procentpunt hoger EN bij de meeste losse video's zichtbaar. Dan blijft het en wordt het een les in `huis/state.l`. Slechter: terugzetten. Ertussenin: geen verschil gezien, dan mag het blijven als de eigenaar erom vroeg.

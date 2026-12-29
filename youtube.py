@@ -2,7 +2,8 @@
 """Eigen koppeling met YouTube.
   python3 youtube.py kanaal                      welk kanaal is gekoppeld
   python3 youtube.py lijst                       laatste 50 uploads met status en cijfers
-  python3 youtube.py cijfers                     cijfers.json met weergaven, likes en abonnees
+  python3 youtube.py cijfers                     cijfers.json met weergaven, likes en abonnees, en met de extra toestemming ook hoeveel kijkers blijven hangen
+  python3 youtube.py rechten                     wat de koppeling mag, zonder sleutels te tonen
   python3 youtube.py vraag "zoekwoord" ...       vraag.json: Shorts die nu opvallend goed lopen, en geteld welke woorden kijkers daar gebruiken
   python3 youtube.py upload video.mp4 meta.json [telling.json]  upload; meteen openbaar, of met publiceer_op eerst prive
   python3 youtube.py mag telling.json            mag deze video er vandaag nog bij? uploadt niets
@@ -10,7 +11,7 @@ meta.json = {titel, omschrijving, tags[], categorie, publiceer_op (ISO, UTC, mag
 telling.json = {doel, deze:{opdracht,vorm}, vandaag:[{youtube_id,opdracht,vorm}]}, zie UPLOADER.md stap 4. Zonder dit bestand telt elke upload mee.
 Het refresh token staat NIET hier: de beveiligde proxy van Claude voegt het toe aan het tokenverzoek."""
 import json,os,re,sys,datetime as D,urllib.request as U,urllib.parse as P,urllib.error
-KANAAL='UCPM2JiZ0HLd5x4fxiS4dg-Q';API='https://www.googleapis.com/'
+KANAAL='UCPM2JiZ0HLd5x4fxiS4dg-Q';API='https://www.googleapis.com/';ANALYSE='https://youtubeanalytics.googleapis.com/v2/reports';RECHT=[]
 def ga(url,data=None,kop={},methode=None):
     try:
         with U.urlopen(U.Request(url,data=data,headers=kop,method=methode),timeout=600) as r:return r.headers,json.loads(r.read() or '{}')
@@ -23,6 +24,7 @@ def sleutel():
     i,s=[(os.environ.get(n) or '').strip().strip('"\'').strip() for n in('YT_CLIENT_ID','YT_CLIENT_SECRET')]
     if not(i and s):sys.exit('FOUT: YT_CLIENT_ID of YT_CLIENT_SECRET ontbreekt in de omgeving')
     _,j=ga('https://oauth2.googleapis.com/token',P.urlencode({'grant_type':'refresh_token','client_id':i,'client_secret':s,'refresh_token':'via-proxy'}).encode(),{'Content-Type':'application/x-www-form-urlencoded'})
+    RECHT[:]=[x.rsplit('/',1)[-1] for x in (j.get('scope') or '').split()]
     return {'Authorization':'Bearer '+j['access_token']}
 def kanaal(k):
     _,j=ga(API+'youtube/v3/channels?part=snippet,contentDetails,statistics&mine=true',kop=k);c=(j.get('items') or [None])[0]
@@ -33,6 +35,22 @@ def lijst(k):
     if not ids:return []
     _,v=ga(API+'youtube/v3/videos?part=snippet,status,statistics&id='+ids,kop=k)
     return [{'id':x['id'],'titel':x['snippet']['title'],'geupload':x['snippet']['publishedAt'],'status':x['status']['privacyStatus'],'publiceer_op':x['status'].get('publishAt'),'views':x.get('statistics',{}).get('viewCount'),'likes':x.get('statistics',{}).get('likeCount')} for x in v.get('items',[])]
+def kijkgedrag(k,oud):
+    """Per video uit YouTube Analytics: blijven hangen, bekeken, delen, abonnees. Geeft (cijfers, reden als het niet kon) en stopt nooit het script.
+    Weergaven van nu lopen 2 tot 3 dagen voor op deze cijfers. Daarom komt `blijft` alleen uit weergaven van dezelfde periode."""
+    if not oud:return {},None
+    if RECHT and 'yt-analytics.readonly' not in RECHT:return {},'de koppeling mist het recht yt-analytics.readonly'
+    d=min(D.date.fromisoformat(x['geupload'][:10]) for x in oud)-D.timedelta(days=1)
+    try:
+        _,j=ga(ANALYSE+'?'+P.urlencode(dict(ids='channel==MINE',startDate=d,endDate=D.datetime.now(D.timezone.utc).date(),dimensions='video',metrics='views,engagedViews,averageViewPercentage,shares,subscribersGained',sort='-views',maxResults=200)),kop=k)
+        kol=[x['name'] for x in j.get('columnHeaders',[])];uit={}
+        for rij in j.get('rows') or []:
+            q=dict(zip(kol,rij));w,e=q.get('views'),q.get('engagedViews');z={n:q[m] for n,m in(('shares','shares'),('abonnees','subscribersGained')) if q.get(m) is not None}
+            if w and q.get('averageViewPercentage') is not None:z['afgekeken']=round(q['averageViewPercentage'],1)
+            if w and e is not None:z['blijft']=round(100*e/w,1);z['analyse']={'views':w,'engaged_views':e}
+            uit[q['video']]=z
+        return uit,None if uit else 'nog geen cijfers verwerkt, YouTube loopt 2 tot 3 dagen achter'
+    except (SystemExit,OSError,ValueError,KeyError,TypeError) as e:return {},str(e)[:200]
 def duur(t):
     m=re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$',t or '');return sum(int(x or 0)*n for x,n in zip(m.groups(),(3600,60,1))) if m else 0
 def vraag(k,zoek,dagen=30):
@@ -123,10 +141,14 @@ if __name__=='__main__':
         print('Client ID eindigt op .apps.googleusercontent.com:',ja(i.strip().endswith('.apps.googleusercontent.com')));print('Client secret begint met GOCSPX-:',ja(s.strip().startswith('GOCSPX-')));print('Client secret is 35 tekens:',ja(len(s.strip())==35));print('Geen spaties of aanhalingstekens:',ja(not any(c in i+s for c in ' "\'')));sys.exit()
     k=sleutel()
     if a[0]=='kanaal':c=kanaal(k);print(c['snippet']['title'],c['statistics'])
+    elif a[0]=='rechten':
+        breed={'youtube','youtube.force-ssl'}
+        for n,w,ook in(('youtube.upload','uploaden',breed),('youtube.readonly','eigen video\'s lezen',breed),('youtube.force-ssl','reacties lezen',set()),('yt-analytics.readonly','kijkgedrag lezen',set())):print(w+':',('ja' if ({n}|ook)&set(RECHT) else 'NEE') if RECHT else 'onbekend',f'({n})')
     elif a[0]=='lijst':print(json.dumps(lijst(k),indent=1,ensure_ascii=False))
     elif a[0]=='cijfers':# eigen meting: weergaven, likes en abonnees, zonder Windsor
-        c=kanaal(k)['statistics'];n=lambda x:int(x) if x is not None else None;v={x['id']:{q:n(x[p]) for q,p in(('views','views'),('likes','likes')) if x.get(p) is not None} for x in lijst(k)}
-        json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'kanaal':{} if c.get('hiddenSubscriberCount') else {'abonnees':n(c.get('subscriberCount'))},'videos':v},open('cijfers.json','w'));print('cijfers.json',len(v),'video\'s')
+        c=kanaal(k)['statistics'];oud=lijst(k);n=lambda x:int(x) if x is not None else None;v={x['id']:{q:n(x[p]) for q,p in(('views','views'),('likes','likes')) if x.get(p) is not None} for x in oud};g,f=kijkgedrag(k,oud)
+        for i in v:v[i].update(g.get(i,{}))
+        json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'kanaal':{} if c.get('hiddenSubscriberCount') else {'abonnees':n(c.get('subscriberCount'))},'videos':v,**({'analyse_fout':f} if f else {})},open('cijfers.json','w'));print('cijfers.json',len(v),'video\'s,',sum('blijft' in x for x in v.values()),'met kijkgedrag',f'({f})' if f else '')
     elif a[0]=='vraag':
         u=vraag(k,a[1:]);hs=hashtags(u);w=taal(k,u);w['woorden']=dict(list(w['woorden'].items())[:40]);json.dump({'op':D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'zoek':a[1:4],'shorts':u,'taal':w,'hashtags':hs},open('vraag.json','w'),ensure_ascii=False);print('vraag.json',len(u),'shorts,',w['reacties'],'reacties geteld',w.get('fout',''))
     elif a[0]=='upload':print(json.dumps(upload(k,a[1],json.load(open(a[2])),json.load(open(a[3])) if len(a)>3 else None)))
