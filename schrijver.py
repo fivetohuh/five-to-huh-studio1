@@ -80,6 +80,7 @@ def context(d):
 IDEE=O(onderwerpen=LS(O(onderwerp=S,titel=S,invalshoek=S,waarom=S,voorbeeld=S,lijkt=I,vraag=I,nieuwsgierig=I,zien=I,bewijs=I,nieuw=I,items=LS(O(naam=S,feit=S,wat_je_ziet=S,wikipedia=S,zoek=S)))))
 def ideeen(m,d,ronde='',wens=''):
     win=None if wens else onderwerp.kies(d);win=win if win and win['keuze'] else None# een eigen wens van de baas gaat voor
+    ts=None if wens else onderwerp.titelsoort(d)# een video van de baas doet niet mee aan de titeltest
     x=context(d);v=sorted((q for z in sorted(x['vraag'],key=lambda z:str(z.get('op')))[-3:] for q in z['shorts']),key=lambda q:-(q.get('keer_normaal') or 0));t=x['trends'] or {}
     lijst=[{'titel':q.get('titel'),'weergaven':q.get('weergaven'),'keer_normaal':q.get('keer_normaal')} for q in v[:20]]
     tr={'onderwerpen':[{k:w for k,w in q.items() if k!='niche'} for q in t.get('onderwerpen',[])],'vormen':t.get('vormen',[]),'onderzoek':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer')=='res']}
@@ -111,8 +112,9 @@ Trends: {json.dumps(tr,ensure_ascii=False)}
         if len(o['items'])>=6:goed.append(o)
     if not goed:sys.exit('FOUT: geen bruikbaar onderwerp, draai opnieuw')
     goed.sort(key=lambda o:-o['totaal'])
-    schrijf_json(m+'/prive/ideeen.json',{'model':mod,'vervolg_op':win['keuze']['voorbeeld']['id'] if win else None,'waarom':onderwerp.waarom(win) if win else '','familie':familie.inzet(d,os.path.basename(m)),'hooks':x['hooks'],'woorden':[w for w in t.get('woorden',[]) if w.get('status') in('nu','stijgt')],'openingen':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer') in('wri','are')],'afspraken':[q['tekst'] for q in x['state'].get('a',[]) if q.get('wie') in('Hookschrijver','Scriptschrijver','Hookrechter')]+[str(q.get('tekst') if isinstance(q,dict) else q) for q in x['state'].get('l',[])],'onderwerpen':goed})
+    schrijf_json(m+'/prive/ideeen.json',{'model':mod,'vervolg_op':win['keuze']['voorbeeld']['id'] if win else None,'waarom':onderwerp.waarom(win) if win else '','familie':familie.inzet(d,os.path.basename(m)),'titelsoort':ts,'hooks':x['hooks'],'woorden':[w for w in t.get('woorden',[]) if w.get('status') in('nu','stijgt')],'openingen':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer') in('wri','are')],'afspraken':[q['tekst'] for q in x['state'].get('a',[]) if q.get('wie') in('Hookschrijver','Scriptschrijver','Hookrechter')]+[str(q.get('tekst') if isinstance(q,dict) else q) for q in x['state'].get('l',[])],'onderwerpen':goed})
     print('MODEL',mod)
+    if ts:print('TITELSOORT:',ts,'(titeltest: bewaar in klaar/<id>.titelsoort; de titels hieronder zijn nog werktitels)')
     if win:print('WINNAAR:',onderwerp.waarom(win));print('BEWAAR in klaar/<id>:',json.dumps({'vervolg_op':win['keuze']['voorbeeld']['id'],'waarom':onderwerp.waarom(win)},ensure_ascii=False))
     for n,o in enumerate(goed[:4],1):print(f"{n}. [{o['totaal']}/{60 if win else 50}: lijkt {o['lijkt']}, vraag {o['vraag']}, nieuwsgierig {o['nieuwsgierig']}, zien {o['zien']}, bewijs {o['bewijs']}, nieuw {o['nieuw']}] {o['titel']}\n   {o['invalshoek']}\n   {o['waarom']}\n   items: "+'; '.join(i['naam'] for i in o['items']))
 # ---------- 2. feiten ----------
@@ -203,6 +205,7 @@ def feiten(m,nr):
     b=sum(i['status']=='bewezen' for i in uit);print(f"BEWEZEN: {b} van {len(uit)}"+('' if b>=7 else ' (7 nodig voor proef 1, minstens 5 voor de video)'))
 # ---------- 3. schrijven ----------
 GOK=O(kop=S,wat=S,a=S,b=S,mee=S,uitleg=S,goed={'type':'STRING','enum':['a','b']});OPEN=dict(hook=S,flits=LS(I),raad=S,gok=GOK,slot=S,slotTitel=LS(S))
+TITEL={'ranking':'Title test, this video: titel is "Ranking <something curious>?! | Top 5 <topic>". It starts with the word Ranking, followed by a curious group of things, not a question ("Ranking roads that should not exist?! | Top 5 weirdest roads"). True for all five items. Everything after "| Top 5" stays a normal topic. Never give away number one.','gewoon':'Title test, this video: a normal titel that does NOT start with "Ranking".'}
 SCRIPT=O(titel=S,items=LS(O(naam=S,zin=S,soort=S,zegt_opties=LS(S),zegt=S,cijfer=I,tekenen=S)),A=O(soort=S,**OPEN),B=O(soort=S,**OPEN),C=O(soort=S,**OPEN))
 REGELS="""Rules for the script. English a 13-year-old with English as second language understands the first time they hear it: common words of 1 or 2 syllables, one thought per sentence, numbers written out as words, no two words that sound alike in one sentence.
 - titel: "<curious sentence>?! | Top 5 <topic of max 28 characters>", max 80 characters, never names or gives away number one.
@@ -231,7 +234,7 @@ def bouw(r,f):
         its.append({'naam':i['naam'],'zin':i['zin'],'soort':i['soort'],'fivo':{'cijfer':i['cijfer'],'zegt':i['zegt']},'bron':(q.get('bronnen') or [{}])[0].get('url','')})
     r=json.loads(json.dumps(r))
     if f.get('familie'):[familie.raadt(r[k]['gok'],f['familie']['fout']) for k in 'ABC']# Fivo raadt goed of fout volgens familie.py
-    v={**({'familie':f['familie']} if f.get('familie') else {}),'titel':r['titel'],'hookTitel':[],**{k:r['A'][k] for k in OPEN},'items':its,'films':{},'kreten':{},'arena':{k:r[k] for k in 'ABC'},'feitencheck':[f"{i['naam']}: {i['feit']} | "+' | '.join(c['url'] for c in i['bronnen']) for i in f['items'] if kaal(i['naam']) in {kaal(q['naam']) for q in its}]}
+    v={**{k:f[k] for k in('familie','titelsoort') if f.get(k)},'titel':r['titel'],'hookTitel':[],**{k:r['A'][k] for k in OPEN},'items':its,'films':{},'kreten':{},'arena':{k:r[k] for k in 'ABC'},'feitencheck':[f"{i['naam']}: {i['feit']} | "+' | '.join(c['url'] for c in i['bronnen']) for i in f['items'] if kaal(i['naam']) in {kaal(q['naam']) for q in its}]}
     return v
 def fouten(r,f):
     e=[];n=lambda s:len(s.split());v=bouw(r,f);mag={kaal(i['naam']) for i in f['items'] if i['status'] in('bewezen','goed')}
@@ -269,7 +272,8 @@ waar = the exact part (for example "B.hook" or "Wombat zin"); beter = a concrete
 <data>
 PROVEN FACTS: """+json.dumps([{k:i[k] for k in('naam','feit','let_op')}|{'citaten':[c['citaat'] for c in i['bronnen']]} for i in f['items'] if i['status'] in('bewezen','goed')],ensure_ascii=False)+'\nSCRIPT: '+json.dumps(r,ensure_ascii=False)+'\n</data>',KRITIEK,LICHT,0.2,'Redacteur kijkt het script na');return q['problemen']
 def verbeter(r,f,klachten):
-    return vraag(KANAAL+DATA+REGELS+"""Improve the script below. Solve every complaint, change nothing else, and keep all rules. Return the complete script.
+    return vraag(KANAAL+DATA+REGELS+TITEL.get(f.get('titelsoort'),'')+"""
+Improve the script below. Solve every complaint, change nothing else, and keep all rules. Return the complete script.
 <data>
 PROVEN FACTS: """+json.dumps([{k:i[k] for k in('naam','feit','let_op')} for i in f['items'] if i['status'] in('bewezen','goed')],ensure_ascii=False)+'\nCOMPLAINTS: '+json.dumps(klachten,ensure_ascii=False)+'\nSCRIPT: '+json.dumps(r,ensure_ascii=False)+'\n</data>',SCRIPT,LICHT,0.5,f'Herstelt het script ({len(klachten)} punten)')[0]
 def afmaken(m,r,f,extra=()):
@@ -293,10 +297,11 @@ def afmaken(m,r,f,extra=()):
 def bewijs(m):
     f=lees(m+'/proef/feiten.json');n=sum(i['status'] in('bewezen','goed') for i in f['items'])
     if n<5:sys.exit(f'FOUT: pas {n} bewezen feiten, minstens 5 nodig. Zoek zelf een tweede bron en zet status op "goed", of kies een ander onderwerp.')
-    x=lees(m+'/prive/ideeen.json') if os.path.exists(m+'/prive/ideeen.json') else {};f['familie']=x.get('familie');return f,x
+    x=lees(m+'/prive/ideeen.json') if os.path.exists(m+'/prive/ideeen.json') else {};f['familie']=x.get('familie');f['titelsoort']=x.get('titelsoort');return f,x
 def schrijf(m):
     f,x=bewijs(m)
     r,mod=vraag(KANAAL+DATA+REGELS+f"""Write the complete script. Topic: {f['onderwerp']}. Working title: {f['titel']}. Our angle: {f['invalshoek']}
+{TITEL.get(f.get('titelsoort'),'')}
 Choose the 5 best of the proven facts: the most surprising, the easiest to show, and different from each other. Use the names exactly as given.
 Agreements in our house: {json.dumps(x.get('afspraken',[]),ensure_ascii=False)}
 Openings of our last videos, do not use the same kind of sentence: {json.dumps(x.get('hooks',[]),ensure_ascii=False)}

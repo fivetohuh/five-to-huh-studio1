@@ -128,6 +128,7 @@ Klein en snel. Je maakt hier geen video.
   - **bekeken** = average_view_percentage. Zegt iets over tempo, lengte en slot.
 - Tel per groep alle weergaven van alle video's bij elkaar op (test tegen de video's ervoor). Oordeel pas als beide groepen minstens 1.500 weergaven hebben, verdeeld over minstens 4 video's met elk 100 of meer. Nog niet zover: wacht, en zeg hoeveel er nog ontbreekt.
 - Beter = minstens 5 procentpunt hoger EN bij de meeste losse video's zichtbaar. Dan blijft het en wordt het een les in `huis/state.l`. Slechter: terugzetten. Ertussenin: geen verschil gezien, dan mag het blijven als de eigenaar erom vroeg.
+- **Titeltest met Ranking** (loopt zolang `titeltest1` in `huis/state.a` staat, ernaast, want hij verandert de video zelf niet): `python3 onderwerp.py titels huisdata`. Oordeel pas bij 4 gemeten video's per soort. Weergaven van 4 tegen 4 zijn een aanwijzing, geen bewijs: zeg dat erbij. Geen verschil of slechter: haal `titeltest1` weg uit `huis/state.a`. Beter: stel de baas voor om hem te houden.
 - Is er na 21 video's nog geen oordeel mogelijk: sluit af met "geen uitspraak" en begin een nieuwe test.
 - Test klaar of afwezig: start de volgende. Kies wat het meeste kan opleveren volgens de cijfers en onderzoek met bron: onderwerp, eerste 3 seconden, lengte, tempo of slot. Voer hem in op de juiste laag (A3, A4, A5) en schrijf `huis/experiment` opnieuw.
 - Zelf veranderen mag alleen bij deze vijf. Meer video's per dag of een andere stijl: maak er een voorstel van.

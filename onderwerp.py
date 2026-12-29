@@ -2,6 +2,7 @@
 """Waar gaat de volgende video over? Vaste keuze van de baas: kijk wat bij ons goed liep, en maak iets wat daarop lijkt.
   python3 onderwerp.py kies <huisdata>   de winnaar waar de volgende video een broertje van wordt
   python3 onderwerp.py lijst <huisdata>          alle video's: goed, gewoon, zwak of te vers
+  python3 onderwerp.py titels <huisdata>         titeltest: titels met en zonder Ranking naast elkaar
 Rekent elke keer opnieuw uit logboek, videos en cijfers, dus een nieuwe upload of nieuwe cijfers tellen vanzelf mee."""
 import sys,json,glob,os,datetime,statistics
 RIJP=24      # uren online voordat de weergaven iets zeggen
@@ -80,10 +81,31 @@ Never use an item from the winner again: all five must be new."""
 def waarom(k):
     p=k['keuze'];v=p and p['voorbeeld']
     return f"Lijkt op '{v['over']}', want die liep goed ({v['views']:.0f} weergaven, {str(v['keer']).replace('.',',')} keer onze normale video)." if p else 'Nog geen eigen video met genoeg cijfers.'
+# ---------- titeltest: om en om een titel met en zonder Ranking. Loopt zolang de afspraak met id titeltest1 in huis/state.a staat ----------
+PER=4        # video's per soort
+def titelrij(d):# alleen automatische video's; wat de baas zelf vroeg telt niet mee
+    doel=lees(d,'huis').get('doel',{}).get('opdracht');return {i:x for i,x in {**lees(d,'klaar'),**lees(d,'logboek')}.items() if x.get('titelsoort') in('ranking','gewoon') and x.get('opdracht') in(None,doel) and x.get('vorm','top5')=='top5' and not x.get('finale')}
+def titelsoort(d):# welke soort titel is nu aan de beurt; None = geen test (meer)
+    if not any(q.get('id')=='titeltest1' for q in lees(d,'huis').get('state',{}).get('a',[])):return None
+    n=[x['titelsoort'] for x in titelrij(d).values()];r,w=n.count('ranking'),n.count('gewoon')
+    return None if min(r,w)>=PER else 'ranking' if r<=w else 'gewoon'
+def titels(d):# per video de eerste meting na minstens 48 uur, dan heeft elke video even lang gehad
+    C=sorted(lees(d,'cijfers').values(),key=lambda c:str(c.get('op')));T=titelrij(d)
+    for s in('ranking','gewoon'):
+        G=[];H=[];print(s.upper())
+        for i,x in sorted(T.items()):
+            if x['titelsoort']!=s:continue
+            t=tijd(x.get('openbaar_om') or x.get('geupload'));m=[(c['videos'][x['youtube_id']],(tijd(c.get('op'))-t).total_seconds()/3600) for c in C if t and tijd(c.get('op')) and isinstance((c.get('videos') or {}).get(x.get('youtube_id')),dict)]
+            w=next(((q['views'],u) for q,u in m if u>=48 and isinstance(q.get('views'),(int,float))),None);b=next((q['blijft'] for q,_ in reversed(m) if isinstance(q.get('blijft'),(int,float))),None)
+            if w:G.append(w[0])
+            if b is not None:H.append(b)
+            print(f"  {x['titel']}: "+(f"{w[0]:.0f} weergaven na {w[1]:.0f} uur" if w else 'nog geen meting na 48 uur')+(f', blijft hangen {b}%' if b is not None else ''))
+        print(f"  samen: {len(G)} van {PER} gemeten"+(f", midden {statistics.median(G):.0f} weergaven" if G else '')+(f", blijft hangen midden {statistics.median(H)}% ({len(H)} video's)" if H else ''))
 if __name__=='__main__':
     a=sys.argv[1:]
     if a[:1]==['kies'] and len(a) in(2,3):# een derde woord (het rondenummer) mag, maar doet niets
-        k=kies(a[1]);print(waarom(k));print(wens(k));print('VERVOLG_OP:',k['keuze']['voorbeeld']['id'] if k['keuze'] else None)
+        k=kies(a[1]);print(waarom(k));print(wens(k));print('VERVOLG_OP:',k['keuze']['voorbeeld']['id'] if k['keuze'] else None);print('TITELSOORT:',titelsoort(a[1]))
+    elif a[:1]==['titels'] and len(a)==2:titels(a[1])
     elif a[:1]==['lijst'] and len(a)==2:
         R,lat=meten(a[1]);print('normaal:',lat)
         for r in sorted(R,key=lambda r:-(r['keer'] or 0)):print(f"{r['oordeel']:8} {r['keer'] or '-':>5} {r['views'] or 0:>7} {r['over']}"+(f" (vervolg op {r['vervolg_op']})" if r['vervolg_op'] else ''))

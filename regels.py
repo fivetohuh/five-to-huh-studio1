@@ -24,6 +24,7 @@ def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
             if w in T(v[k]).split():e.append(f'{k} verraadt nummer 1: "{w}"')
     for w in words:
         if w in T(' '.join(v.get('hookTitel') or [])).split():e.append(f'hookTitel verraadt nummer 1: "{w}"')
+    if v.get('titelsoort') and v['titel'].lower().startswith('ranking ')!=(v['titelsoort']=='ranking'):e.append('titel moet '+('beginnen met "Ranking " (must start with "Ranking ")' if v['titelsoort']=='ranking' else 'juist niet beginnen met "Ranking" (must not start with "Ranking")')+': titeltest')
     if len(v['titel'])>90:e.append('titel langer dan 90 tekens')
     said=T(' '.join([v['hook'],v['slot']]+[i['zin'] for i in v['items']]))
     for i in v['items']:
