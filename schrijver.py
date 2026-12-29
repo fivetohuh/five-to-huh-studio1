@@ -82,7 +82,7 @@ def ideeen(m,d,ronde='',wens=''):
     win=None if wens else onderwerp.kies(d);win=win if win and win['keuze'] else None# een eigen wens van de baas gaat voor
     x=context(d);v=sorted((q for z in sorted(x['vraag'],key=lambda z:str(z.get('op')))[-3:] for q in z['shorts']),key=lambda q:-(q.get('keer_normaal') or 0));t=x['trends'] or {}
     lijst=[{'titel':q.get('titel'),'weergaven':q.get('weergaven'),'keer_normaal':q.get('keer_normaal')} for q in v[:20]]
-    tr={'onderwerpen':t.get('onderwerpen',[]),'vormen':t.get('vormen',[]),'onderzoek':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer')=='res']}
+    tr={'onderwerpen':[{k:w for k,w in q.items() if k!='niche'} for q in t.get('onderwerpen',[])],'vormen':t.get('vormen',[]),'onderzoek':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer')=='res']}
     r,mod=vraag(KANAAL+DATA+f"""Your job: think of exactly 8 different Top 5 topics for our channel: strange but true things you can SEE (animals, places, nature, machines, buildings, food, sports: anything that fits our winner). English, except `waarom` (simple Dutch, 1 sentence).
 {'The boss asked for this subject: '+json.dumps(wens[:200],ensure_ascii=False)+'. All 8 topics must be different angles on it, as long as it can be true and fits the rules above.' if wens else ''}{onderwerp.wens(win) if win else ''}
 What makes a topic win: a 15-year-old would send it to a friend with "wtf look at this". Dangerous, gross, unfair, absurdly big or small, "that can't be real". In 5 seconds you can SEE something happen, in a drawn animation. The Shorts below are only for the angle and the picture, never a reason to leave our winner. Use our own facts and our own angle. Never copy a title or a list.
