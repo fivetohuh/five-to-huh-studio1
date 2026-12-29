@@ -179,6 +179,16 @@ Een onvoldoende is geen eindstand maar een opdracht. Ook bij een voorbeeld voor 
 5. Verander je na het laatste kijken nog iets groots, laat dan opnieuw kijken: het cijfer moet horen bij de video die je oplevert.
 6. Bewaar in `klaar/<id>` het veld `rondes`: `[{gemiddeld, klacht, kamer, gedaan}]`, 1 per ronde, korte zinnen in simpel Nederlands.
 
+## 6d. Fivo's finale (zondag)
+Eén keer per week zet Fivo de gekste vijf van die week tegen elkaar en kroont hij een winnaar. In plaats van een gewone video, dus gewoon binnen de 5 per dag.
+- **Wanneer:** alleen de vaste ronde van niche 2 (16:33) op zondag, en alleen als er in `logboek` al een video met `finale: true` staat. Zolang die er niet is, heeft de baas het eerste voorbeeld nog niet online gezet: maak dan een gewone video. Staat er deze week al een finale (maandag tot en met zondag): ook een gewone video.
+- **Wie:** `python3 finale.py kies huisdata`. Dat pakt per video van de laatste 7 dagen het nummer met de hoogste huh-score. Bij gelijke score winnen de meeste weergaven. De bovenste is nummer 1. `TE WEINIG`: gewone video. Hier geldt "niet herhalen" uit stap 3 dus niet, maar een nummer dat al in een finale zat doet niet meer mee.
+- **Nieuw schrijven, zelf:** stap 0b en 3 vervallen. Nieuwe zinnen, reacties, gokvraag en opening; niets letterlijk uit de oude video. Open de bronpagina's opnieuw en zeg nooit meer dan daar staat. Fivo telt in de finale opnieuw en is streng: verschillende cijfers, alleen de winnaar krijgt een 5.
+- **Titel** eindigt op `| Top 5 weirdest of the week`, `slot` vraagt wie er had moeten winnen ("Who should have won?").
+- **Films hergebruiken:** haal ze uit `films` en gebruik `anders()` uit `finale.py`: andere volgorde van de shots, eigen camera, `bij` past bij de nieuwe zin. Het eerste shot laat nog steeds het hele onderwerp zien. Geef elk nummer een andere naam die ook klopt ("Tongue Louse" in plaats van "Tongue-eating louse"), dan krijgt de film een nieuwe sleutel en blijft de oude staan. Teken alleen bij wat echt nodig is.
+- **Kroon:** zet `"finale": true` in `video.json`. Na het laatste cijfer valt er vanzelf een kroon op Fivo, met WINNER! erbij.
+- Verder alles als altijd: proef 1 en 3, 6c, 7 en 8. Zet in `klaar/<id>` ook `finale: true` en `experiment: "finale"`, want hij telt niet mee in de lopende test.
+
 ## 7. Maken en keuren
 - `python3 render.py videos/<id> mp4` in de voorgrond, tijdslimiet 10 minuten (duurt 4 tot 8 minuten).
 - Controleer: 1080x1920, h264 en aac, 24 tot 45 seconden, geluid tussen -24 en -12 dB gemiddeld.
