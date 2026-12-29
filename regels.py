@@ -8,12 +8,13 @@ def abonneer(v):# wat Fivo na nummer 3 zegt: de eigen zin van de video, anders e
     if v.get('oud') or not any((i.get('fivo') or {}).get('zegt') for i in v['items']):return ''
     return v.get('abonneer') or ABO[zlib.crc32(v['titel'].encode())%len(ABO)]
 def gesproken(v):# de regels zoals ze klinken, in de volgorde van de video; zelfde opbouw als segments() in studio.html
-    q=v.get('gok') or {};N=['one','two','three','four','five'];o=[v.get('schrik') or SCHRIK[0],v.get('raad',''),q.get('mee') or f"I say {q.get('a','')}!",v['hook']] if q else [v.get('raad',''),v['hook']]
+    q=v.get('gok') or {};f0=(v.get('familie') or None) if q.get('uitleg') else None;N=['one','two','three','four','five'];o=[v.get('schrik') or SCHRIK[0],v.get('raad',''),(q.get('mee') or f"I say {q.get('a','')}!")+(' '+f0['inzet'] if f0 else ''),v['hook']] if q else [v.get('raad',''),v['hook']]
     for k,i in enumerate(v['items']):
         o.append(f'Number {N[4-k]}. '+i['zin']);f=i.get('fivo') or {}
         if f.get('zegt'):o.append(re.sub(r'([.!?])\s*(one|two|three|four|five)[.!]*\s*$',r'\1',f['zegt'],flags=re.I)+(" That's a full " if k==4 else " That's a " if k%2 else ' I give it a ')+N[f['cijfer']-1]+'!')
         if k==2:o.append(abonneer(v))
-    return [x for x in o if x]+[v['slot'],'Huh? Like and subscribe!']
+    if f0:o+=[f"The answer is {q[q['goed']]}! {q['uitleg']}",f0['vonnis']]+([f0['gil']] if f0['fout'] else [])+[f0['slot']]# met een inzet: antwoord, goed of fout, en bij fout het mes
+    return [x for x in o if x]+([] if f0 else [v['slot'],'Huh? Like and subscribe!'])
 def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
     e=[];T=lambda s:re.sub(r'[^a-z0-9 ]','',s.lower())
     if len(v['items'])!=5:e.append('niet precies 5 nummers')
@@ -61,7 +62,16 @@ def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
             if 'five' not in T(v['hook']).split():e.append('hook zegt niet welke top 5 het is: gebruik "five" en het onderwerp')
         if q.get('goed') in('a','b') and T(v['raad']).split()[-1:]==[]:e.append('raad is leeg')
         for w in words:
-            if w in T(v['raad']).split() and w not in T((q.get('a') or '')+' '+(q.get('b') or '')).split():e.append(f'raad verraadt nummer 1: "{w}"')# als antwoord a of b mag de naam wel
+            if w in T(v['raad']).split() and w.rstrip('s')[:5] not in stam(over) and w not in T((q.get('a') or '')+' '+(q.get('b') or '')).split():e.append(f'raad verraadt nummer 1: "{w}"')# als antwoord a of b mag de naam wel
+    fam=v.get('familie')
+    if fam:# de stelling: het antwoord komt pas aan het eind, dus nergens eerder
+        u=T(q.get('uitleg') or '').split()
+        if not 3<=len(u)<=9:e.append('gok.uitleg: 3 tot 9 woorden die bewijzen welk antwoord goed is')
+        g=set(T(q.get(q.get('goed') or 'a','')).split())-{'a','an','the','of','it','to'}
+        for w,z in(('hook',v['hook']),('titel',v['titel']),('naam van nummer 1',one['naam']),('zin van nummer 1',one['zin']),('soort van nummer 1',one.get('soort','')),('reactie bij nummer 1',(one.get('fivo') or {}).get('zegt',''))):
+            if g&set(T(z).split()):e.append(f'{w} verklapt het goede antwoord "{q.get(q.get("goed"),"")}" al: dat mag pas aan het eind')
+        z=T(q.get('mee','')).split();k='ab'.replace(q.get('goed') or 'a','') if fam['fout'] else q.get('goed')
+        if k and T(q.get(k,'')).split()[-1:] and T(q[k]).split()[-1] not in z:e.append('gok.mee past niet bij de uitslag: draai familie.py zet opnieuw')
     a=abonneer(v)
     if a and (n(a)>8 or 'subscribe' not in T(a).split()):e.append('abonneer: hooguit 8 woorden, met het woord "subscribe"')
     for i in v['items']:
@@ -71,6 +81,7 @@ def check(v,films=True):# films=False: alleen de tekst, voor er getekend is
         elif len(z)>7:e.append(i['naam']+': reactie van Fivo langer dan 6 woorden')
         if not 2<=len(i.get('soort',''))<=24:e.append(i['naam']+': geen soort (wat is het, in simpele woorden, max 24 tekens)')
         if n(i['zin'])>14:e.append(i['naam']+': zin langer dan 14 woorden')
-    tot=n(' '.join([v['hook'],v.get('raad',''),q.get('mee') or '',v['slot']]+[i['zin']+' '+(i.get('fivo') or {}).get('zegt','') for i in v['items']]))
-    if tot>98 and not v.get('lang'):e.append(f'script te lang: {tot} woorden, maximaal 98')
+    tot=n(' '.join([v['hook'],v.get('raad',''),q.get('mee') or '',(q.get('uitleg') or '') if fam else v['slot']]+[i['zin']+' '+(i.get('fivo') or {}).get('zegt','') for i in v['items']]))
+    mx=88 if fam else 98# met een inzet zegt de studio er zelf nog ongeveer 25 woorden bij
+    if tot>mx and not v.get('lang'):e.append(f'script te lang: {tot} woorden, maximaal {mx}')
     return e

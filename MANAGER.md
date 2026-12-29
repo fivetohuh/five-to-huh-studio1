@@ -31,6 +31,10 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 - Is er toestemming nodig of wordt iets geweigerd: ga er niet omheen en zeg wat er nodig was.
 - Niet gelukt is een goed antwoord. Zeg nooit dat iets beter is als je dat niet zelf hebt gezien.
 
+## Vaste keuzes van de baas die je niet test en niet terugdraait
+- **Onderwerpen komen uit onze eigen winnaars** (`onderwerp.py`, WERKWIJZE stap 3). Jij kiest geen onderwerpen en stelt geen losse vervolgvideo's meer voor: dat gaat elke ronde vanzelf. Controleer in deel B wel met `python3 onderwerp.py lijst huisdata` of het klopt, en noem in `logboek/leren-<dag>` welke reeks loopt en welke gestopt is.
+- **De inzet van een vinger** (`familie.py`). Kijk met `python3 familie.py stand huisdata` of de stand klopt. Mist een geplaatste video het veld `familie` in `logboek/<id>`, vul het dan aan uit `videos/<id>.familie` (`id`, `over`, `fout`).
+
 ## Dagtelling: de 5 per dag
 De grens van 5 per dag (Europe/Amsterdam) geldt alleen voor top 5 video's die het huis uit zichzelf maakt en post. `youtube.py` bewaakt hem bij het uploaden.
 - **Automatisch, telt mee:** een document in `logboek` met `youtube_id` en `dag` = vandaag, zonder veld `opdracht` of met `opdracht` gelijk aan `opdracht` in `huis/doel`, en zonder veld `vorm` (of met `vorm` = `top5`).

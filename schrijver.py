@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """De denkers en schrijvers van het huis, op Gemini. Kost geen Claude-limiet.
-  python3 schrijver.py ideeen <map> <huismap> <niche> [onderwerp]   8 onderwerpen met items en cijfers -> <map>/prive/ideeen.json
+  python3 schrijver.py ideeen <map> <huismap> <niche> [onderwerp]   8 onderwerpen die lijken op onze eigen winnaar (onderwerp.py) -> <map>/prive/ideeen.json
   python3 schrijver.py feiten <map> <nr>                opent bronpagina's van onderwerp <nr>, zoekt per feit een letterlijk citaat -> <map>/proef/feiten.json
   python3 schrijver.py schrijf <map>                    schrijft, controleert en herstelt het script -> <map>/video.json, proef/items.txt, proef/script.txt, proef/tekenplan.txt
   python3 schrijver.py bewaar <map> [gezien]              script en feiten in 1 bestand: <map>/script-doc.json (gezien = de testkijker zag precies deze versie)
@@ -9,7 +9,7 @@
 <huismap> = map met documenten uit HUIS (huis, vraag, videos, logboek, klaar, cijfers), los of als lijst; de vorm maakt niet uit.
 exit 3 = Gemini niet beschikbaar: doe die stap dan zelf, zoals WERKWIJZE.md beschrijft."""
 import sys,os,re,json,time,html,threading,unicodedata,ipaddress,urllib.request as U,urllib.parse as Q,urllib.error,concurrent.futures as F
-import gemini as g,spoor
+import gemini as g,spoor,onderwerp,familie
 from kijkers import reden
 from regels import check,gesproken
 SLIM=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];LICHT=['gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.8-flash']# elk model heeft een eigen gratis daglimiet; SLIM alleen voor bedenken en de eerste versie
@@ -77,19 +77,21 @@ def context(d,niche):
     X['best']=[t for _,t in sorted(((X['views'].get(y,0),t) for y,(t,n) in yt.items() if n==niche),reverse=True)[:3]] if X['views'] else []# alleen de volgorde, nooit de cijfers
     X['hooks']=[h for _,h in sorted(X['hooks'])[-5:]];X['niche']=X['state']['n'][niche]['naam'];return X
 # ---------- 1. ideeen ----------
-IDEE=O(onderwerpen=LS(O(onderwerp=S,titel=S,invalshoek=S,waarom=S,voorbeeld=S,vraag=I,nieuwsgierig=I,zien=I,bewijs=I,nieuw=I,items=LS(O(naam=S,feit=S,wat_je_ziet=S,wikipedia=S,zoek=S)))))
+IDEE=O(onderwerpen=LS(O(onderwerp=S,titel=S,invalshoek=S,waarom=S,voorbeeld=S,lijkt=I,vraag=I,nieuwsgierig=I,zien=I,bewijs=I,nieuw=I,items=LS(O(naam=S,feit=S,wat_je_ziet=S,wikipedia=S,zoek=S)))))
 def ideeen(m,d,niche,wens=''):
+    win=None if wens else onderwerp.kies(d,niche);win=win if win and win['keuze'] else None# een eigen wens van de baas gaat voor
     x=context(d,int(niche));v=(x['vraag'] or {}).get('shorts') or [];t=x['trends'] or {}
     lijst=[{'titel':q.get('titel'),'weergaven':q.get('weergaven'),'keer_normaal':q.get('keer_normaal')} for q in v[:20]]
     tr={'onderwerpen':[q for q in t.get('onderwerpen',[]) if q.get('niche')==int(niche)],'vormen':t.get('vormen',[]),'onderzoek':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer')=='res']}
     r,mod=vraag(KANAAL+DATA+f"""Your job: think of exactly 8 different Top 5 topics for the niche "{x['niche']}". English, except `waarom` (simple Dutch, 1 sentence).
-{'The boss asked for this subject: '+json.dumps(wens[:200],ensure_ascii=False)+'. All 8 topics must be different angles on it, as long as it can be true and fits the rules above.' if wens else ''}
-What makes a topic win: a 15-year-old would send it to a friend with "wtf look at this". Dangerous, gross, unfair, absurdly big or small, "that can't be real". In 5 seconds you can SEE something happen, in a drawn animation. Look at what the top Shorts below have in common (kind of topic, promise, picture) and use the same curiosity with our own facts and our own angle. Never copy a title or a list.
+{'The boss asked for this subject: '+json.dumps(wens[:200],ensure_ascii=False)+'. All 8 topics must be different angles on it, as long as it can be true and fits the rules above.' if wens else ''}{onderwerp.wens(win) if win else ''}
+What makes a topic win: a 15-year-old would send it to a friend with "wtf look at this". Dangerous, gross, unfair, absurdly big or small, "that can't be real". In 5 seconds you can SEE something happen, in a drawn animation. The Shorts below are only for the angle and the picture, never a reason to leave our winner. Use our own facts and our own angle. Never copy a title or a list.
 For each topic:
 - onderwerp: max 28 characters, fits after "Top 5" ("weirdest animal poops")
 - titel: "<curious sentence>?! | Top 5 <onderwerp>", max 80 characters, does not give away the strongest item
 - invalshoek: what WE notice or connect in these items that a list from the internet does not say
 - waarom: why there is demand; voorbeeld: the exact title from the data that proves it, or "" if there is none. Never invent numbers.
+- lijkt: 1-10, how clearly a fan of OUR WINNER sees this is more of the same (10 = only the subject changed; no winner given: 5).
 - vraag, nieuwsgierig, zien, bewijs, nieuw: honest scores 1-10 for demand, curiosity, how well you can show it, how well the facts can be proven, and how NEW it is for a teenager who watches fact videos every day (zombie ants, mantis shrimps and tardigrades are in every list: that is a 2). Be strict: use the whole scale, an ordinary idea is a 5, and the 8 topics must not all get the same total.
 - items: exactly 8, strongest first. naam (short everyday English name that a 13-year-old can read out loud, max 3 words, never a Latin or scientific name; if there is no everyday name, describe it: "Bodyguard caterpillar"), feit (one surprising fact in max 15 words that you are SURE is in reliable sources, careful wording such as "can" or "up to"), wat_je_ziet (the action you would draw), wikipedia (exact title of the English Wikipedia article that contains this fact), zoek (3 to 5 words to find a scientific or official page about this fact, scientific name included).
 Every item must be a real, specific animal, place or phenomenon. Skip myths and half-true internet facts.
@@ -105,12 +107,14 @@ Trends: {json.dumps(tr,ensure_ascii=False)}
         o['items']=[i for i in o['items'] if not any(n==kaal(i['naam']) or len(n)>5 and re.search(rf'\b{n}\b',kaal(i['naam'])) for n in x['namen'])][:8]# dubbel haalt het script eruit, dat laten we niet aan Gemini over
         if o['voorbeeld'] and kaal(o['voorbeeld']) not in {kaal(q['titel']) for q in lijst}:o['voorbeeld']='';o['waarom']+=' (voorbeeld klopte niet, dus weggehaald)'
         o['totaal']=sum(min(10,max(1,o[k])) for k in('vraag','nieuwsgierig','zien','bewijs','nieuw'))
+        if win:o['totaal']+=min(10,max(1,o['lijkt']))-(20 if o['lijkt']<7 else 0)# lijkt het niet op de winnaar, dan alleen als er niets anders is
         if len(o['items'])>=6:goed.append(o)
     if not goed:sys.exit('FOUT: geen bruikbaar onderwerp, draai opnieuw')
     goed.sort(key=lambda o:-o['totaal'])
-    schrijf_json(m+'/prive/ideeen.json',{'model':mod,'niche':x['niche'],'hooks':x['hooks'],'woorden':[w for w in t.get('woorden',[]) if w.get('status') in('nu','stijgt')],'openingen':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer') in('wri','are')],'afspraken':[q['tekst'] for q in x['state'].get('a',[]) if q.get('wie') in('Hookschrijver','Scriptschrijver','Hookrechter')]+[str(q.get('tekst') if isinstance(q,dict) else q) for q in x['state'].get('l',[])],'onderwerpen':goed})
+    schrijf_json(m+'/prive/ideeen.json',{'model':mod,'niche':x['niche'],'vervolg_op':win['keuze']['voorbeeld']['id'] if win else None,'waarom':onderwerp.waarom(win) if win else '','familie':familie.inzet(d,os.path.basename(m)),'hooks':x['hooks'],'woorden':[w for w in t.get('woorden',[]) if w.get('status') in('nu','stijgt')],'openingen':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer') in('wri','are')],'afspraken':[q['tekst'] for q in x['state'].get('a',[]) if q.get('wie') in('Hookschrijver','Scriptschrijver','Hookrechter')]+[str(q.get('tekst') if isinstance(q,dict) else q) for q in x['state'].get('l',[])],'onderwerpen':goed})
     print('MODEL',mod)
-    for n,o in enumerate(goed[:4],1):print(f"{n}. [{o['totaal']}/50: vraag {o['vraag']}, nieuwsgierig {o['nieuwsgierig']}, zien {o['zien']}, bewijs {o['bewijs']}, nieuw {o['nieuw']}] {o['titel']}\n   {o['invalshoek']}\n   {o['waarom']}\n   items: "+'; '.join(i['naam'] for i in o['items']))
+    if win:print('WINNAAR:',onderwerp.waarom(win));print('BEWAAR in klaar/<id>:',json.dumps({'vervolg_op':win['keuze']['voorbeeld']['id'],'waarom':onderwerp.waarom(win)},ensure_ascii=False))
+    for n,o in enumerate(goed[:4],1):print(f"{n}. [{o['totaal']}/{60 if win else 50}: lijkt {o['lijkt']}, vraag {o['vraag']}, nieuwsgierig {o['nieuwsgierig']}, zien {o['zien']}, bewijs {o['bewijs']}, nieuw {o['nieuw']}] {o['titel']}\n   {o['invalshoek']}\n   {o['waarom']}\n   items: "+'; '.join(i['naam'] for i in o['items']))
 # ---------- 2. feiten ----------
 def haal(url,n=2_000_000):
     h=Q.urlparse(url)
@@ -198,7 +202,7 @@ def feiten(m,nr):
         if i['status']!='bewezen' and mis:print('   niet te openen: '+'; '.join(mis)[:200])
     b=sum(i['status']=='bewezen' for i in uit);print(f"BEWEZEN: {b} van {len(uit)}"+('' if b>=7 else ' (7 nodig voor proef 1, minstens 5 voor de video)'))
 # ---------- 3. schrijven ----------
-GOK=O(kop=S,wat=S,a=S,b=S,mee=S,goed={'type':'STRING','enum':['a','b']});OPEN=dict(hook=S,flits=LS(I),raad=S,gok=GOK,slot=S,slotTitel=LS(S))
+GOK=O(kop=S,wat=S,a=S,b=S,mee=S,uitleg=S,goed={'type':'STRING','enum':['a','b']});OPEN=dict(hook=S,flits=LS(I),raad=S,gok=GOK,slot=S,slotTitel=LS(S))
 SCRIPT=O(titel=S,items=LS(O(naam=S,zin=S,soort=S,zegt_opties=LS(S),zegt=S,cijfer=I,tekenen=S)),A=O(soort=S,**OPEN),B=O(soort=S,**OPEN),C=O(soort=S,**OPEN))
 REGELS="""Rules for the script. English a 13-year-old with English as second language understands the first time they hear it: common words of 1 or 2 syllables, one thought per sentence, numbers written out as words, no two words that sound alike in one sentence.
 - titel: "<curious sentence>?! | Top 5 <topic of max 28 characters>", max 80 characters, never names or gives away number one.
@@ -211,11 +215,13 @@ REGELS="""Rules for the script. English a 13-year-old with English as second lan
 - A, B and C: three openings that fight each other. Order in the video: a one second flash of number one, raad, mee, hook, then number five. They must be truly different kinds. soort: choose three different ones from "meteen het onderwerp", "gekke bewering", "waarschuwing", "uitdaging", "jij erin", "tegendeel".
   hook: comes after the guess and says which top five this is: max 9 words, with the word "five" and a word from the topic in the title ("Here are five towns that feel unreal!"). True: do not invent claims. One picture you can see in your head, with a strong verb, not a summary: "control how hosts behave" is boring, "walks a cockroach like a dog" is a picture.
   flits: three numbers of items (from 5, 4, 3, 2; never 1) shown during the hook; first the one everybody recognises at once.
-  raad: the guess question about number one, max 12 words: say what you see, then two answers. Pattern: "Number one <does or made something you see>. <answer>, or <answer>?" It must be about number one of THIS script. Never name number one except as one of the two answers. Both answers really possible, the right one is supported by the fact, and every opening that asks the same question has the same right answer.
+  raad: a statement about number one with two choices, max 12 words. The statement is simple and clear: a 13-year-old understands it in one go, without the picture. The choice is HARD: both answers sound equally likely, so nobody can be sure. Pattern: "<clear statement about what you see>. <answer>, or <answer>?" ("This animal weighs more than a car. True, or false?", "One road runs through an office. China, or Japan?"). Ask about a surprising DETAIL (where, how many, how long, what it is made of, true or false), never about the name of number one. The right answer is literally supported by a proven fact, the wrong one is really wrong.
+  The right answer is revealed only at the very end. So the word of the right answer must NOT be in titel, hook, or in the naam, zin, soort or zegt of number one.
+  gok.uitleg: the proof, said right after "The answer is <right answer>!", 3 to 9 words, a full simple sentence, only what the proven fact says ("You can drive it in Osaka.").
   gok: wat = what is on screen (3 to 20 characters), kop = line above it (max 15 characters, "#1 made this"), a and b = the two answers (2 to 12 characters each), literally spoken in raad, goed = "a" or "b". Vary which one is right.
   mee: Fivo guesses along, max 5 words, names exactly one of the two answers literally ("I say crab!", "Easy, fish!"). He may be wrong. Vary it.
-  slot: short question that people answer with one word, max 7 words. No "like" or "subscribe". slotTitel: exactly two lines of max 16 characters.
-- Hook + raad + mee + slot + all zin + all zegt together: 76 to 90 words, for every opening.
+  slot: only shown on screen, not spoken: short question that people answer with one word, max 7 words. No "like" or "subscribe". slotTitel: exactly two lines of max 16 characters.
+- Hook + raad + mee + uitleg + all zin + all zegt together: 68 to 86 words, for every opening. Every zin: rather 10 words than 14.
 - Slang: at most ONE word from the list in the whole video, only in a zegt, only if it sounds natural. Usually none.
 """
 def bouw(r,f):
@@ -223,14 +229,16 @@ def bouw(r,f):
     for i in r['items']:
         q=feit.get(kaal(i['naam'])) or {}
         its.append({'naam':i['naam'],'zin':i['zin'],'soort':i['soort'],'fivo':{'cijfer':i['cijfer'],'zegt':i['zegt']},'bron':(q.get('bronnen') or [{}])[0].get('url','')})
-    v={'titel':r['titel'],'hookTitel':[],**{k:r['A'][k] for k in OPEN},'items':its,'niche':f.get('niche',''),'films':{},'kreten':{},'arena':{k:r[k] for k in 'ABC'},'feitencheck':[f"{i['naam']}: {i['feit']} | "+' | '.join(c['url'] for c in i['bronnen']) for i in f['items'] if kaal(i['naam']) in {kaal(q['naam']) for q in its}]}
+    r=json.loads(json.dumps(r))
+    if f.get('familie'):[familie.raadt(r[k]['gok'],f['familie']['fout']) for k in 'ABC']# Fivo raadt goed of fout volgens familie.py
+    v={**({'familie':f['familie']} if f.get('familie') else {}),'titel':r['titel'],'hookTitel':[],**{k:r['A'][k] for k in OPEN},'items':its,'niche':f.get('niche',''),'films':{},'kreten':{},'arena':{k:r[k] for k in 'ABC'},'feitencheck':[f"{i['naam']}: {i['feit']} | "+' | '.join(c['url'] for c in i['bronnen']) for i in f['items'] if kaal(i['naam']) in {kaal(q['naam']) for q in its}]}
     return v
 def fouten(r,f):
     e=[];n=lambda s:len(s.split());v=bouw(r,f);mag={kaal(i['naam']) for i in f['items'] if i['status'] in('bewezen','goed')}
     if len(r['items'])!=5:return ['items must have exactly 5 entries']
     for k in 'ABC':
-        a={**v,**{q:r[k][q] for q in OPEN}}
-        e+=[f'opening {k}: {q}' if any(q.startswith(w) for w in('hook','raad','gok','Fivo noemt','script','geen gok')) else q for q in check(a,films=False)]
+        a={**v,**{q:v['arena'][k][q] for q in OPEN}}
+        e+=[f'opening {k}: {q}' if any(q.startswith(w) for w in('hook','raad','gok','Fivo noemt','script','geen gok','zin van','naam van','soort van','reactie bij')) else q for q in check(a,films=False)]
         if len(r[k]['flits'])!=3 or not set(r[k]['flits'])<={2,3,4,5} or len(set(r[k]['flits']))!=3:e.append(f'opening {k}: flits needs three different numbers from 2 to 5')
         if n(r[k]['slot'])>7:e.append(f'opening {k}: slot longer than 7 words')
         if re.search(r'like and|subscribe',r[k]['slot'],re.I):e.append(f'opening {k}: no like or subscribe in slot')
@@ -254,7 +262,7 @@ def fouten(r,f):
 KRITIEK=O(problemen=LS(O(waar=S,probleem=S,ernst={'type':'STRING','enum':['feit','moet','mag']},beter=S)))
 def nakijken(r,f):
     q,_=vraag(KANAAL+DATA+"""You are the strict editor. You did not write this script and you owe the writer nothing. Compare it with the proven facts and look for real problems. An empty list is a fine answer; do not invent problems and do not rewrite for taste.
-- ernst "feit": a zin, hook, raad, titel, zegt or answer says something the proven facts do not say, or stronger than they say, or the "right" answer in gok is not proven, or the wrong answer could also be right.
+- ernst "feit": a zin, hook, raad, titel, zegt, uitleg or answer says something the proven facts do not say, or stronger than they say, or the "right" answer in gok is not proven, or the wrong answer could also be right.
 - ernst "moet": a 13-year-old would not understand it, it is broken English, the hook does not say what the video is about, number one is given away in the title or hook, the guess question is confusing, a joke has nothing to do with the item or is mean.
 - ernst "mag": weak or boring joke, stiff sentence.
 waar = the exact part (for example "B.hook" or "Wombat zin"); beter = a concrete better version within the same limits.
@@ -285,7 +293,7 @@ def afmaken(m,r,f,extra=()):
 def bewijs(m):
     f=lees(m+'/proef/feiten.json');n=sum(i['status'] in('bewezen','goed') for i in f['items'])
     if n<5:sys.exit(f'FOUT: pas {n} bewezen feiten, minstens 5 nodig. Zoek zelf een tweede bron en zet status op "goed", of kies een ander onderwerp.')
-    x=lees(m+'/prive/ideeen.json') if os.path.exists(m+'/prive/ideeen.json') else {};f['niche']=x.get('niche','');return f,x
+    x=lees(m+'/prive/ideeen.json') if os.path.exists(m+'/prive/ideeen.json') else {};f['niche']=x.get('niche','');f['familie']=x.get('familie');return f,x
 def schrijf(m):
     f,x=bewijs(m)
     r,mod=vraag(KANAAL+DATA+REGELS+f"""Write the complete script. Topic: {f['onderwerp']}. Working title: {f['titel']}. Our angle: {f['invalshoek']}

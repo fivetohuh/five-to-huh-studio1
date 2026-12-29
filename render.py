@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|plaat|kijk|kijk mp4|oordeel|opening|abo|einde|mp4|veeg|kaft
+"""Maakt een video zonder scherm.  python3 render.py <map> check|sheet|plaat|kijk|kijk mp4|oordeel|opening|abo|einde|familie|mp4|veeg|kaft
 <map>/video.json = {titel,hookTitel[2],hook,items[5]{naam,zin,bron},slot,slotTitel[2],films{slug:film}}"""
 import http.server,threading,functools,re,json,base64,sys,os,subprocess,unicodedata
 try:from playwright.sync_api import sync_playwright
@@ -75,7 +75,7 @@ H=type('H',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R+'/site'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 src=open(R+'/studio.html').read();src=re.sub(r'<script src="https://cdnjs[^>]*></script>',lambda m:'<script>'+open(R+'/npm/three.min.js').read()+'</script>',src)
 esc=lambda o:json.dumps(o).replace('</','<\\/')
-p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','flits','schrik','raad','gok','items','slot','slotTitel','niche','finale')};p0.update(id='nu',ok=True,keuring='',abonneer=abonneer(v))
+p0={k:x for k,x in v.items() if k in('titel','hookTitel','hook','flits','schrik','raad','gok','items','slot','slotTitel','niche','finale','familie')};p0.update(id='nu',ok=True,keuring='',abonneer=abonneer(v))
 db={'huis/state':state,'videos/nu':p0};db.update({'films/'+k:{'naam':k,'json':json.dumps(f)} for k,f in v['films'].items()})
 stub='<script>window.DB=%s;window.claude={use:async n=>n==="db"?{doc:p=>({get:async()=>({exists:!!DB[p],data:()=>DB[p]}),set:async()=>{}}),collection:c=>({limit:()=>({get:async()=>({docs:Object.keys(DB).filter(k=>k.startsWith(c+"/")).map(k=>({id:k.split("/")[1],data:()=>DB[k]}))})})})}:null}</script>'%esc(db)
 html='<!doctype html><meta charset=utf8><style>@font-face{font-family:Poppins;font-weight:900;src:url(pop.woff2)}</style><body style="margin:0">'+stub+src
@@ -118,8 +118,13 @@ with sync_playwright() as p:
         d=g.evaluate("""async()=>{const L=Studio.len(),i=L.findIndex(l=>l[0]==='abo');if(i<0)return'';const a=L[i][1]-.5,z=L[i+1][1]+.6,o=document.createElement('canvas');o.width=8*270;o.height=2*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let k=0;k<16;k++){Studio.still(a+(z-a)*k/15);x.drawImage(document.getElementById('vc'),k%8*270,Math.floor(k/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
         if d:open(D+'/abo.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('abo.jpg klaar')
         else:print('Deze video heeft geen abonneerzin')
+    elif MODE=='familie':# alle familieleden en vrienden naast elkaar, steeds een vinger minder
+        import familie
+        L=[{'id':f[0],'over':5-i%5,'kleur':f[6],'acc':f[7],'gez':['rust','schok','blij'][i%3]} for i,f in enumerate(familie.FAM)]
+        d=g.evaluate("L=>{const o=document.createElement('canvas');o.width=8*240;o.height=3*300;const x=o.getContext('2d');L.forEach((f,i)=>x.drawImage(Studio.familie(f),0,280,1080,1350,i%8*240,Math.floor(i/8)*300,240,300));return o.toDataURL('image/jpeg',.9)}",L)
+        open(D+'/familie.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('familie.jpg klaar')
     elif MODE=='einde':
-        d=g.evaluate("""async()=>{const L=Studio.len(),z=L.at(-1)[1],o=document.createElement('canvas');o.width=8*270;o.height=2*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<16;i++){Studio.still(z+i*.19);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
+        d=g.evaluate("""async()=>{const L=Studio.len(),q=L.find(l=>l[0]==='uitslag'),z=q?q[1]:L.at(-1)[1],n=q?32:16,dt=q?(Studio.eind()-z-.02)/(n-1):.19,o=document.createElement('canvas');o.width=8*270;o.height=n/8*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<n;i++){Studio.still(z+i*dt);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
         open(D+'/einde.jpg','wb').write(base64.b64decode(d.split(',')[1]));print('einde.jpg klaar')
     elif MODE=='opening':
         d=g.evaluate("""async()=>{const L=Studio.len(),z=L.find(l=>typeof l[0]==='number')[1],o=document.createElement('canvas');o.width=8*270;o.height=3*480;const x=o.getContext('2d');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<24;i++){Studio.still(z*(i+.02)/24);x.drawImage(document.getElementById('vc'),i%8*270,Math.floor(i/8)*480,270,480)}return o.toDataURL('image/jpeg',.88)}""")
