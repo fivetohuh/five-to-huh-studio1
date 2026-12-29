@@ -10,8 +10,8 @@ import unicodedata
 sl=lambda n:re.sub(r'^the-','',re.sub(r'[^a-z0-9]+','-',re.sub(r'[\u0300-\u036f]','',unicodedata.normalize('NFD',n.lower()))).strip('-'))[:60]
 f=list(v['films'].values())
 for i,x in enumerate(v['items']):v['films'].setdefault(sl(x['naam']),f[i%len(f)]);x['zin']=x['naam']+' changes its shape every day.'
-v['hook']='These five places can transform!';v['raad']='Number one folds away daily. Market, or bridge?'
-v['gok']={'kop':'#1 does this','wat':'Folds away','a':'Market','b':'Bridge','goed':'a','shot':1,'van':[.3,.95]};v['flits']=[5,4,3]
+v['hook']='These five places can transform!';v['raad']='Number one folds away daily. Thailand, or Japan?'
+v['gok']={'kop':'#1 does this','wat':'Folds away','a':'Thailand','b':'Japan','goed':'a','uitleg':'Trains pass right through it.','shot':1,'van':[.3,.95]};v['flits']=[5,4,3]
 json.dump(v,open('videos/t/video.json','w'))
 def st(o):
     if isinstance(o,dict):
