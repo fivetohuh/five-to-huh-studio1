@@ -34,7 +34,7 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 ## Dagtelling: de 5 per dag
 De grens van 5 per dag (Europe/Amsterdam) geldt alleen voor top 5 video's die het huis uit zichzelf maakt en post. `youtube.py` bewaakt hem bij het uploaden.
 - **Automatisch, telt mee:** een document in `logboek` met `youtube_id` en `dag` = vandaag, zonder veld `opdracht` of met `opdracht` gelijk aan `opdracht` in `huis/doel`, en zonder veld `vorm` (of met `vorm` = `top5`).
-- **Andere soort video, telt niet mee:** alles wat geen top 5 is. Zet dan in `klaar/<id>` het veld `vorm` met de naam van die soort, bijvoorbeeld `finale`. Een gewone top 5 krijgt nooit een andere `vorm`. Zelf een nieuwe soort beginnen mag alleen na een ja van de baas.
+- **Andere soort video, telt niet mee:** alles wat geen top 5 is. Zet dan in `klaar/<id>` het veld `vorm` met de naam van die soort, bijvoorbeeld `quiz`. Fivo's finale is wel een top 5: geen `vorm`, hij telt mee. Een gewone top 5 krijgt nooit een andere `vorm`. Zelf een nieuwe soort beginnen mag alleen na een ja van de baas.
 - **Van de baas zelf, telt niet mee:** elke andere `opdracht`. Dat zijn de knoppen Maak video, Zet online, Toch online en Verbeter eerst, en een opdracht waarbij hij om een video vraagt.
 - Een opdracht van de baas weiger je dus nooit om het aantal van vandaag, en je schuift hem daarvoor ook niet door naar morgen. Hij houdt automatische video's ook niet tegen.
 - YouTube heeft zelf ook een grens per 24 uur, en die kan niemand hier verzetten. Weigert YouTube een upload daarom, dan blijft de video klaarstaan voor een volgende ronde. Zeg dat dan eerlijk.

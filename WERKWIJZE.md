@@ -187,7 +187,7 @@ Eén keer per week zet Fivo de gekste vijf van die week tegen elkaar en kroont h
 - **Titel** eindigt op `| Top 5 weirdest of the week`, `slot` vraagt wie er had moeten winnen ("Who should have won?").
 - **Films hergebruiken:** haal ze uit `films` en gebruik `anders()` uit `finale.py`: andere volgorde van de shots, eigen camera, `bij` past bij de nieuwe zin. Het eerste shot laat nog steeds het hele onderwerp zien. Geef elk nummer een andere naam die ook klopt ("Tongue Louse" in plaats van "Tongue-eating louse"), dan krijgt de film een nieuwe sleutel en blijft de oude staan. Teken alleen bij wat echt nodig is.
 - **Kroon:** zet `"finale": true` in `video.json`. Na het laatste cijfer valt er vanzelf een kroon op Fivo, met WINNER! erbij.
-- Verder alles als altijd: proef 1 en 3, 6c, 7 en 8. Zet in `klaar/<id>` ook `finale: true` en `experiment: "finale"`, want hij telt niet mee in de lopende test.
+- Verder alles als altijd: proef 1 en 3, 6c, 7 en 8. Zet in `klaar/<id>` ook `finale: true` en `experiment: "finale"` (geen `vorm`: hij telt mee voor de 5), want hij telt niet mee in de lopende test.
 
 ## 7. Maken en keuren
 - `python3 render.py videos/<id> mp4` in de voorgrond, tijdslimiet 10 minuten (duurt 4 tot 8 minuten).
