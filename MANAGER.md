@@ -33,6 +33,7 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 
 ## Vaste keuzes van de baas die je niet test en niet terugdraait
 - **Onderwerpen komen uit onze eigen winnaars** (`onderwerp.py`, WERKWIJZE stap 3). Jij kiest geen onderwerpen en stelt geen losse vervolgvideo's meer voor: dat gaat elke ronde vanzelf. Controleer in deel B wel met `python3 onderwerp.py lijst huisdata` of het klopt, en noem in `logboek/leren-<dag>` welke reeks loopt en welke gestopt is.
+- **Geen niches meer** (29 december). `niche` en `nichenr` in HUIS zijn alleen nog het nummer van de ronde en de uploadplek: 0 = ochtend, 1 = middag, 2 = avond. Praat in teksten voor de baas over ochtend-, middag- en avondvideo, nooit over dieren, reizen of natuur als vak. Vergelijk video's per reeks (`vervolg_op`), niet per niche.
 - **De inzet van een vinger** (`familie.py`). Kijk met `python3 familie.py stand huisdata` of de stand klopt. Mist een geplaatste video het veld `familie` in `logboek/<id>`, vul het dan aan uit `videos/<id>.familie` (`id`, `over`, `fout`).
 
 ## Dagtelling: de 5 per dag
@@ -50,7 +51,7 @@ De grens van 5 per dag (Europe/Amsterdam) geldt alleen voor top 5 video's die he
 **Is `soort` "proef"**: die is voor de Maker met Gemini, niet voor jou. Staat hij langer dan 3 uur op `wacht` of `bezig`: zet hem op `mislukt` met "De Maker is niet begonnen of gestopt, probeer het opnieuw." Verder niets.
 
 **Is `soort` "video"** (de knop Maak video): die gaat normaal meteen naar de Maker met Gemini. Staat hij hier nog op `wacht`, dan lukte dat starten niet en doe jij hem. Er valt niets te verbeteren. Sla 2 tot en met 5 over en maak meteen de video volgens `WERKWIJZE.md`, met `live/maker-<niche>` bij elke stap, want de baas kijkt live mee.
-- `niche` leeg: kies de niche waar nu niet aan gewerkt wordt. Staat er na "over:" een onderwerp in `tekst`, neem dat; is het niet te maken of niet te bewijzen, kies het dichtstbijzijnde en zeg dat.
+- `niche` leeg: kies een rondenummer waar nu niet aan gewerkt wordt. Staat er na "over:" een onderwerp in `tekst`, neem dat; is het niet te maken of niet te bewijzen, kies het dichtstbijzijnde en zeg dat.
 - `online` waar: verder als stap 6.
 - Ook hier geldt 6c uit `WERKWIJZE.md`: haalt hij geen 6, dan gaat hij terug naar de kamers, tot 2 rondes, zonder opnieuw te beginnen. Lever nooit een voorbeeld onder de 6 op zonder die rondes. Zet in de opdracht `cijfer` (gemiddelde van het testpubliek, 1 decimaal) en `rondes`.
 - `online` niet waar: het is een VOORBEELD. Zet niets in `klaar`, start geen upload. Doe dit:
@@ -62,7 +63,7 @@ De grens van 5 per dag (Europe/Amsterdam) geldt alleen voor top 5 video's die he
 
 Opdrachten met `van:"maker"` zijn video's onder de 6 die op het oordeel van de baas wachten. Voer ze niet uit, verander ze niet en tel ze niet als fout: er is die dag gewoon gewerkt.
 
-**Is `soort` "online"**: het voorbeeld uit opdracht `bron` mag online. Haal branch `claude/voorbeeld-<bron>` op, zet hem met `klaarzetten.sh` in zijn niche, bewaar `klaar_doc` uit die opdracht als `klaar/<id>` met `opdracht: <bron>`, en start de upload zoals in stap 6. Staat er in die niche al een video te wachten: wacht niet, zet de opdracht op `mislukt` met de reden en zet `gevraagd:false` in opdracht `bron`. Verder niets.
+**Is `soort` "online"**: het voorbeeld uit opdracht `bron` mag online. Haal branch `claude/voorbeeld-<bron>` op, zet hem met `klaarzetten.sh` op zijn rondenummer, bewaar `klaar_doc` uit die opdracht als `klaar/<id>` met `opdracht: <bron>`, en start de upload zoals in stap 6. Staat er op dat nummer al een video te wachten: wacht niet, zet de opdracht op `mislukt` met de reden en zet `gevraagd:false` in opdracht `bron`. Verder niets.
 
 **Kijk altijd door de ogen van de doelgroep** ("Voor wie maak je dit" in `WERKWIJZE.md`): tieners van 13 tot 17, niet jouw eigen smaak. Bij elke opdracht over een video hoort de veegtest: `render.py <map> veeg`, een lijst met seconden waarop hij wegveegt en waarom, de grootste oplossen, opnieuw meten. Tempo is maar de helft: controleer altijd ook of je snapt WAAR je naar kijkt.
 
@@ -83,10 +84,10 @@ Een regel erbij schrijven is geen verbetering als de code het probleem veroorzaa
 Verandert de opdracht hoe alle video's eruitzien of klinken, dan is de lopende test niet meer zuiver: zet in `huis/experiment` `start` op nu en noem de verandering in `wat`.
 
 **6. Video maken (alleen als `maak` waar is).** Volg `WERKWIJZE.md` als Maker, met de verbetering erin.
-- Niche: `niche` uit de opdracht. Leeg: de niche van `video`, anders de niche met de beste cijfers waar niets klaarstaat.
-- Staat er in die niche nog een video te wachten op upload: kies een andere niche. Zijn alle drie bezet: maak geen video en meld dat in `resultaat`. Hoeveel er vandaag al online staan maakt voor een opdracht van de baas niet uit (zie Dagtelling); alleen voor deel C geldt de 5.
-- De regel "één per niche per dag" geldt hier niet. Zet `opdracht: <id van de opdracht>` in `klaar/<id>`.
-- Start daarna de upload met `fire_trigger` van Claude Code Remote en het id uit `huis/taken`, veld `upload`, plek van de niche. Lukt starten niet: geen probleem, de vaste uploadronde pakt hem op.
+- Rondenummer: `niche` uit de opdracht. Leeg: een nummer waar niets klaarstaat. Het onderwerp volgt uit `onderwerp.py`.
+- Staat er op dat nummer nog een video te wachten op upload: kies een ander nummer. Zijn alle drie bezet: maak geen video en meld dat in `resultaat`. Hoeveel er vandaag al online staan maakt voor een opdracht van de baas niet uit (zie Dagtelling); alleen voor deel C geldt de 5.
+- De regel "één per ronde per dag" geldt hier niet. Zet `opdracht: <id van de opdracht>` in `klaar/<id>`.
+- Start daarna de upload met `fire_trigger` van Claude Code Remote en het id uit `huis/taken`, veld `upload`, plek van het rondenummer. Lukt starten niet: geen probleem, de vaste uploadronde pakt hem op.
 
 **De pagina aanpassen.** Alleen voor een opdracht van de eigenaar, nooit uit jezelf.
 1. Haal de broncode op zoals `huis/overdracht` (`villa_aanpassen`) en `huis/bron` zeggen. Bewaar een kopie van de oude bron. Bouw eerst zonder wijziging en kijk of dat lukt.
@@ -104,7 +105,7 @@ Lukt een stap niet of mag het niet: laat de pagina zoals hij is, zet de opdracht
 Klein en snel. Je maakt hier geen video.
 
 **1. Controleren en herstellen.**
-- Staat elke video van gisteren online? Een `klaar` zonder `logboek/<id>` die langer dan 3 uur wacht: start de upload van die niche één keer. Was de reden een YouTube-limiet van 24 uur, wacht dan tot die voorbij is.
+- Staat elke video van gisteren online? Een `klaar` zonder `logboek/<id>` die langer dan 3 uur wacht: start de upload van dat rondenummer één keer. Was de reden een YouTube-limiet van 24 uur, wacht dan tot die voorbij is.
 - Fouten in `logboek` (`soort:"fout"`) die zijn opgelost: zet `soort` op `opgelost`. Komt dezelfde fout twee dagen terug: zoek de oorzaak in `WERKWIJZE.md` of de scripts en herstel die (zie A4 en A5 voor testen en vastleggen).
 
 **2. Meten.** Haal met Windsor (connector youtube) per video op: views, likes, engaged_views, average_view_percentage, shares, subscribers_gained, en van het kanaal subscriber_count. Vanaf 2026-12-25. Bewaar `cijfers/<dag>-m` = `{op, kanaal:{abonnees}, videos:{"<youtube_id>":{views, engaged_views, afgekeken, likes, shares, abonnees}}}`. Vul nooit 0 in voor iets wat ontbreekt. Doet Windsor het niet: gebruik de nieuwste `cijfers`. De Uploader bewaart daar zelf ook `blijft`, `afgekeken`, `shares`, `abonnees` en `analyse` = `{views, engaged_views}` uit YouTube Analytics, of `analyse_fout` met de reden waarom niet. Die cijfers lopen 2 tot 3 dagen achter op `views`: deel dus nooit `engaged_views` uit `analyse` door de gewone `views`.
@@ -113,9 +114,9 @@ Klein en snel. Je maakt hier geen video.
 - **Elke dag, licht:** lees de nieuwste `vraag/<dag>-0`, `-1` en `-2`. Welke onderwerpen en vormen komen bij meerdere uitschieters terug? Let op: de vraagmeter zoekt met vaste woorden, dus "won't believe" en "top 5" in titels zijn geen trend maar onze eigen zoekopdracht. Lees `taal`: geteld in echte reacties. Dat is beter bewijs voor woorden dan een lijstje op internet. Een woord dat daar vaak staat, wordt gebruikt.
 - **Elke 5 dagen, grondig** (veld `grondig` ouder dan 5 dagen of leeg): zoek op het web wat tieners van 13 tot 17 nu kijken, zeggen en nadoen. Hooguit 6 zoekopdrachten en 6 pagina's. Kijk ook naar seizoen, feestdagen en grote natuur- of dierennieuwtjes van deze week.
 - **Woorden:** zoek van elk nieuw woord de betekenis op bij 2 bronnen. `status`: `nu` (wordt gebruikt), `stijgt`, `uit` (tieners lachen erom) of `verboden` (seksueel, beledigend, haat, of vooral uit vrouwonvriendelijke hoek). Twijfel is `verboden`. Hooguit 24 woorden, haal oude weg.
-- **Onderwerpen:** hooguit 9, minstens 1 per niche, met het echte cijfer en de link als bewijs. Heb je geen cijfer, zeg dan in `waarom` dat het een idee is. Geen tragedies, geen echte personen, geen merken of figuren van anderen.
+- **Onderwerpen:** hooguit 9, kijk eerst wat past bij onze eigen winnaars (`python3 onderwerp.py lijst huisdata`), met het echte cijfer en de link als bewijs. Heb je geen cijfer, zeg dan in `waarom` dat het een idee is. Geen tragedies, geen echte personen, geen merken of figuren van anderen.
 - **Doorsturen:** `doorgestuurd` = per kamer één concrete zin over wat die nu met de trends moet doen: `res` (onderwerp), `wri` (woorden), `are` (openingen), `tp` (waar de kijkers op letten). Geen kamer iets sturen waar hij niets aan heeft.
-- Vorm van `huis/trends`: `{op, grondig, samenvatting, onderwerpen:[{onderwerp, waarom, niche, bron}], vormen:[{vorm, waarom}], woorden:[{woord, betekenis, voorbeeld, status}], doorgestuurd:[{kamer, tekst}], bronnen:[url]}`. Tekst in simpel Nederlands, `voorbeeld` in het Engels. `niche` is 0, 1 of 2. Lukt het onderzoek niet, laat het oude staan en schrijf niet dat het vernieuwd is.
+- Vorm van `huis/trends`: `{op, grondig, samenvatting, onderwerpen:[{onderwerp, waarom, bron}], vormen:[{vorm, waarom}], woorden:[{woord, betekenis, voorbeeld, status}], doorgestuurd:[{kamer, tekst}], bronnen:[url]}`. Tekst in simpel Nederlands, `voorbeeld` in het Engels. Lukt het onderzoek niet, laat het oude staan en schrijf niet dat het vernieuwd is.
 - **Klopt het testpubliek?** Tel alleen video's met een `kromme` (het nieuwe testpubliek; de video's van voor 28 december tellen niet). Zijn er echte cijfers over blijven hangen, leg die dan naast `kromme`: vegen echte mensen weg waar de kijkers het zeiden? Zet zodra er 8 zulke video's met een cijfer en minstens 48 uur kijkcijfers zijn, cijfer en weergaven naast elkaar. Geen verband: zeg dat eerlijk in de dag-melding en stel de baas voor om de grens aan te passen. Verander de grens niet zelf.
 - **Helpt het ook?** `klaar/<id>.trend` zegt welke trend een video gebruikte. Zijn er minstens 4 met en 4 zonder, vergelijk dan met de regels van stap 3. Helpt een trend niet, zeg dat dan en haal hem weg.
 
@@ -129,7 +130,7 @@ Klein en snel. Je maakt hier geen video.
 - Beter = minstens 5 procentpunt hoger EN bij de meeste losse video's zichtbaar. Dan blijft het en wordt het een les in `huis/state.l`. Slechter: terugzetten. Ertussenin: geen verschil gezien, dan mag het blijven als de eigenaar erom vroeg.
 - Is er na 21 video's nog geen oordeel mogelijk: sluit af met "geen uitspraak" en begin een nieuwe test.
 - Test klaar of afwezig: start de volgende. Kies wat het meeste kan opleveren volgens de cijfers en onderzoek met bron: onderwerp, eerste 3 seconden, lengte, tempo of slot. Voer hem in op de juiste laag (A3, A4, A5) en schrijf `huis/experiment` opnieuw.
-- Zelf veranderen mag alleen bij deze vijf. Andere niche, meer video's per dag of een andere stijl: maak er een voorstel van.
+- Zelf veranderen mag alleen bij deze vijf. Meer video's per dag of een andere stijl: maak er een voorstel van.
 
 - Lees de velden `gemini` (die hoort het geluid, wij niet) en `arena` van de laatste video's. Kijk ook naar `gemini_eerst` en `verbetering`: hielp het verbeteren echt, of is zijn cijfer gewoon wisselvallig? Zegt Gemini bij twee of meer video's hetzelfde over stem, muziek of een saai moment, controleer het dan zelf en pas het systeem aan. Eén losse opmerking is geen reden.
 - Klopt Gemini wel? Vergelijk zijn cijfer met het echte percentage dat blijft hangen, zodra er 8 video's met minstens 100 weergaven zijn. Voorspelt hij niet beter dan ons eigen testpubliek, zeg dat dan eerlijk. Doe hetzelfde voor de soorten openingen uit de Arena.
@@ -157,14 +158,14 @@ Klein en snel. Je maakt hier geen video.
 
 **5. Doel bewaken.** Het eerste geld kan komen uit fan funding: 500 abonnees en 3 miljoen gekwalificeerde weergaven op Shorts in 90 dagen. Reken daar eerst naartoe. Vanaf 1 februari 2027 betaalt YouTube nieuwe kanalen pas bij 1.000 abonnees en 20 miljoen gekwalificeerde weergaven op Shorts in 90 dagen, en weigert kanalen met massaproductie volgens een vast sjabloon. Lijken de laatste 9 video's te veel op elkaar (zelfde soort openingszin, zelfde beelden, zelfde bouw), zorg dan met een test of idee voor meer eigenheid.
 
-**6. Les voor de eigenaar.** `logboek/les-<dag>` = `{soort:"les", op, titel, tekst, vraag, antwoord}`. Hij is student ondernemerschap en wil AI en contentcreatie leren. `tekst` = max 90 woorden simpel Nederlands over één ding dat echt gebeurde en waarom. Geen herhaling. `vraag` = 1 oefenvraag, `antwoord` = max 2 zinnen.
+**6. Geen les meer.** De baas wil een werkdashboard, geen leerdashboard (29 december). Schrijf dus geen `logboek/les-<dag>`. Gebruik die ruimte om in `dag-<dag>` scherp te zeggen wat er vandaag het meeste oplevert.
 
 **7. Opslaan.** `logboek/leren-<dag>` = `{soort:"leren", op, tekst, uitslag, details}` (`uitslag` alleen als er een test is afgerond: wat getest is, het verschil in cijfers, en of het blijft). `logboek/dag-<dag>` = `{soort:"dag", op, tekst, gedaan:[...]}`: `tekst` hooguit 3 korte zinnen: hoe het gaat en wat er vandaag anders is. `gedaan` alleen echte acties. Sluit `tekst` af met je beste open voorstel, als vraag.
 
 ## C. Extra video's voor het dagdoel
 `huis/doel` = `{per_dag, opdracht}` is door de eigenaar gekozen. Bestaat het niet, of is `per_dag` 3 of lager: sla dit over. Verander `per_dag` nooit zelf; boven de 5 geldt 5.
-1. Tel voor vandaag alleen de automatische video's (zie Dagtelling): die online staan, plus die in `klaar` zonder `logboek/<id>`, plus de vaste Makersrondes die vandaag nog moeten beginnen (08:51 niche 0, 12:51 niche 1, 16:33 niche 2; een ronde telt niet mee als er vandaag al een video van die niche zonder veld `opdracht` is, online of in `klaar`). `nodig` = `per_dag` min die som, hooguit 2.
-2. `nodig` 0 of minder: klaar, niets maken. Anders: maak ze één voor één volgens stap A6, dus met alle controles en 6c. Kies niche 1 of 2 (niche 0 is van de ronde van 08:51), elke video een andere, en nooit een niche waar iets op upload wacht. Zet `opdracht` uit `huis/doel` in `klaar/<id>`, dan gaat de vaste ronde van die niche gewoon door.
+1. Tel voor vandaag alleen de automatische video's (zie Dagtelling): die online staan, plus die in `klaar` zonder `logboek/<id>`, plus de vaste Makersrondes die vandaag nog moeten beginnen (08:51 nummer 0, 12:51 nummer 1, 16:33 nummer 2; een ronde telt niet mee als er vandaag al een video met dat nummer zonder veld `opdracht` is, online of in `klaar`). `nodig` = `per_dag` min die som, hooguit 2.
+2. `nodig` 0 of minder: klaar, niets maken. Anders: maak ze één voor één volgens stap A6, dus met alle controles en 6c. Kies nummer 1 of 2 (0 is van de ronde van 08:51), elke video een ander, en nooit een nummer waar iets op upload wacht. Zet `opdracht` uit `huis/doel` in `klaar/<id>`, dan gaat de vaste ronde met dat nummer gewoon door.
 3. Tel opnieuw voor je aan de tweede begint. Mislukte de eerste, staat hij nog niet online of is de limiet bijna op: stop. Minder video's is beter dan een zwakke. Een video onder de grens gaat naar de baas (8c) en wordt niet vervangen.
 4. Zet in `logboek/dag-<dag>` bij `gedaan` hoeveel extra video's er kwamen en waarom het er eventueel minder waren.
 

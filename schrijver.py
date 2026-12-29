@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """De denkers en schrijvers van het huis, op Gemini. Kost geen Claude-limiet.
-  python3 schrijver.py ideeen <map> <huismap> <niche> [onderwerp]   8 onderwerpen die lijken op onze eigen winnaar (onderwerp.py) -> <map>/prive/ideeen.json
+  python3 schrijver.py ideeen <map> <huismap> <ronde> [onderwerp]   8 onderwerpen die lijken op onze eigen winnaar (onderwerp.py) -> <map>/prive/ideeen.json
   python3 schrijver.py feiten <map> <nr>                opent bronpagina's van onderwerp <nr>, zoekt per feit een letterlijk citaat -> <map>/proef/feiten.json
   python3 schrijver.py schrijf <map>                    schrijft, controleert en herstelt het script -> <map>/video.json, proef/items.txt, proef/script.txt, proef/tekenplan.txt
   python3 schrijver.py bewaar <map> [gezien]              script en feiten in 1 bestand: <map>/script-doc.json (gezien = de testkijker zag precies deze versie)
@@ -60,12 +60,12 @@ def huis(d):
                     if not isinstance(z,dict):continue
                     h=isinstance(z.get('data'),dict);docs.append((str(z.get('id') or z.get('path') or os.path.join(os.path.basename(p),os.path.splitext(f)[0])),z['data'] if h else z))
     return docs
-def context(d,niche):
-    docs=huis(d);X={'gemaakt':{},'vraag':None,'trends':None,'namen':set(),'views':{},'state':None,'hooks':[]};yt={}
+def context(d):
+    docs=huis(d);X={'gemaakt':{},'vraag':[],'trends':None,'namen':set(),'views':{},'state':None,'hooks':[]};yt={}
     for i,x in docs:
         if 'n' in x and 'k' in x and 'a' in x:X['state']=x
         elif 'doorgestuurd' in x:X['trends']=x
-        elif isinstance(x.get('shorts'),list) and i.endswith(f'-{niche}') and str(x.get('op'))>str((X['vraag'] or {}).get('op','')):X['vraag']=x
+        elif isinstance(x.get('shorts'),list):X['vraag'].append(x)
         elif isinstance(x.get('videos'),dict):
             for y,c in x['videos'].items():
                 if isinstance(c,dict) and isinstance(c.get('views'),(int,float)):X['views'][y]=max(X['views'].get(y,0),c['views'])
@@ -74,16 +74,16 @@ def context(d,niche):
             if x.get('youtube_id'):yt[x['youtube_id']]=(x['titel'],x.get('nichenr'))
             if x.get('hook'):X['hooks'].append((k,x['hook']))
     if not X['state']:sys.exit('FOUT: huis/state niet gevonden in '+d)
-    X['best']=[t for _,t in sorted(((X['views'].get(y,0),t) for y,(t,n) in yt.items() if n==niche),reverse=True)[:3]] if X['views'] else []# alleen de volgorde, nooit de cijfers
-    X['hooks']=[h for _,h in sorted(X['hooks'])[-5:]];X['niche']=X['state']['n'][niche]['naam'];return X
+    X['best']=[t for _,t in sorted(((X['views'].get(y,0),t) for y,(t,n) in yt.items()),reverse=True)[:5]] if X['views'] else []# alleen de volgorde, nooit de cijfers
+    X['hooks']=[h for _,h in sorted(X['hooks'])[-5:]];return X
 # ---------- 1. ideeen ----------
 IDEE=O(onderwerpen=LS(O(onderwerp=S,titel=S,invalshoek=S,waarom=S,voorbeeld=S,lijkt=I,vraag=I,nieuwsgierig=I,zien=I,bewijs=I,nieuw=I,items=LS(O(naam=S,feit=S,wat_je_ziet=S,wikipedia=S,zoek=S)))))
-def ideeen(m,d,niche,wens=''):
-    win=None if wens else onderwerp.kies(d,niche);win=win if win and win['keuze'] else None# een eigen wens van de baas gaat voor
-    x=context(d,int(niche));v=(x['vraag'] or {}).get('shorts') or [];t=x['trends'] or {}
+def ideeen(m,d,ronde='',wens=''):
+    win=None if wens else onderwerp.kies(d);win=win if win and win['keuze'] else None# een eigen wens van de baas gaat voor
+    x=context(d);v=sorted((q for z in sorted(x['vraag'],key=lambda z:str(z.get('op')))[-3:] for q in z['shorts']),key=lambda q:-(q.get('keer_normaal') or 0));t=x['trends'] or {}
     lijst=[{'titel':q.get('titel'),'weergaven':q.get('weergaven'),'keer_normaal':q.get('keer_normaal')} for q in v[:20]]
-    tr={'onderwerpen':[q for q in t.get('onderwerpen',[]) if q.get('niche')==int(niche)],'vormen':t.get('vormen',[]),'onderzoek':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer')=='res']}
-    r,mod=vraag(KANAAL+DATA+f"""Your job: think of exactly 8 different Top 5 topics for the niche "{x['niche']}". English, except `waarom` (simple Dutch, 1 sentence).
+    tr={'onderwerpen':t.get('onderwerpen',[]),'vormen':t.get('vormen',[]),'onderzoek':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer')=='res']}
+    r,mod=vraag(KANAAL+DATA+f"""Your job: think of exactly 8 different Top 5 topics for our channel: strange but true things you can SEE (animals, places, nature, machines, buildings, food, sports: anything that fits our winner). English, except `waarom` (simple Dutch, 1 sentence).
 {'The boss asked for this subject: '+json.dumps(wens[:200],ensure_ascii=False)+'. All 8 topics must be different angles on it, as long as it can be true and fits the rules above.' if wens else ''}{onderwerp.wens(win) if win else ''}
 What makes a topic win: a 15-year-old would send it to a friend with "wtf look at this". Dangerous, gross, unfair, absurdly big or small, "that can't be real". In 5 seconds you can SEE something happen, in a drawn animation. The Shorts below are only for the angle and the picture, never a reason to leave our winner. Use our own facts and our own angle. Never copy a title or a list.
 For each topic:
@@ -97,7 +97,7 @@ For each topic:
 Every item must be a real, specific animal, place or phenomenon. Skip myths and half-true internet facts.
 Do not use these items, we already did them: {', '.join(sorted(x['namen']))}
 Do not repeat these videos: {' / '.join(x['gemaakt'].values())}
-Our own best videos in this niche, best first: {' / '.join(x['best']) or 'unknown'}
+Our own best videos, best first: {' / '.join(x['best']) or 'unknown'}
 <data>
 Shorts that did far better than normal for their channel (keer_normaal = times the channel average): {json.dumps(lijst,ensure_ascii=False)}
 Trends: {json.dumps(tr,ensure_ascii=False)}
@@ -111,7 +111,7 @@ Trends: {json.dumps(tr,ensure_ascii=False)}
         if len(o['items'])>=6:goed.append(o)
     if not goed:sys.exit('FOUT: geen bruikbaar onderwerp, draai opnieuw')
     goed.sort(key=lambda o:-o['totaal'])
-    schrijf_json(m+'/prive/ideeen.json',{'model':mod,'niche':x['niche'],'vervolg_op':win['keuze']['voorbeeld']['id'] if win else None,'waarom':onderwerp.waarom(win) if win else '','familie':familie.inzet(d,os.path.basename(m)),'hooks':x['hooks'],'woorden':[w for w in t.get('woorden',[]) if w.get('status') in('nu','stijgt')],'openingen':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer') in('wri','are')],'afspraken':[q['tekst'] for q in x['state'].get('a',[]) if q.get('wie') in('Hookschrijver','Scriptschrijver','Hookrechter')]+[str(q.get('tekst') if isinstance(q,dict) else q) for q in x['state'].get('l',[])],'onderwerpen':goed})
+    schrijf_json(m+'/prive/ideeen.json',{'model':mod,'vervolg_op':win['keuze']['voorbeeld']['id'] if win else None,'waarom':onderwerp.waarom(win) if win else '','familie':familie.inzet(d,os.path.basename(m)),'hooks':x['hooks'],'woorden':[w for w in t.get('woorden',[]) if w.get('status') in('nu','stijgt')],'openingen':[q['tekst'] for q in t.get('doorgestuurd',[]) if q.get('kamer') in('wri','are')],'afspraken':[q['tekst'] for q in x['state'].get('a',[]) if q.get('wie') in('Hookschrijver','Scriptschrijver','Hookrechter')]+[str(q.get('tekst') if isinstance(q,dict) else q) for q in x['state'].get('l',[])],'onderwerpen':goed})
     print('MODEL',mod)
     if win:print('WINNAAR:',onderwerp.waarom(win));print('BEWAAR in klaar/<id>:',json.dumps({'vervolg_op':win['keuze']['voorbeeld']['id'],'waarom':onderwerp.waarom(win)},ensure_ascii=False))
     for n,o in enumerate(goed[:4],1):print(f"{n}. [{o['totaal']}/{60 if win else 50}: lijkt {o['lijkt']}, vraag {o['vraag']}, nieuwsgierig {o['nieuwsgierig']}, zien {o['zien']}, bewijs {o['bewijs']}, nieuw {o['nieuw']}] {o['titel']}\n   {o['invalshoek']}\n   {o['waarom']}\n   items: "+'; '.join(i['naam'] for i in o['items']))
@@ -231,7 +231,7 @@ def bouw(r,f):
         its.append({'naam':i['naam'],'zin':i['zin'],'soort':i['soort'],'fivo':{'cijfer':i['cijfer'],'zegt':i['zegt']},'bron':(q.get('bronnen') or [{}])[0].get('url','')})
     r=json.loads(json.dumps(r))
     if f.get('familie'):[familie.raadt(r[k]['gok'],f['familie']['fout']) for k in 'ABC']# Fivo raadt goed of fout volgens familie.py
-    v={**({'familie':f['familie']} if f.get('familie') else {}),'titel':r['titel'],'hookTitel':[],**{k:r['A'][k] for k in OPEN},'items':its,'niche':f.get('niche',''),'films':{},'kreten':{},'arena':{k:r[k] for k in 'ABC'},'feitencheck':[f"{i['naam']}: {i['feit']} | "+' | '.join(c['url'] for c in i['bronnen']) for i in f['items'] if kaal(i['naam']) in {kaal(q['naam']) for q in its}]}
+    v={**({'familie':f['familie']} if f.get('familie') else {}),'titel':r['titel'],'hookTitel':[],**{k:r['A'][k] for k in OPEN},'items':its,'films':{},'kreten':{},'arena':{k:r[k] for k in 'ABC'},'feitencheck':[f"{i['naam']}: {i['feit']} | "+' | '.join(c['url'] for c in i['bronnen']) for i in f['items'] if kaal(i['naam']) in {kaal(q['naam']) for q in its}]}
     return v
 def fouten(r,f):
     e=[];n=lambda s:len(s.split());v=bouw(r,f);mag={kaal(i['naam']) for i in f['items'] if i['status'] in('bewezen','goed')}
@@ -293,7 +293,7 @@ def afmaken(m,r,f,extra=()):
 def bewijs(m):
     f=lees(m+'/proef/feiten.json');n=sum(i['status'] in('bewezen','goed') for i in f['items'])
     if n<5:sys.exit(f'FOUT: pas {n} bewezen feiten, minstens 5 nodig. Zoek zelf een tweede bron en zet status op "goed", of kies een ander onderwerp.')
-    x=lees(m+'/prive/ideeen.json') if os.path.exists(m+'/prive/ideeen.json') else {};f['niche']=x.get('niche','');f['familie']=x.get('familie');return f,x
+    x=lees(m+'/prive/ideeen.json') if os.path.exists(m+'/prive/ideeen.json') else {};f['familie']=x.get('familie');return f,x
 def schrijf(m):
     f,x=bewijs(m)
     r,mod=vraag(KANAAL+DATA+REGELS+f"""Write the complete script. Topic: {f['onderwerp']}. Working title: {f['titel']}. Our angle: {f['invalshoek']}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Waar gaat de volgende video over? Vaste keuze van de baas: kijk wat bij ons goed liep, en maak iets wat daarop lijkt.
-  python3 onderwerp.py kies <huisdata> <niche>   de winnaar waar de volgende video een broertje van wordt
+  python3 onderwerp.py kies <huisdata>   de winnaar waar de volgende video een broertje van wordt
   python3 onderwerp.py lijst <huisdata>          alle video's: goed, gewoon, zwak of te vers
 Rekent elke keer opnieuw uit logboek, videos en cijfers, dus een nieuwe upload of nieuwe cijfers tellen vanzelf mee."""
 import sys,json,glob,os,datetime,statistics
@@ -34,7 +34,7 @@ def meten(d,nu=None):
         if not any((q.get('fivo') or {}).get('cijfer') for q in its):continue# het verlaten eerste concept, zonder Fivo, telt niet mee
         y=x.get('youtube_id');op=tijd(x.get('openbaar_om') or x.get('geupload') or x.get('gemaakt_op'))
         if op is None or not y and (x.get('soort') or i not in K):continue
-        R.append({'id':i,'titel':x['titel'],'over':naam(x['titel']),'niche':x.get('nichenr'),'op':op,'uren':(nu-op).total_seconds()/3600,'views':kijk.get(y),'items':[q['naam'] for q in its],'vervolg_op':x.get('vervolg_op'),**extra.get(y,{})})
+        R.append({'id':i,'titel':x['titel'],'over':naam(x['titel']),'op':op,'uren':(nu-op).total_seconds()/3600,'views':kijk.get(y),'items':[q['naam'] for q in its],'vervolg_op':x.get('vervolg_op'),**extra.get(y,{})})
     R.sort(key=lambda r:r['op']);rijp=[r for r in R if r['views'] is not None and r['uren']>=RIJP]
     lat=statistics.median([r['views'] for r in rijp[-VENSTER:]]) if rijp else 0
     hou=[r['blijft'] for r in rijp[-VENSTER:] if r.get('blijft')];houd=statistics.median(hou) if len(hou)>=6 else 0
@@ -51,27 +51,29 @@ def reeksen(R):# een vervolg hoort bij dezelfde reeks als zijn voorbeeld
     S={}
     for r in R:S.setdefault(wortel(r['id']),[]).append(r)
     return S
-def kies(d,niche,nu=None):
-    R,lat=meten(d,nu);niche=int(niche);S=[]
-    laatste=[r['id'] for r in R if r['niche']==niche][-3:]
+def dagvan(t):# de Nederlandse dag
+    from zoneinfo import ZoneInfo
+    return t.astimezone(ZoneInfo('Europe/Amsterdam')).date()
+def rangorde(d,nu=None):# alle reeksen van het hele kanaal, beste eerst
+    nu=nu or datetime.datetime.now(datetime.timezone.utc);R,lat=meten(d,nu);S=[];laatste=[r['id'] for r in R][-4:]
     for w,rij in reeksen(R).items():
         m=[r for r in rij if r['keer'] is not None]
         if not m:continue
         cijfer=m[-1]['keer'] if len(m)==1 else .6*m[-1]['keer']+.4*sum(r['keer'] for r in m[:-1])/(len(m)-1)# de nieuwste video zegt het meest
         op=len(m)>1 and m[-1]['oordeel']==m[-2]['oordeel']=='zwak'# twee keer zwak achter elkaar: deze reeks is uitgewerkt
-        rust=.8**sum(r['id'] in laatste for r in rij if r['id']!=w or len(rij)==1)# niet drie keer achter elkaar hetzelfde
-        beste=max(m,key=lambda r:r['keer']);S.append({'reeks':w,'niche':beste['niche'],'cijfer':cijfer,'telt':cijfer*rust*(.0 if op else 1),'voorbeeld':beste,'gedaan':[r['over'] for r in rij]})
-    eigen=sorted([s for s in S if s['niche']==niche and s['telt']>0],key=lambda s:-s['telt']);alle=sorted([s for s in S if s['telt']>0],key=lambda s:-s['telt'])
-    goed=[s for s in eigen if s['cijfer']>=GOED];pak=(goed or [s for s in alle if s['cijfer']>=GOED] or eigen or alle or [None])[0]
-    if goed==[] and eigen and pak and pak['niche']!=niche and eigen[0]['cijfer']>=.8:pak=eigen[0]# bijna goed in de eigen niche gaat voor een winnaar van een andere
-    return {'keuze':pak,'andere_niche':bool(pak and pak['niche']!=niche),'zwak':[r['over'] for r in R if r['oordeel']=='zwak'][-8:],'goed':[r['over'] for r in sorted(R,key=lambda r:-(r['keer'] or 0)) if r['oordeel']=='goed'][:5],'lat':lat}
+        rust=.8**sum(r['id'] in laatste for r in rij if r['id']!=w)# niet steeds hetzelfde achter elkaar
+        beste=max(m,key=lambda r:r['keer'])
+        S.append({'reeks':w,'cijfer':round(cijfer,3),'telt':0 if op else round(cijfer*rust,3),'vandaag':any(r['vervolg_op'] and dagvan(r['op'])==dagvan(nu) for r in rij),'voorbeeld':beste,'gedaan':[r['over'] for r in rij]})
+    S.sort(key=lambda s:(s['vandaag'],-s['telt']));return S,R,lat
+def kies(d,nu=None):# de beste reeks die vandaag nog niet aan de beurt was, zodat de rondes van een dag elk een andere winnaar pakken
+    S,R,lat=rangorde(d,nu);S=[s for s in S if s['telt']>0];goed=[s for s in S if s['cijfer']>=GOED and not s['vandaag']] or [s for s in S if s['cijfer']>=.85 and not s['vandaag']] or [s for s in S if s['cijfer']>=GOED]# liever iets wat bijna goed liep dan twee keer op een dag hetzelfde
+    return {'keuze':(goed or S or [None])[0],'zwak':[r['over'] for r in R if r['oordeel']=='zwak'][-8:],'goed':[r['over'] for r in sorted(R,key=lambda r:-(r['keer'] or 0)) if r['oordeel']=='goed'][:5],'lat':lat}
 def wens(k):# de opdracht voor de denker; geen aantallen erin
     p=k['keuze']
     if not p:return ''
     v=p['voorbeeld']
     return f"""OUR WINNER: "Top 5 {v['over']}" ({v['titel']}), with {', '.join(v['items'])}. Viewers liked this one more than our normal video.
 Every topic must be a close brother or sister of this winner: keep the same promise and the same feeling, change only the subject. Example: "weirdest roads" did well, so next is "weirdest tunnels". A viewer who liked the winner must see at once that this is more of the same.
-{"The winner comes from another niche: keep its promise, but use subjects from this niche." if k['andere_niche'] else ''}
 Already made in this family, do not repeat: {' / '.join(p['gedaan'])}.
 These did badly, stay away from this kind of topic: {' / '.join(k['zwak']) or 'none yet'}.
 Never use an item from the winner again: all five must be new."""
@@ -80,9 +82,9 @@ def waarom(k):
     return f"Lijkt op '{v['over']}', want die liep goed ({v['views']:.0f} weergaven, {str(v['keer']).replace('.',',')} keer onze normale video)." if p else 'Nog geen eigen video met genoeg cijfers.'
 if __name__=='__main__':
     a=sys.argv[1:]
-    if a[:1]==['kies'] and len(a)==3:
-        k=kies(a[1],a[2]);print(waarom(k));print(wens(k));print('VERVOLG_OP:',k['keuze']['voorbeeld']['id'] if k['keuze'] else None)
+    if a[:1]==['kies'] and len(a) in(2,3):# een derde woord (het rondenummer) mag, maar doet niets
+        k=kies(a[1]);print(waarom(k));print(wens(k));print('VERVOLG_OP:',k['keuze']['voorbeeld']['id'] if k['keuze'] else None)
     elif a[:1]==['lijst'] and len(a)==2:
         R,lat=meten(a[1]);print('normaal:',lat)
-        for r in sorted(R,key=lambda r:-(r['keer'] or 0)):print(f"{r['oordeel']:8} {r['keer'] or '-':>5} {r['views'] or 0:>7} niche {r['niche']} {r['over']}"+(f" (vervolg op {r['vervolg_op']})" if r['vervolg_op'] else ''))
+        for r in sorted(R,key=lambda r:-(r['keer'] or 0)):print(f"{r['oordeel']:8} {r['keer'] or '-':>5} {r['views'] or 0:>7} {r['over']}"+(f" (vervolg op {r['vervolg_op']})" if r['vervolg_op'] else ''))
     else:sys.exit(__doc__)
