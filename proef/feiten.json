@@ -1,0 +1,107 @@
+{
+ "titel": "Would you eat a whole STATUE?! | Top 5 biggest food sculpture world records",
+ "onderwerp": "biggest food sculpture world records",
+ "invalshoek": "Food you should not eat but climb, sail or ride: sculptures made completely of food that look like the real thing.",
+ "model": "gemini-3.5-flash-lite",
+ "items": [
+  {
+   "naam": "Popcorn cake",
+   "feit": "The largest popcorn sculpture was a cake with five layers. It was over six meters tall and weighed more than five thousand kilos.",
+   "status": "goed",
+   "let_op": "Made in 2006: use past tense. Do not say who made it.",
+   "bronnen": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/largest-popcorn-sculpture",
+     "citaat": "The largest popcorn sculpture measured 20 ft 10 in (6.35 m) tall, 12 ft 9 in (3.88 m) wide and weighed 11,688 lb (5,301.59 kg). The sculpture was of a 5 tiered cake."
+    }
+   ],
+   "wat_je_ziet": "A cake of popcorn with five layers, taller than a house door by far, popcorn popping off."
+  },
+  {
+   "naam": "Ice cream ship",
+   "feit": "The largest ice cream sculpture was shaped like an old sailing ship. It weighed 925 kilos, was carved with a chainsaw, and more than five hundred students ate it.",
+   "status": "goed",
+   "let_op": "2002: past tense. Not a pirate ship: an 18th century ship.",
+   "bronnen": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/largest-ice-cream-sculpture",
+     "citaat": "shaped like an 18th century ship ... built with a chainsaw, hammer, and chisel. More than 500 students from the school then ate it."
+    }
+   ],
+   "wat_je_ziet": "A chainsaw carves a ship out of chocolate and vanilla ice cream, then spoons attack."
+  },
+  {
+   "naam": "Gingerbread house",
+   "feit": "The largest gingerbread house is over seven meters tall and has more than four thousand gingerbread bricks.",
+   "status": "goed",
+   "let_op": "Built December 2025. Do not name the film or company.",
+   "bronnen": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/largest-gingerbread-house",
+     "citaat": "The largest gingerbread house had an internal volume of 1,269.67 m3 (44,838 ft3) ... 18 December 2025."
+    },
+    {
+     "url": "https://wdwnt.com/2025/12/disney-breaks-record-for-largest-gingerbread-house-with-replica-home-alone-house/",
+     "citaat": "25.6 feet tall, 42 feet wide, and 58 feet long ... comprising 4,400 gingerbread brick tiles and 800 roof tiles."
+    }
+   ],
+   "wat_je_ziet": "A huge real-size gingerbread house with icing, a tiny person at the door."
+  },
+  {
+   "naam": "Chocolate train",
+   "feit": "The longest chocolate sculpture is a train of fifty-five meters with one locomotive and twenty-two wagons, entirely made of chocolate.",
+   "status": "goed",
+   "let_op": "January 2026, still the record in December 2026.",
+   "bronnen": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/longest-chocolate-sculpture",
+     "citaat": "55.27 metre(s) ... The sculpture represented an old-style train composed of one locomotive and 22 carriages, each weighing 160 kg, entirely made of chocolate."
+    },
+    {
+     "url": "https://www.guinnessworldrecords.com/news/2026/2/delicious-looking-train-becomes-longest-chocolate-sculpture-ever-at-over-55-m",
+     "citaat": "a 55.27-metre long old-style train"
+    }
+   ],
+   "wat_je_ziet": "An endless brown chocolate steam train."
+  },
+  {
+   "naam": "Gator chef",
+   "feit": "The largest cheese sculpture was an alligator in a chef hat, frying a turkey. It was carved from one single block of cheddar and weighed over fourteen hundred kilos.",
+   "status": "goed",
+   "let_op": "Make this number one. The guess question is what it is made of: cheese (right) or butter (wrong). So NEVER write cheese or cheddar in title, hook, zin, soort or zegt of this item: only in raad and uitleg. 2018: past tense.",
+   "bronnen": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/largest-cheese-sculpture",
+     "citaat": "The largest cheese sculpture weighs 1,415.662 kg (3,121 lb) ... created from a single block of aged cheddar cheese ... featured an alligator in a chef's hat frying a turkey."
+    }
+   ],
+   "wat_je_ziet": "A yellow alligator statue with a chef hat holds a turkey above a pot."
+  },
+  {
+   "naam": "Chocolate house",
+   "feit": "The heaviest chocolate sculpture was a small house of over ten thousand kilos. Even the stove, the pans and the spoon inside were chocolate.",
+   "status": "goed",
+   "let_op": "2018: past tense.",
+   "bronnen": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/largest-chocolate-sculpture",
+     "citaat": "weighs 10,488 kg ... depicts a wattle and daub house ... had its elements made of chocolate, such as wood stove, pans, spoon, jars"
+    }
+   ],
+   "wat_je_ziet": "A brown house, inside a stove and pans, all chocolate."
+  },
+  {
+   "naam": "Butter cowboy",
+   "feit": "The largest butter sculpture was a giant cowboy that weighed over eighteen hundred kilos.",
+   "status": "goed",
+   "let_op": "2013: past tense. Do not use together with the question cheese or butter.",
+   "bronnen": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/81495-largest-butter-sculpture/",
+     "citaat": "1,849.68 kg (4,077 lb 13.54 oz) ... a massive butter version of Big Tex"
+    }
+   ],
+   "wat_je_ziet": "A pale yellow cowboy statue of butter."
+  }
+ ]
+}

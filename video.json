@@ -1,0 +1,194 @@
+{
+ "familie": {
+  "gered": "my8er1m6",
+  "glans": 3,
+  "mist": [
+   1,
+   2
+  ],
+  "vinger": 4,
+  "id": "mom",
+  "beeld": "MOM",
+  "over": 3,
+  "fout": true,
+  "inzet": "You saved mom's finger! Mi bet one more!",
+  "vonnis": "Mi was wrong! Sorry, Mom!",
+  "gil": "No, no, no, man!",
+  "stem": "af_heart",
+  "hoog": 1.0,
+  "kleur": [
+   "#ff9ec4",
+   "#d9487f"
+  ],
+  "acc": [
+   "wimpers",
+   "lippen",
+   "oorbellen"
+  ],
+  "slot": "Like and subscribe to save a finger!"
+ },
+ "titelsoort": "gewoon",
+ "titel": "Would you eat a whole STATUE?! | Top 5 biggest food sculpture world records",
+ "hookTitel": [],
+ "hook": "Here are five crazy food sculpture records!",
+ "flits": [
+  2,
+  4,
+  3
+ ],
+ "raad": "This alligator is food. Cheese, or butter?",
+ "gok": {
+  "kop": "#1 looks like",
+  "wat": "Alligator statue",
+  "a": "Cheese",
+  "b": "Butter",
+  "goed": "a",
+  "mee": "Mi say butter!",
+  "uitleg": "It was one block of cheddar."
+ },
+ "slot": "Would you take a bite?",
+ "slotTitel": [
+  "Would you",
+  "take a bite?!"
+ ],
+ "items": [
+  {
+   "naam": "Popcorn cake",
+   "zin": "Popcorn cake: it was over six meters tall.",
+   "soort": "Cake of popcorn",
+   "record": "5,301 KILOS",
+   "fivo": {
+    "cijfer": 3,
+    "zegt": "Lawd! Mi need a ladder!"
+   },
+   "bron": "https://www.guinnessworldrecords.com/world-records/largest-popcorn-sculpture"
+  },
+  {
+   "naam": "Gingerbread house",
+   "zin": "Gingerbread house: it was built with over four thousand cookie bricks.",
+   "soort": "Real-size house",
+   "record": "7.8 METERS TALL",
+   "fivo": {
+    "cijfer": 4,
+    "zegt": "Mi granny cyaan bake dat!"
+   },
+   "bron": "https://www.guinnessworldrecords.com/world-records/largest-gingerbread-house"
+  },
+  {
+   "naam": "Ice cream ship",
+   "zin": "Ice cream ship: they carved it with a chainsaw, and students ate it.",
+   "soort": "Ship of ice cream",
+   "record": "925 KILOS",
+   "fivo": {
+    "cijfer": 3,
+    "zegt": "Chainsaw for dessert? Wicked, man!"
+   },
+   "bron": "https://www.guinnessworldrecords.com/world-records/largest-ice-cream-sculpture"
+  },
+  {
+   "naam": "Chocolate train",
+   "zin": "Chocolate train: it has twenty-two wagons and is fifty-five meters long.",
+   "soort": "Train you can eat",
+   "record": "55 METERS",
+   "fivo": {
+    "cijfer": 4,
+    "zegt": "Cho! Mi eating di ticket!"
+   },
+   "bron": "https://www.guinnessworldrecords.com/world-records/longest-chocolate-sculpture"
+  },
+  {
+   "naam": "Gator chef",
+   "zin": "Gator chef: he was carved from one block, frying a turkey.",
+   "soort": "Giant food statue",
+   "record": "",
+   "fivo": {
+    "cijfer": 5,
+    "zegt": "Di dinner is cooking dinner!"
+   },
+   "bron": "https://www.guinnessworldrecords.com/world-records/largest-cheese-sculpture"
+  }
+ ],
+ "films": {},
+ "kreten": {},
+ "arena": {
+  "A": {
+   "soort": "gekke bewering",
+   "hook": "Here are five crazy food sculpture records!",
+   "flits": [
+    2,
+    4,
+    3
+   ],
+   "raad": "This alligator is food. Cheese, or butter?",
+   "gok": {
+    "kop": "#1 looks like",
+    "wat": "Alligator statue",
+    "a": "Cheese",
+    "b": "Butter",
+    "goed": "a",
+    "mee": "Mi say butter!",
+    "uitleg": "It was one block of cheddar."
+   },
+   "slot": "Would you take a bite?",
+   "slotTitel": [
+    "Would you",
+    "take a bite?!"
+   ]
+  },
+  "B": {
+   "soort": "jij erin",
+   "hook": "Five food sculptures broke crazy records!",
+   "flits": [
+    3,
+    2,
+    4
+   ],
+   "raad": "You could eat this alligator. Cheese, or butter?",
+   "gok": {
+    "kop": "#1 looks like",
+    "wat": "Alligator statue",
+    "a": "Cheese",
+    "b": "Butter",
+    "goed": "a",
+    "mee": "Mi say butter!",
+    "uitleg": "It was one block of cheddar."
+   },
+   "slot": "Which one would you eat first?",
+   "slotTitel": [
+    "Which one",
+    "first?!"
+   ]
+  },
+  "C": {
+   "soort": "uitdaging",
+   "hook": "Five food sculptures, five crazy world records!",
+   "flits": [
+    4,
+    3,
+    2
+   ],
+   "raad": "What is this alligator? Cheese, or butter?",
+   "gok": {
+    "kop": "#1 looks like",
+    "wat": "Alligator statue",
+    "a": "Cheese",
+    "b": "Butter",
+    "goed": "a",
+    "mee": "Easy, man! Butter!",
+    "uitleg": "It was one block of cheddar."
+   },
+   "slot": "Did you guess it?",
+   "slotTitel": [
+    "Did you",
+    "guess it?!"
+   ]
+  }
+ },
+ "feitencheck": [
+  "Popcorn cake: The largest popcorn sculpture was a cake with five layers. It was over six meters tall and weighed more than five thousand kilos. | https://www.guinnessworldrecords.com/world-records/largest-popcorn-sculpture",
+  "Ice cream ship: The largest ice cream sculpture was shaped like an old sailing ship. It weighed 925 kilos, was carved with a chainsaw, and more than five hundred students ate it. | https://www.guinnessworldrecords.com/world-records/largest-ice-cream-sculpture",
+  "Gingerbread house: The largest gingerbread house is over seven meters tall and has more than four thousand gingerbread bricks. | https://www.guinnessworldrecords.com/world-records/largest-gingerbread-house | https://wdwnt.com/2025/12/disney-breaks-record-for-largest-gingerbread-house-with-replica-home-alone-house/",
+  "Chocolate train: The longest chocolate sculpture is a train of fifty-five meters with one locomotive and twenty-two wagons, entirely made of chocolate. | https://www.guinnessworldrecords.com/world-records/longest-chocolate-sculpture | https://www.guinnessworldrecords.com/news/2026/2/delicious-looking-train-becomes-longest-chocolate-sculpture-ever-at-over-55-m",
+  "Gator chef: The largest cheese sculpture was an alligator in a chef hat, frying a turkey. It was carved from one single block of cheddar and weighed over fourteen hundred kilos. | https://www.guinnessworldrecords.com/world-records/largest-cheese-sculpture"
+ ]
+}

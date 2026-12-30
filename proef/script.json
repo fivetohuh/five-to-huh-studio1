@@ -1,0 +1,122 @@
+{
+ "titel": "Would you eat a whole STATUE?! | Top 5 biggest food sculpture world records",
+ "A": {
+  "soort": "gekke bewering",
+  "hook": "Here are five crazy food sculpture records!",
+  "flits": [
+   2,
+   4,
+   3
+  ],
+  "raad": "This alligator is food. Cheese, or butter?",
+  "gok": {
+   "kop": "#1 looks like",
+   "wat": "Alligator statue",
+   "a": "Cheese",
+   "b": "Butter",
+   "goed": "a",
+   "mee": "Mi say butter!",
+   "uitleg": "It was one block of cheddar."
+  },
+  "slot": "Would you take a bite?",
+  "slotTitel": [
+   "Would you",
+   "take a bite?!"
+  ]
+ },
+ "B": {
+  "soort": "jij erin",
+  "hook": "Five food sculptures broke crazy records!",
+  "flits": [
+   3,
+   2,
+   4
+  ],
+  "raad": "You could eat this alligator. Cheese, or butter?",
+  "gok": {
+   "kop": "#1 looks like",
+   "wat": "Alligator statue",
+   "a": "Cheese",
+   "b": "Butter",
+   "goed": "a",
+   "mee": "Mi say butter!",
+   "uitleg": "It was one block of cheddar."
+  },
+  "slot": "Which one would you eat first?",
+  "slotTitel": [
+   "Which one",
+   "first?!"
+  ]
+ },
+ "C": {
+  "soort": "uitdaging",
+  "hook": "Five food sculptures, five crazy world records!",
+  "flits": [
+   4,
+   3,
+   2
+  ],
+  "raad": "What is this alligator? Cheese, or butter?",
+  "gok": {
+   "kop": "#1 looks like",
+   "wat": "Alligator statue",
+   "a": "Cheese",
+   "b": "Butter",
+   "goed": "a",
+   "mee": "Easy, man! Butter!",
+   "uitleg": "It was one block of cheddar."
+  },
+  "slot": "Did you guess it?",
+  "slotTitel": [
+   "Did you",
+   "guess it?!"
+  ]
+ },
+ "items": [
+  {
+   "naam": "Popcorn cake",
+   "zin": "Popcorn cake: it was over six meters tall.",
+   "soort": "Cake of popcorn",
+   "record": "5,301 KILOS",
+   "cijfer": 3,
+   "zegt": "Lawd! Mi need a ladder!",
+   "tekenen": "popcorn cake"
+  },
+  {
+   "naam": "Gingerbread house",
+   "zin": "Gingerbread house: it was built with over four thousand cookie bricks.",
+   "soort": "Real-size house",
+   "record": "7.8 METERS TALL",
+   "cijfer": 4,
+   "zegt": "Mi granny cyaan bake dat!",
+   "tekenen": "house"
+  },
+  {
+   "naam": "Ice cream ship",
+   "zin": "Ice cream ship: they carved it with a chainsaw, and students ate it.",
+   "soort": "Ship of ice cream",
+   "record": "925 KILOS",
+   "cijfer": 3,
+   "zegt": "Chainsaw for dessert? Wicked, man!",
+   "tekenen": "ship"
+  },
+  {
+   "naam": "Chocolate train",
+   "zin": "Chocolate train: it has twenty-two wagons and is fifty-five meters long.",
+   "soort": "Train you can eat",
+   "record": "55 METERS",
+   "cijfer": 4,
+   "zegt": "Cho! Mi eating di ticket!",
+   "tekenen": "train"
+  },
+  {
+   "naam": "Gator chef",
+   "zin": "Gator chef: he was carved from one block, frying a turkey.",
+   "soort": "Giant food statue",
+   "record": "",
+   "cijfer": 5,
+   "zegt": "Di dinner is cooking dinner!",
+   "tekenen": "alligator"
+  }
+ ]
+}

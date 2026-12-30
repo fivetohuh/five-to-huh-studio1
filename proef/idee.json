@@ -1,0 +1,68 @@
+{
+ "items": [
+  {
+   "regel": "Chocolate kitchen: The heaviest chocolate sculpture was a small house of over ten thousand kilos. Even the stove, the pans and the spoon inside were chocolate.",
+   "zegt": "knew it"
+  },
+  {
+   "regel": "Butter cowboy: The largest butter sculpture was a giant cowboy that weighed over eighteen hundred kilos.",
+   "zegt": "boring"
+  },
+  {
+   "regel": "Gator chef: The largest cheese sculpture was an alligator in a chef hat, frying a turkey. It was carved from one single block of cheddar and weighed over fourteen hundred kilos.",
+   "zegt": "huh really?"
+  },
+  {
+   "regel": "Gingerbread house: The largest gingerbread house is over seven meters tall and has more than four thousand gingerbread bricks.",
+   "zegt": "boring"
+  },
+  {
+   "regel": "Ice cream ship: The largest ice cream sculpture was shaped like an old sailing ship. It weighed 925 kilos, was carved with a chainsaw, and more than five hundred students ate it.",
+   "zegt": "huh really?"
+  },
+  {
+   "regel": "Popcorn cake: The largest popcorn sculpture was a cake with five layers. It was over six meters tall and weighed more than five thousand kilos.",
+   "zegt": "knew it"
+  },
+  {
+   "regel": "Chocolate train: The longest chocolate sculpture is a train of fifty-five meters with one locomotive and twenty-two wagons, entirely made of chocolate.",
+   "zegt": "knew it"
+  }
+ ],
+ "doorsturen": [
+  "Gator chef: The largest cheese sculpture was an alligator in a chef hat, frying a turkey. It was carved from one single block of cheddar and weighed over fourteen hundred kilos.",
+  "Ice cream ship: The largest ice cream sculpture was shaped like an old sailing ship. It weighed 925 kilos, was carved with a chainsaw, and more than five hundred students ate it."
+ ],
+ "weg": [
+  "Butter cowboy: The largest butter sculpture was a giant cowboy that weighed over eighteen hundred kilos.",
+  "Gingerbread house: The largest gingerbread house is over seven meters tall and has more than four thousand gingerbread bricks."
+ ],
+ "script": [
+  {
+   "regel": "Number five. Popcorn cake: it was over six meters tall.",
+   "klacht": "Dit is al bekend",
+   "soort": "saai"
+  },
+  {
+   "regel": "Number four. Gingerbread house: it was built with over four thousand cookie bricks.",
+   "klacht": "Dit duurt te lang",
+   "soort": "saai"
+  },
+  {
+   "regel": "Number three. Ice cream ship: they carved it with a chainsaw, and students ate it.",
+   "klacht": "Flauwe grap over een kettingzaag",
+   "soort": "grap"
+  },
+  {
+   "regel": "Number two. Chocolate train: it has twenty-two wagons and is fifty-five meters long.",
+   "klacht": "Ik snap di niet helemaal",
+   "soort": "onduidelijk"
+  },
+  {
+   "regel": "Number one. Gator chef: he was carved from one block, frying a turkey.",
+   "klacht": "Zwaar overdreven gedoe",
+   "soort": "saai"
+  }
+ ],
+ "model": "gemini-3.5-flash-lite"
+}
