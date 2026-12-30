@@ -74,7 +74,8 @@ def wens(k):# de opdracht voor de denker; geen aantallen erin
     if not p:return ''
     v=p['voorbeeld']
     return f"""OUR WINNER: "Top 5 {v['over']}" ({v['titel']}), with {', '.join(v['items'])}. Viewers liked this one more than our normal video.
-Every topic must be a close brother or sister of this winner: keep the same promise and the same feeling, change only the subject. Example: "weirdest roads" did well, so next is "weirdest tunnels". A viewer who liked the winner must see at once that this is more of the same.
+FORMAT, fixed choice of the boss: every video is now a Top 5 of WORLD RECORDS, and the topic always ends with "world records".
+Every topic must be a close brother or sister of this winner: same world and same feeling, now as world records. Examples: "weirdest roads" did well, so next is "craziest road world records"; "craziest eating world records" did well, so next is "biggest food world records". A viewer who liked the winner must see at once that this is more of the same.
 Already made in this family, do not repeat: {' / '.join(p['gedaan'])}.
 These did badly, stay away from this kind of topic: {' / '.join(k['zwak']) or 'none yet'}.
 Never use an item from the winner again: all five must be new."""
@@ -83,8 +84,8 @@ def waarom(k):
     return f"Lijkt op '{v['over']}', want die liep goed ({v['views']:.0f} weergaven, {str(v['keer']).replace('.',',')} keer onze normale video)." if p else 'Nog geen eigen video met genoeg cijfers.'
 # ---------- titeltest: om en om een titel met en zonder Ranking. Loopt zolang de afspraak met id titeltest1 in huis/state.a staat ----------
 PER=4        # video's per soort
-def titelrij(d):# alleen automatische video's; wat de baas zelf vroeg telt niet mee
-    doel=lees(d,'huis').get('doel',{}).get('opdracht');return {i:x for i,x in {**lees(d,'klaar'),**lees(d,'logboek')}.items() if x.get('titelsoort') in('ranking','gewoon') and x.get('opdracht') in(None,doel) and x.get('vorm','top5')=='top5' and not x.get('finale')}
+def titelrij(d):# alleen automatische video's in de vorm van nu (wereldrecords), anders vergelijk je twee dingen tegelijk; wat de baas zelf vroeg telt niet mee
+    doel=lees(d,'huis').get('doel',{}).get('opdracht');return {i:x for i,x in {**lees(d,'klaar'),**lees(d,'logboek')}.items() if x.get('titelsoort') in('ranking','gewoon') and 'world record' in x.get('titel','').lower() and x.get('opdracht') in(None,doel) and x.get('vorm','top5')=='top5' and not x.get('finale')}
 def titelsoort(d):# welke soort titel is nu aan de beurt; None = geen test (meer)
     if not any(q.get('id')=='titeltest1' for q in lees(d,'huis').get('state',{}).get('a',[])):return None
     n=[x['titelsoort'] for x in titelrij(d).values()];r,w=n.count('ranking'),n.count('gewoon')

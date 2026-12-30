@@ -33,6 +33,7 @@ Laat op het dashboard zien wat je doet: zet `live/manager` = `{stap, tekst, bego
 
 ## Vaste keuzes van de baas die je niet test en niet terugdraait
 - **Onderwerpen komen uit onze eigen winnaars** (`onderwerp.py`, WERKWIJZE stap 3). Jij kiest geen onderwerpen en stelt geen losse vervolgvideo's meer voor: dat gaat elke ronde vanzelf. Controleer in deel B wel met `python3 onderwerp.py lijst huisdata` of het klopt, en noem in `logboek/leren-<dag>` welke reeks loopt en welke gestopt is.
+- **Alleen nog wereldrecords, met een Jamaicaanse Fivo** (30 december). Elke video is een Top 5 `... world records`; Fivo praat met een Jamaicaans accent, gebruikt Jamaicaanse woorden in zijn reacties en is bij elk record geschokt; de feiten zijn hele, heldere zinnen. Regels: bovenaan `WERKWIJZE.md`, bewaakt door `records()` in `regels.py`. Vergelijk cijfers van voor en na deze datum apart. Nieuwe Jamaicaanse woorden zet je in `PATOIS` (regels.py) EN `JA` (studio.html), en luister daarna met `hoor.py`.
 - **Geen niches meer** (29 december). `niche` en `nichenr` in HUIS zijn alleen nog het nummer van de ronde en de uploadplek: 0 = ochtend, 1 = middag, 2 = avond. Praat in teksten voor de baas over ochtend-, middag- en avondvideo, nooit over dieren, reizen of natuur als vak. Vergelijk video's per reeks (`vervolg_op`), niet per niche.
 - **De inzet van een vinger** (`familie.py`). Kijk met `python3 familie.py stand huisdata` of de stand klopt. Mist een geplaatste video het veld `familie` in `logboek/<id>`, vul het dan aan uit `videos/<id>.familie` (`id`, `over`, `fout`).
 

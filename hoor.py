@@ -10,7 +10,17 @@ try:
         os.makedirs('/tmp/hoor',exist_ok=True);f,_=urllib.request.urlretrieve('https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.en.tar.bz2','/tmp/hoor/m.tar.bz2');tarfile.open(f).extractall('/tmp/hoor',filter='data')
     H=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=C+'base.en-encoder.int8.onnx',decoder=C+'base.en-decoder.int8.onnx',tokens=C+'base.en-tokens.txt',num_threads=2)
 except Exception as e:print('LUISTERTEST NIET BESCHIKBAAR:',str(e)[:200]);sys.exit(3)
-N=dict(zip('1 2 3 4 5 6 7 8 9 10 12 15 20 30 40 50 60 70 80 90 100 1000'.split(),'one,two,three,four,five,six,seven,eight,nine,ten,twelve,fifteen,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety,one hundred,one thousand'.split(',')));W=lambda t:' '.join(N.get(x,x) for x in re.sub(r"[^a-z0-9 ]",' ',t.lower().replace("'",'').replace('’','')).split()).split()
+N=dict(zip('1 2 3 4 5 6 7 8 9 10 12 15 20 30 40 50 60 70 80 90 100 1000'.split(),'one,two,three,four,five,six,seven,eight,nine,ten,twelve,fifteen,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety,one hundred,one thousand'.split(',')));T=[*'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()];TT=dict(zip(range(2,10),'twenty thirty forty fifty sixty seventy eighty ninety'.split()))
+def getal(x):
+    if x in N or not x.isdigit() or len(x)>5:return N.get(x,x)
+    n=int(x)
+    if 1900<n<2000:return 'nineteen '+getal(str(n%100))
+    if n>=1000:return getal(str(n//1000))+' thousand'+(' '+getal(str(n%1000)) if n%1000 else '')
+    if n>=100:return getal(str(n//100))+' hundred'+(' '+getal(str(n%100)) if n%100 else '')
+    return T[n] if n<20 else TT[n//10]+(' '+T[n%10] if n%10 else '')
+JA=dict(di='the',dat='that',dis='this',dem='them',mi='me',my='me',yuh='you',cyaan='cant',pon='on',upon='on',inna='in',lawd='lord',ting='thing',tings='things',nuh='no',nah='no',bredda='brother',mon='man',waan='want',dad='that')# de herkenner schrijft gewoon Engels op; "mi" horen als "me" is dus goed verstaan
+def W(t):
+    t=re.sub(r'(\d),(\d{3})',r'\1\2',t.lower().replace('-',' ').replace("'",'').replace('’',''));return [JA.get(w,w) for w in ' '.join(getal(x) for x in re.sub(r'[^a-z0-9 ]',' ',t).split()).split()]
 v=json.load(open(D+'/video.json'));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from regels import gesproken
 ref=W(' '.join(gesproken(v)));namen={w for i in v['items'] for w in W(i['naam'])}
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',D+'/video.mp4','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32);a=0;uit=[]

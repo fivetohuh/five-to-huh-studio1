@@ -34,7 +34,7 @@ Answer in simple Dutch, short sentences.
 - cijfer: 1 to 10
 - zegt: one sentence, why
 - zwak: up to 4 weak moments with the second (s) and what is wrong
-- stem: is every word of the voice easy to understand? Name words that sound wrong
+- stem: the presenter is Jamaican on purpose (accent, and words such as di, dat, mi, cyaan, lawd in his reactions): that is never a mistake. Is every FACT easy to understand, and can you guess what every reaction means? Name words you could not understand
 - muziek: is the music too loud, too soft or right compared to the voice?
 - stem_goed: false only if the voice is missing or really cannot be understood
 - beste: the best moment, with the second

@@ -49,18 +49,19 @@ def stand(d,niet=None):
 def inzet(d,niet=None):
     E,over,nu,ronde=stand(d,niet);n=len(E);i,zegt,beeld,hh,st,hoog,kl,acc=WIE[nu];o=over[nu];fout=bool(FOUT[n%len(FOUT)]);vorige=E[-1][2]['id'] if E else None;nieuw=vorige!=nu
     kort=zegt.split(' ',1)[1];kort=kort.capitalize() if i in('mom','dad','grandma','grandpa') else kort
-    if ronde and nieuw and i==FAM[0][0]:tekst='They grew back! I bet a finger from '+zegt+'!'
-    elif nieuw and vorige and not over[vorige]:tekst=f"New hand! I bet a finger from {zegt}!"
-    elif o==1:tekst=f"I bet {zegt}'s last finger!"
-    else:tekst=[f"I bet {zegt}'s finger!",f"I bet a finger from {zegt}!",f"{zegt[0].upper()+zegt[1:]}'s finger says so!"][n%3]
-    wint=['I was right! The finger stays!','Ha! I was right! Finger saved!','I was right! Told you!'][n%3]
-    mis=[f'I was wrong! Sorry, {kort}!',f'Oh no, I was wrong! Bye, finger!',f'Wrong again! Run, {kort}!' if n and E[-1][2].get('fout') else f'I was wrong! Run, {kort}!'][n%3]
-    return {'id':i,'beeld':beeld,'over':o,'fout':fout,'inzet':tekst,'vonnis':mis if fout else wint,'gil':['No, no, no, no!','Wait, wait, wait!','Not my finger!'][n%3],'stem':'af_heart' if st=='v' else 'bm_george','hoog':hoog,'kleur':kl,'acc':acc,
-        'slot':(['Like and subscribe to save a finger!','Like and subscribe! Save the fingers!','Like and subscribe, or more fingers go!'][n%3] if fout else 'Phew! Like and subscribe!')}
+    van='mi '+zegt[3:]+"'s" if zegt.startswith('my ') else zegt+"'s"
+    if ronde and nieuw and i==FAM[0][0]:tekst='Dem grew back! Mi bet '+van+' finger!'
+    elif nieuw and vorige and not over[vorige]:tekst=f"New hand! Mi bet {van} finger!"
+    elif o==1:tekst=f"Mi bet {van} last finger!"
+    else:tekst=[f"Mi bet {van} finger!",f"And mi bet {van} finger, man!",f"Mi bet {van} finger pon it!"][n%3]
+    wint=['Mi was right! Di finger is safe!','Yeah man! Mi was right! Finger saved!','Big up! Mi was right again!'][n%3]
+    mis=[f'Mi was wrong! Sorry, {kort}!',f'Lawd! Mi was wrong! Bye, finger!',f'Mi wrong again! Run, {kort}!' if n and E[-1][2].get('fout') else f'Mi was wrong! Run, {kort}!'][n%3]
+    return {'id':i,'beeld':beeld,'over':o,'fout':fout,'inzet':tekst,'vonnis':mis if fout else wint,'gil':['No, no, no, man!','Wait, wait, wait!','Not mi finger!'][n%3],'stem':'af_heart' if st=='v' else 'bm_george','hoog':hoog,'kleur':kl,'acc':acc,
+        'slot':(['Like and subscribe to save a finger!','Like and subscribe! Save di fingers!','Like and subscribe, or more fingers go!'][n%3] if fout else 'Big up! Like and subscribe!')}
 def raadt(q,fout):# Fivo's gok hoort bij de uitslag: fout = hij noemt het verkeerde antwoord
     k=('b' if q['goed']=='a' else 'a') if fout else q['goed'];ander=q['b' if k=='a' else 'a'];w=lambda s:''.join(c for c in s.lower() if c.isalnum() or c==' ').split()
     m=q.get('mee') or ''
-    if not w(q[k])[-1:] or w(q[k])[-1] not in w(m) or w(ander)[-1:] and w(ander)[-1] in w(m) or len(w(m))>5:m=f'I say {q[k]}!'
+    if not w(q[k])[-1:] or w(q[k])[-1] not in w(m) or w(ander)[-1:] and w(ander)[-1] in w(m) or len(w(m))>5:m=f'Mi say {q[k]}!'
     q['mee']=m
 def pas_toe(v,f):
     v['familie']=f
